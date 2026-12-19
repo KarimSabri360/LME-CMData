@@ -1,614 +1,129 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بوابة متطوعي صُنّاع الحياة - حملة دفا</title>
-  <style>
-    :root {
-      --bg: #f4f7f6;
-      --card: #ffffff;
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #cbd5e1;
-      --danger: #b91c1c;
-      --success: #15803d;
-    }
-    * { box-sizing: border-box; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: linear-gradient(135deg, #ecfdf5 0%, var(--bg) 55%, #f0fdfa 100%);
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 14px;
-    }
-    .box {
-      width: 100%;
-      max-width: 960px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
-      padding: 24px;
-    }
-    .auth-box { max-width: 540px; margin: 0 auto; }
-    .brand { text-align: center; margin-bottom: 18px; }
-    .brand h1 { margin: 0; font-size: 1.4rem; color: var(--primary-dark); }
-    .brand p { margin: 6px 0 0; font-size: 0.92rem; color: var(--muted); }
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: #e2e8f0;
-      padding: 5px;
-      border-radius: 12px;
-      margin-bottom: 20px;
-    }
-    .tab-btn {
-      border: 0;
-      background: transparent;
-      padding: 10px;
-      border-radius: 9px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      color: var(--muted);
-    }
-    .tab-btn.active {
-      background: var(--card);
-      color: var(--primary-dark);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-    }
-    .form-pane { display: none; }
-    .form-pane.active { display: block; }
-    .field { margin-bottom: 14px; }
-    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
-    input, select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.93rem;
-      background: #fff;
-    }
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
-    }
-    .hidden { display: none !important; }
-    .photo-box {
-      border: 1.5px dashed var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      text-align: center;
-      background: #f8fafc;
-    }
-    .photo-preview {
-      width: 96px;
-      height: 96px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 2px solid var(--primary);
-      margin: 10px auto 0;
-      display: none;
-    }
-    .submit-btn {
-      width: 100%;
-      padding: 12px;
-      border: 0;
-      border-radius: 11px;
-      background: var(--primary);
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 6px;
-    }
-    .submit-btn:hover { background: var(--primary-dark); }
-    .msg {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      display: none;
-    }
-    .msg.err { display: block; background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
-    .msg.ok { display: block; background: #f0fdf4; color: var(--success); border: 1px solid #bbf7d0; }
-    .dashboard { display: none; }
-    .dashboard.active { display: block; }
-    .dash-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-    }
-    .dash-user { display: flex; align-items: center; gap: 14px; }
-    .dash-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn-sec {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-    .logout-btn {
-      background: #334155;
-      color: #fff;
-      border: 0;
-      padding: 9px 16px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 16px;
-    }
-    @media (max-width: 640px) { .stats { grid-template-columns: 1fr; } }
-    .stat-card {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-    .stat-label { font-size: 0.82rem; color: var(--muted); }
-    .stat-val { font-size: 1.25rem; font-weight: 700; color: var(--primary-dark); margin-top: 4px; }
-    .toolbar {
-      display: grid;
-      grid-template-columns: 1fr 220px;
-      gap: 10px;
-      margin: 16px 0 12px;
-    }
-    @media (max-width: 640px) { .toolbar { grid-template-columns: 1fr; } }
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 700px; }
-    th {
-      background: #ecfdf5;
-      color: var(--primary-dark);
-      padding: 11px 10px;
-      border-bottom: 1px solid var(--border);
-      text-align: right;
-    }
-    td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
-    .cell-input { padding: 6px 8px; font-size: 0.86rem; border-radius: 8px; }
-    .save-row-btn {
-      background: var(--primary);
-      color: #fff;
-      border: 0;
-      padding: 6px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .save-row-btn:hover { background: var(--primary-dark); }
-  </style>
-</head>
-<body>
-  <div class="box">
-    <div id="authSection" class="auth-box">
-      <div class="brand">
-        <h1>صُنّاع الحياة</h1>
-        <p>بوابة تسجيل الدخول وإنشاء حساب للمتطوعين</p>
-      </div>
+const VOLUNTEERS_SHEET = "المتطوعين";
+const FAMILIES_SHEET = "بيانات الأسر";
+const PHOTOS_FOLDER_ID = ""; // اختياري: ID مجلد Drive لرفع الصور
+const ADMIN_EMAIL = "karimsabri2019@gmail.com"; // الإيميل اللي هتوصلك عليه بيانات المسجلين
 
-      <div class="tabs">
-        <button type="button" class="tab-btn active" data-tab="loginPane">تسجيل دخول</button>
-        <button type="button" class="tab-btn" data-tab="registerPane">إنشاء حساب</button>
-      </div>
-
-      <!-- تسجيل الدخول -->
-      <form id="loginPane" class="form-pane active" novalidate>
-        <div class="field">
-          <label for="loginEmail">البريد الإلكتروني</label>
-          <input id="loginEmail" type="email" required placeholder="example@mail.com" />
-        </div>
-        <div class="field">
-          <label for="loginPassword">كلمة المرور</label>
-          <input id="loginPassword" type="password" required placeholder="••••••••" />
-        </div>
-        <button type="submit" class="submit-btn">دخول</button>
-        <div id="loginMsg" class="msg"></div>
-      </form>
-
-      <!-- إنشاء حساب -->
-      <form id="registerPane" class="form-pane" novalidate>
-        <div class="field">
-          <label for="fullName">الاسم كامل</label>
-          <input id="fullName" type="text" required placeholder="اكتب الاسم الرباعي" />
-        </div>
-        <div class="field">
-          <label for="nationalId">الرقم القومي</label>
-          <input id="nationalId" type="text" inputmode="numeric" maxlength="14" required placeholder="14 رقم" />
-        </div>
-        <div class="field">
-          <label for="phone">رقم الهاتف</label>
-          <input id="phone" type="tel" inputmode="numeric" required placeholder="01xxxxxxxxx" />
-        </div>
-        <div class="field">
-          <label for="regEmail">البريد الإلكتروني</label>
-          <input id="regEmail" type="email" required placeholder="example@mail.com" />
-        </div>
-        <div class="field">
-          <label for="regPassword">كلمة المرور</label>
-          <input id="regPassword" type="password" minlength="6" required placeholder="6 أحرف أو أكثر" />
-        </div>
-        <div class="field">
-          <label for="roleSelect">صفتك التطوعية داخل صُنّاع</label>
-          <select id="roleSelect" required>
-            <option value="">اختر الصفة التطوعية</option>
-            <option value="منسق">منسق</option>
-            <option value="مسؤول ملف">مسؤول ملف</option>
-            <option value="متطوع">متطوع</option>
-          </select>
-        </div>
-        <div id="fileField" class="field hidden">
-          <label for="fileSelect">اختر الملف</label>
-          <select id="fileSelect">
-            <option value="">اختر الملف المسؤول عنه</option>
-            <option value="it">it</option>
-            <option value="تنمية">تنمية</option>
-            <option value="ادارة حالة">ادارة حالة</option>
-            <option value="ميديا">ميديا</option>
-            <option value="الاحتياجات الاساسية">الاحتياجات الاساسية</option>
-            <option value="تواصل">تواصل</option>
-            <option value="بيست باديز">بيست باديز</option>
-            <option value="طبي">طبي</option>
-            <option value="كهاتين">كهاتين</option>
-            <option value="دوي">دوي</option>
-            <option value="الاطفال">الاطفال</option>
-            <option value="عيش وملح">عيش وملح</option>
-            <option value="السبورة المحروسة">السبورة المحروسة</option>
-            <option value="المعارض">المعارض</option>
-            <option value="الاستقبال">الاستقبال</option>
-            <option value="التفعيل والتسكين">التفعيل والتسكين</option>
-            <option value="الطوارئ">الطوارئ</option>
-            <option value="الجذب">الجذب</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="photoInput">إرفاق صورة شخصية</label>
-          <div class="photo-box">
-            <input id="photoInput" type="file" accept="image/*" required />
-            <img id="photoPreview" class="photo-preview" alt="معاينة الصورة الشخصية" />
-          </div>
-        </div>
-        <button type="submit" class="submit-btn">تسجيل</button>
-        <div id="regMsg" class="msg"></div>
-      </form>
-    </div>
-
-    <!-- لوحة عرض بيانات الأسر -->
-    <div id="dashboard" class="dashboard">
-      <div class="dash-header">
-        <div class="dash-user">
-          <img id="dashPhoto" class="photo-preview" style="display:block; margin:0; width:64px; height:64px;" alt="صورة المتطوع" />
-          <div>
-            <h2 id="dashName" style="margin:0; font-size:1.15rem;"></h2>
-            <p id="dashRole" style="margin:3px 0 0; color:var(--muted); font-size:0.9rem;"></p>
-          </div>
-        </div>
-        <div class="dash-actions">
-          <button type="button" id="refreshBtn" class="btn-sec">تحديث البيانات</button>
-          <button type="button" id="logoutBtn" class="logout-btn">تسجيل الخروج</button>
-        </div>
-      </div>
-
-      <div class="stats">
-        <div class="stat-card">
-          <div class="stat-label">إجمالي الأسر</div>
-          <div id="statFamilies" class="stat-val">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">إجمالي الألحفة</div>
-          <div id="statBlankets" class="stat-val">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">عدد القرى</div>
-          <div id="statVillages" class="stat-val">0</div>
-        </div>
-      </div>
-
-      <div class="toolbar">
-        <input id="familySearch" type="text" placeholder="ابحث بالاسم أو القرية أو رقم الفون..." />
-        <select id="villageFilter">
-          <option value="">كل القرى</option>
-        </select>
-      </div>
-
-      <div id="dashMsg" class="msg"></div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>الاسم</th>
-              <th>رقم الفون</th>
-              <th>القرية</th>
-              <th>العنوان بالتفصيل</th>
-              <th>عدد الألحفة</th>
-              <th>حفظ</th>
-            </tr>
-          </thead>
-          <tbody id="familiesBody">
-            <tr><td colspan="7" style="padding:16px; text-align:center; color:var(--muted);">جاري تحميل البيانات...</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // ضع هنا رابط Google Apps Script Web App بعد النشر
-    const SCRIPT_URL = "";
-
-    const tabs = document.querySelectorAll(".tab-btn");
-    const panes = document.querySelectorAll(".form-pane");
-    const roleSelect = document.getElementById("roleSelect");
-    const fileField = document.getElementById("fileField");
-    const fileSelect = document.getElementById("fileSelect");
-    const photoInput = document.getElementById("photoInput");
-    const photoPreview = document.getElementById("photoPreview");
-    let photoBase64 = "";
-    let allFamilies = [];
-
-    tabs.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        tabs.forEach((b) => b.classList.remove("active"));
-        panes.forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).classList.add("active");
-      });
-    });
-
-    roleSelect.addEventListener("change", () => {
-      const isLead = roleSelect.value === "مسؤول ملف";
-      fileField.classList.toggle("hidden", !isLead);
-      fileSelect.required = isLead;
-      if (!isLead) fileSelect.value = "";
-    });
-
-    photoInput.addEventListener("change", () => {
-      const file = photoInput.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement("canvas");
-          const maxSide = 480;
-          const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-          photoBase64 = canvas.toDataURL("image/jpeg", 0.78);
-          photoPreview.src = photoBase64;
-          photoPreview.style.display = "block";
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    function showMsg(el, text, ok = false) {
-      el.textContent = text;
-      el.className = "msg " + (ok ? "ok" : "err");
+function doGet(e) {
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const sheet = ss.getSheetByName(FAMILIES_SHEET);
+    if (!sheet) {
+      return jsonResponse({ ok: false, error: "شيت بيانات الأسر غير موجود" });
     }
 
-    function escapeAttr(val) {
-      return String(val || "").replace(/"/g, "&quot;");
+    const values = sheet.getDataRange().getDisplayValues();
+    if (values.length < 2) {
+      return jsonResponse({ ok: true, rows: [] });
     }
 
-    function getBlankets(row) {
-      return row["عدد الالحفه"] ?? row["عدد الالحفه "] ?? "";
-    }
-
-    function updateStats(rows) {
-      document.getElementById("statFamilies").textContent = rows.length;
-      const totalBlankets = rows.reduce((sum, r) => sum + (Number(getBlankets(r)) || 0), 0);
-      document.getElementById("statBlankets").textContent = totalBlankets;
-      const villages = new Set(rows.map((r) => String(r["القرية"] || "").trim()).filter(Boolean));
-      document.getElementById("statVillages").textContent = villages.size;
-    }
-
-    function openDashboard(user) {
-      document.getElementById("authSection").classList.add("hidden");
-      document.getElementById("dashboard").classList.add("active");
-      document.getElementById("dashName").textContent = user.fullName || user.email;
-      document.getElementById("dashRole").textContent =
-        user.role === "مسؤول ملف" ? `مسؤول ملف: ${user.fileName}` : (user.role || "متطوع");
-      const dashPhoto = document.getElementById("dashPhoto");
-      dashPhoto.src = user.photoBase64 || "";
-      dashPhoto.style.display = user.photoBase64 ? "block" : "none";
-      loadFamilies();
-    }
-
-    async function loadFamilies() {
-      const tbody = document.getElementById("familiesBody");
-      const dashMsg = document.getElementById("dashMsg");
-      if (!SCRIPT_URL) {
-        tbody.innerHTML = `<tr><td colspan="7" style="padding:16px; text-align:center; color:var(--muted);">ضع رابط Google Apps Script في SCRIPT_URL لعرض بيانات الشيت.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = `<tr><td colspan="7" style="padding:16px; text-align:center; color:var(--muted);">جاري تحميل البيانات...</td></tr>`;
-      try {
-        const res = await fetch(SCRIPT_URL);
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || "خطأ");
-        allFamilies = (data.rows || []).map((r, idx) => ({ ...r, _rowIndex: r._rowIndex || idx + 2 }));
-        updateStats(allFamilies);
-        populateVillages(allFamilies);
-        applyFilters();
-      } catch (_) {
-        showMsg(dashMsg, "تعذر تحميل بيانات الأسر من الشيت.");
-        tbody.innerHTML = `<tr><td colspan="7" style="padding:16px; text-align:center; color:var(--danger);">فشل التحميل.</td></tr>`;
-      }
-    }
-
-    function populateVillages(rows) {
-      const select = document.getElementById("villageFilter");
-      const current = select.value;
-      const villages = [...new Set(rows.map((r) => String(r["القرية"] || "").trim()).filter(Boolean))];
-      select.innerHTML = `<option value="">كل القرى</option>` + villages.map((v) => `<option value="${escapeAttr(v)}">${v}</option>`).join("");
-      select.value = villages.includes(current) ? current : "";
-    }
-
-    function applyFilters() {
-      const q = document.getElementById("familySearch").value.trim().toLowerCase();
-      const village = document.getElementById("villageFilter").value;
-      const filtered = allFamilies.filter((r) => {
-        const matchVillage = !village || String(r["القرية"] || "").trim() === village;
-        const matchQuery = !q || [r["الاسم"], r["رقم الفون"], r["القرية"], r["العنوان بالتفصيل"]]
-          .some((v) => String(v || "").toLowerCase().includes(q));
-        return matchVillage && matchQuery;
-      });
-      renderFamilies(filtered);
-    }
-
-    function renderFamilies(rows) {
-      const tbody = document.getElementById("familiesBody");
-      if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="7" style="padding:16px; text-align:center; color:var(--muted);">لا توجد بيانات مطابقة.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = rows.map((r, i) => `
-        <tr data-row="${r._rowIndex}">
-          <td>${i + 1}</td>
-          <td>${r["الاسم"] || "-"}</td>
-          <td>${r["رقم الفون"] || "-"}</td>
-          <td>${r["القرية"] || "-"}</td>
-          <td><input class="cell-input addr-input" type="text" value="${escapeAttr(r["العنوان بالتفصيل"])}" placeholder="أدخل العنوان" /></td>
-          <td style="width:110px;"><input class="cell-input blankets-input" type="number" min="0" value="${escapeAttr(getBlankets(r))}" placeholder="0" /></td>
-          <td><button type="button" class="save-row-btn" onclick="saveRow(this)">حفظ</button></td>
-        </tr>
-      `).join("");
-    }
-
-    async function saveRow(btn) {
-      const dashMsg = document.getElementById("dashMsg");
-      if (!SCRIPT_URL) return showMsg(dashMsg, "أضف رابط SCRIPT_URL أولاً.");
-      const tr = btn.closest("tr");
-      const rowIndex = Number(tr.dataset.row);
-      const address = tr.querySelector(".addr-input").value.trim();
-      const blankets = tr.querySelector(".blankets-input").value.trim();
-      btn.disabled = true;
-      btn.textContent = "...";
-      try {
-        await fetch(SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          body: JSON.stringify({ action: "updateFamily", rowIndex, address, blankets })
+    const headers = values[0].map((h) => String(h).trim());
+    const rows = values
+      .slice(1)
+      .map((r, idx) => ({ r, rowIndex: idx + 2 }))
+      .filter(({ r }) => r.some((cell) => String(cell).trim() !== ""))
+      .map(({ r, rowIndex }) => {
+        const obj = { _rowIndex: rowIndex };
+        headers.forEach((h, i) => {
+          obj[h] = r[i] || "";
         });
-        const item = allFamilies.find((x) => x._rowIndex === rowIndex);
-        if (item) {
-          item["العنوان بالتفصيل"] = address;
-          item["عدد الالحفه"] = blankets;
-        }
-        updateStats(allFamilies);
-        showMsg(dashMsg, "تم حفظ التعديل وإرساله إلى الشيت.", true);
-      } catch (_) {
-        showMsg(dashMsg, "تعذر حفظ التعديل.");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "حفظ";
+        return obj;
+      });
+
+    return jsonResponse({ ok: true, rows });
+  } catch (err) {
+    return jsonResponse({ ok: false, error: err.message || "خطأ في القراءة" });
+  }
+}
+
+function doPost(e) {
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const data = JSON.parse((e && e.postData && e.postData.contents) || "{}");
+
+    // 1. تحديث العنوان بالتفصيل وعدد الألحفة في شيت بيانات الأسر
+    if (data.action === "updateFamily") {
+      const familySheet = ss.getSheetByName(FAMILIES_SHEET);
+      if (!familySheet || !data.rowIndex) {
+        return jsonResponse({ ok: false, error: "صف غير صالح" });
       }
+      const rowIndex = Number(data.rowIndex);
+      familySheet.getRange(rowIndex, 4).setValue(data.address || "");
+      familySheet.getRange(rowIndex, 5).setValue(data.blankets || "");
+      return jsonResponse({ ok: true, rowIndex });
     }
 
-    document.getElementById("familySearch").addEventListener("input", applyFilters);
-    document.getElementById("villageFilter").addEventListener("change", applyFilters);
-    document.getElementById("refreshBtn").addEventListener("click", loadFamilies);
+    // 2. تسجيل متطوع جديد + إرسال إيميل للإدمن
+    let volSheet = ss.getSheetByName(VOLUNTEERS_SHEET);
+    if (!volSheet) {
+      volSheet = ss.insertSheet(VOLUNTEERS_SHEET);
+      volSheet.appendRow([
+        "createdAt",
+        "fullName",
+        "nationalId",
+        "phone",
+        "email",
+        "role",
+        "fileName",
+        "photoUrl"
+      ]);
+    }
 
-    document.getElementById("registerPane").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const regMsg = document.getElementById("regMsg");
-      const nationalId = document.getElementById("nationalId").value.trim();
-      const phone = document.getElementById("phone").value.trim();
-      const payload = {
-        action: "register",
-        fullName: document.getElementById("fullName").value.trim(),
-        nationalId,
-        phone,
-        email: document.getElementById("regEmail").value.trim().toLowerCase(),
-        password: document.getElementById("regPassword").value,
-        role: roleSelect.value,
-        fileName: roleSelect.value === "مسؤول ملف" ? fileSelect.value : "",
-        photoBase64,
-        createdAt: new Date().toISOString()
-      };
+    let photoUrl = "";
+    if (data.photoBase64 && PHOTOS_FOLDER_ID) {
+      const parts = String(data.photoBase64).split(",");
+      const cleanBase64 = parts.length > 1 ? parts[1] : parts[0];
+      const safeName = String(data.fullName || "volunteer").replace(/[^\w\u0600-\u06FF_-]/g, "_");
+      const blob = Utilities.newBlob(
+        Utilities.base64Decode(cleanBase64),
+        "image/jpeg",
+        `${safeName}_${Date.now()}.jpg`
+      );
+      const file = DriveApp.getFolderById(PHOTOS_FOLDER_ID).createFile(blob);
+      photoUrl = file.getUrl();
+    }
 
-      if (!payload.fullName || !/^\d{14}$/.test(nationalId) || !phone || !payload.email || payload.password.length < 6 || !payload.role) {
-        return showMsg(regMsg, "تأكد من صحة البيانات (الرقم القومي 14 رقم، وكلمة المرور 6 أحرف فأكثر).");
-      }
-      if (payload.role === "مسؤول ملف" && !payload.fileName) {
-        return showMsg(regMsg, "اختر الملف المسؤول عنه.");
-      }
-      if (!payload.photoBase64) {
-        return showMsg(regMsg, "برجاء إرفاق صورة شخصية.");
-      }
+    volSheet.appendRow([
+      data.createdAt || new Date().toISOString(),
+      data.fullName || "",
+      data.nationalId || "",
+      data.phone || "",
+      data.email || "",
+      data.role || "",
+      data.fileName || "",
+      photoUrl
+    ]);
 
-      const users = JSON.parse(localStorage.getItem("sanad_users") || "[]");
-      if (users.some((u) => u.email === payload.email)) {
-        return showMsg(regMsg, "هذا البريد الإلكتروني مسجل بالفعل.");
-      }
+    // إرسال إشعار بالإيميل بكل بيانات الشخص المسجل
+    if (ADMIN_EMAIL) {
+      const subject = `تسجيل متطوع جديد: ${data.fullName || "بدون اسم"}`;
+      const body = [
+        "تم تسجيل متطوع جديد على موقع داتا أسر صُنّاع الحياة البلينا:",
+        "",
+        `الاسم الكامل: ${data.fullName || "-"}`,
+        `الرقم القومي: ${data.nationalId || "-"}`,
+        `رقم الهاتف: ${data.phone || "-"}`,
+        `البريد الإلكتروني: ${data.email || "-"}`,
+        `الصفة التطوعية: ${data.role || "-"}`,
+        `الملف المسؤول عنه: ${data.fileName || "لا يوجد"}`,
+        `وقت التسجيل: ${data.createdAt || new Date().toISOString()}`,
+        photoUrl ? `رابط الصورة: ${photoUrl}` : "الصورة: مرفوعة محلياً (لم يتم ضبط مجلد Drive)"
+      ].join("\n");
 
-      if (SCRIPT_URL) {
-        try {
-          await fetch(SCRIPT_URL, {
-            method: "POST",
-            mode: "no-cors",
-            body: JSON.stringify(payload)
-          });
-        } catch (_) {
-          return showMsg(regMsg, "تعذر إرسال البيانات إلى الشيت، حاول مرة أخرى.");
-        }
-      }
+      MailApp.sendEmail({
+        to: ADMIN_EMAIL,
+        subject: subject,
+        body: body
+      });
+    }
 
-      users.push(payload);
-      localStorage.setItem("sanad_users", JSON.stringify(users));
-      localStorage.setItem("sanad_session", JSON.stringify(payload));
-      showMsg(regMsg, "تم التسجيل بنجاح!", true);
-      openDashboard(payload);
-    });
+    return jsonResponse({ ok: true, photoUrl });
+  } catch (err) {
+    return jsonResponse({ ok: false, error: err.message || "خطأ في الحفظ" });
+  }
+}
 
-    document.getElementById("loginPane").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const loginMsg = document.getElementById("loginMsg");
-      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
-      const password = document.getElementById("loginPassword").value;
-      const users = JSON.parse(localStorage.getItem("sanad_users") || "[]");
-      const found = users.find((u) => u.email === email && u.password === password);
-      if (!found) {
-        return showMsg(loginMsg, "البريد الإلكتروني أو كلمة المرور غير صحيحة.");
-      }
-      localStorage.setItem("sanad_session", JSON.stringify(found));
-      openDashboard(found);
-    });
-
-    document.getElementById("logoutBtn").addEventListener("click", () => {
-      localStorage.removeItem("sanad_session");
-      location.reload();
-    });
-
-    const savedSession = JSON.parse(localStorage.getItem("sanad_session") || "null");
-    if (savedSession) openDashboard(savedSession);
-  </script>
-</body>
-</html>
+function jsonResponse(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
