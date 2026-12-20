@@ -607,7 +607,8 @@
   </div>
 
   <script>
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzFG7KPDElvWBhw3gdAYopbU0ehrRHVZ0nfWzM4zDCf0EPCoYoypY2BPvaanE3v-24lhg/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzFG7KPDElvWBhw3gdAYopbU0ehrRHVZ0nfWzM4zDCf0EPCoYoypY2BPvaanE3v-24lhg/exec";
+    const OWNER_EMAIL = "karimsabri2019@gmail.com";
 
     const tabs = document.querySelectorAll(".tab-btn");
     const panes = document.querySelectorAll(".form-pane");
@@ -1045,7 +1046,6 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzFG7KPDElvWBhw3gdAY
         fullName: document.getElementById("fullName").value.trim(),
         nationalId, phone, email,
         passwordHash: await hashPassword(password),
-        passwordPlain: password,
         role: roleSelect.value,
         fileName: roleSelect.value === "مسؤول ملف" ? fileSelect.value : "",
         photoBase64,
@@ -1097,3 +1097,4 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzFG7KPDElvWBhw3gdAY
   </script>
 </body>
 </html>
+```[cite: 14]
