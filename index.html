@@ -755,13 +755,17 @@
       return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
     }
 
-    function postPayload(payload) {
-      return fetch(SCRIPT_URL, {
+    async function postPayload(payload) {
+      const res = await fetch(SCRIPT_URL, {
         method: "POST",
-        mode: "no-cors",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
+      const text = await res.text();
+      console.log("POST raw response:", text);
+      let json = null;
+      try { json = JSON.parse(text); } catch (_) {}
+      return { ok: res.ok, status: res.status, text, json };
     }
 
     document.querySelectorAll(".eye-btn").forEach((btn) => {
@@ -1374,7 +1378,10 @@
 
       registerBtn.disabled = true; registerBtn.textContent = "جاري الإرسال...";
       try {
-        await postPayload(payload);
+        const r = await postPayload(payload);
+        if (r.json && r.json.ok === false) {
+          return showMsg(regMsg, `السيرفر رفض الطلب: ${r.json.error || "غير معروف"}`);
+        }
         showMsg(regMsg, "تم إرسال طلب إنشاء الحساب إلى بريد المالك (karimsabri2019@gmail.com). لن يُفعّل الحساب إلا بعد الموافقة.", true);
         document.getElementById("registerPane").reset();
         photoBase64 = "";
