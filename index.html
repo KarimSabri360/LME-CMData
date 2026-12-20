@@ -1,1 +1,1102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="logo-balina.png" />
+  <title>بيانات أسر صناع الحياة البلينا 2026-2027</title>
+  <style>
+    :root {
+      --bg: #f4f6f5;
+      --card: #ffffff;
+      --primary: #0f5c56;
+      --primary-hover: #0b4642;
+      --accent: #b45309;
+      --accent-hover: #92400e;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --danger: #b91c1c;
+      --success: #15803d;
+    }
+    * { box-sizing: border-box; font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 14px;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25%, 75% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .box {
+      width: 100%;
+      max-width: 1080px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(17, 24, 39, 0.06);
+      padding: 28px;
+      animation: fadeIn 0.35s ease both;
+    }
+    .auth-box { max-width: 520px; margin: 0 auto; }
+    .brand { text-align: center; margin-bottom: 20px; }
+    .brand-logo {
+      max-height: 88px; max-width: 100%; width: auto; object-fit: contain;
+      display: block; margin: 0 auto 12px;
+    }
+    .brand h1 { margin: 0; font-size: 1.38rem; font-weight: 800; color: var(--primary); }
+    .brand p { margin: 6px 0 0; font-size: 0.9rem; color: var(--muted); }
 
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      padding: 10px 4px 12px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      color: var(--muted);
+      position: relative;
+      transition: color 0.18s ease;
+    }
+    .tab-btn.active { color: var(--primary); }
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      right: 0; left: 0; bottom: -1px;
+      height: 2.5px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    .form-pane { display: none; }
+    .form-pane.active { display: block; animation: fadeIn 0.25s ease both; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 6px; color: #374151; }
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 0.92rem; background: #fff; color: var(--text);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    textarea { resize: vertical; min-height: 76px; }
+    input[readonly], input.locked-field {
+      background: #f3f4f6; color: #4b5563; cursor: not-allowed; border-style: dashed;
+    }
+    .locked-note { font-size: 0.78rem; color: var(--muted); margin-top: 4px; display: block; }
+    .input-wrap input { padding-left: 40px; }
+    .eye-btn {
+      position: absolute; left: 6px; border: 0; background: transparent;
+      cursor: pointer; font-size: 0.95rem; color: var(--muted); padding: 4px 6px;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 92, 86, 0.1);
+    }
+    .pass-rules { margin: 6px 0 0; padding: 0 18px 0 0; font-size: 0.78rem; color: var(--muted); line-height: 1.65; }
+    .pass-rules li.valid { color: var(--success); font-weight: 700; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border-radius: 8px; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.08s ease;
+      user-select: none;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary {
+      width: 100%; padding: 11px 16px; border: 1px solid var(--primary);
+      background: var(--primary); color: #fff; font-size: 0.98rem; margin-top: 4px;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-outline {
+      padding: 8px 14px; border: 1px solid var(--border);
+      background: #fff; color: var(--text);
+    }
+    .btn-outline:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); background: #f9fafb; }
+    .btn-warm {
+      padding: 8px 14px; border: 1px solid var(--accent);
+      background: #fffbeb; color: var(--accent);
+    }
+    .btn-warm:hover:not(:disabled) { background: var(--accent); color: #fff; }
+    .btn-dark {
+      padding: 8px 15px; border: 1px solid #1f2937;
+      background: #1f2937; color: #fff;
+    }
+    .btn-dark:hover:not(:disabled) { background: #111827; }
+
+    .link-btn {
+      border: 0; background: transparent; color: var(--primary);
+      font-weight: 700; font-size: 0.85rem; cursor: pointer; padding: 0;
+      border-bottom: 1px solid transparent;
+    }
+    .link-btn:hover { border-bottom-color: var(--primary); }
+    .auth-footer-link { text-align: left; margin-top: -4px; margin-bottom: 12px; }
+    .hidden { display: none !important; }
+    .photo-box {
+      border: 1px dashed var(--border); border-radius: 10px; padding: 14px;
+      text-align: center; background: #fafafa;
+    }
+    .photo-preview {
+      width: 92px; height: 92px; object-fit: cover; border-radius: 50%;
+      border: 2px solid var(--primary); margin: 10px auto 0; display: none;
+    }
+    .msg { margin-top: 12px; padding: 10px 13px; border-radius: 8px; font-size: 0.87rem; display: none; }
+    .msg.err { display: block; background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; animation: shake 0.3s ease; }
+    .msg.ok { display: block; background: #f0fdf4; color: var(--success); border: 1px solid #bbf7d0; }
+    .reset-box {
+      margin-top: 16px; padding: 16px; border: 1px solid var(--border);
+      border-radius: 12px; background: #f9fafb; animation: fadeIn 0.25s ease;
+    }
+    .reset-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .reset-head h3 { margin: 0; font-size: 0.98rem; color: var(--primary); }
+
+    .dashboard { display: none; }
+    .dashboard.active { display: block; animation: fadeIn 0.3s ease both; }
+    .dash-topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .dash-brand { display: flex; align-items: center; gap: 12px; }
+    .dash-brand img { height: 46px; width: auto; object-fit: contain; }
+    .dash-brand-title { margin: 0; font-size: 1.05rem; font-weight: 800; color: var(--primary); }
+    .nav-pills { display: flex; gap: 6px; background: #f3f4f6; padding: 4px; border-radius: 10px; }
+    .nav-pill {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 7px 14px; border-radius: 7px; cursor: pointer; font-weight: 700; font-size: 0.88rem;
+      transition: all 0.16s ease;
+    }
+    .nav-pill.active { background: #fff; color: var(--primary); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+
+    .dash-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .dash-user { display: flex; align-items: center; gap: 14px; }
+    .dash-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mode-banner {
+      margin-top: 14px; padding: 10px 14px; border-radius: 8px; font-size: 0.86rem;
+      font-weight: 600; background: #f0fdfa; color: var(--primary); border: 1px solid #99f6e4;
+    }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+    @media (max-width: 640px) { .stats { grid-template-columns: 1fr; } }
+    .stat-card {
+      background: #fafafa; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+    }
+    .stat-label { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .stat-val { font-size: 1.38rem; font-weight: 800; color: var(--text); margin-top: 4px; }
+    .toolbar {
+      display: grid; grid-template-columns: 1fr 190px 180px auto; gap: 10px; margin: 16px 0 10px;
+    }
+    @media (max-width: 820px) { .toolbar { grid-template-columns: 1fr; } }
+    .result-bar { font-size: 0.84rem; color: var(--muted); margin-bottom: 10px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 820px; }
+    th {
+      background: #f9fafb; color: #374151; padding: 11px 10px;
+      border-bottom: 1px solid var(--border); text-align: right; font-weight: 700;
+    }
+    tbody tr:hover { background: #f9fafb; }
+    td { padding: 9px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: middle; }
+    .cell-input, .cell-select { padding: 6px 8px; font-size: 0.85rem; border-radius: 7px; }
+    .badge {
+      display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 0.78rem; font-weight: 700;
+      background: #f3f4f6; color: #374151;
+    }
+    .badge.done { background: #dcfce7; color: #166534; }
+    .badge.missed { background: #fee2e2; color: #991b1b; }
+    .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .save-row-btn {
+      background: var(--primary); color: #fff; border: 1px solid var(--primary);
+      padding: 5px 10px; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 0.8rem;
+    }
+    .save-row-btn:hover { background: var(--primary-hover); }
+    .edit-req-btn {
+      background: #fff; color: #374151; border: 1px solid var(--border);
+      padding: 5px 10px; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 0.8rem;
+    }
+    .edit-req-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .row-status { display: block; font-size: 0.74rem; margin-top: 4px; color: var(--success); min-height: 14px; }
+    .skeleton {
+      height: 18px; border-radius: 6px;
+      background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+      background-size: 200% 100%; animation: shimmer 1.2s infinite;
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(17, 24, 39, 0.45);
+      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-card {
+      width: 100%; max-width: 520px; background: #fff; border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.16);
+      animation: fadeIn 0.2s ease both;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-head h3 { margin: 0; color: var(--primary); font-size: 1.08rem; }
+    .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .modal-grid { grid-template-columns: 1fr; } }
+    .profile-card {
+      max-width: 640px; margin: 20px auto 0; background: #fafafa;
+      border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+    }
+    .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 640px) { .profile-grid { grid-template-columns: 1fr; } }
+    .profile-head {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 18px;
+      padding-bottom: 14px; border-bottom: 1px solid #e5e7eb;
+    }
+    .site-footer {
+      margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border);
+      text-align: center; font-size: 0.85rem; color: var(--muted);
+    }
+    .site-footer a { color: var(--primary); font-weight: 700; text-decoration: none; }
+    .site-footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div id="authSection" class="auth-box">
+      <div class="brand">
+        <img src="logo-balina.png" alt="لوجو صناع الحياة البلينا" class="brand-logo" />
+        <h1>بيانات أسر صناع الحياة البلينا 2026-2027</h1>
+        <p>بوابة تسجيل الدخول وإنشاء حساب للمتطوعين</p>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="loginPane">تسجيل دخول</button>
+        <button type="button" class="tab-btn" data-tab="registerPane">إنشاء حساب</button>
+      </div>
+
+      <form id="loginPane" class="form-pane active" novalidate>
+        <div class="field">
+          <label for="loginEmail">البريد الإلكتروني</label>
+          <input id="loginEmail" type="email" required placeholder="example@mail.com" />
+        </div>
+        <div class="field">
+          <label for="loginPassword">كلمة المرور</label>
+          <div class="input-wrap">
+            <input id="loginPassword" type="password" required placeholder="••••••••" />
+            <button type="button" class="eye-btn" data-target="loginPassword" title="إظهار/إخفاء">👁️</button>
+          </div>
+        </div>
+        <div class="auth-footer-link">
+          <button type="button" id="openForgotBtn" class="link-btn">نسيت كلمة السر؟</button>
+        </div>
+        <button type="submit" id="loginBtn" class="btn btn-primary">دخول</button>
+        <div id="loginMsg" class="msg"></div>
+      </form>
+
+      <div id="forgotBox" class="reset-box hidden">
+        <div class="reset-head">
+          <h3>استعادة كلمة السر</h3>
+          <button type="button" id="closeForgotBtn" class="link-btn">رجوع للدخول</button>
+        </div>
+        <div class="field">
+          <label for="forgotEmail">البريد الإلكتروني المسجل</label>
+          <input id="forgotEmail" type="email" placeholder="example@mail.com" />
+        </div>
+        <button type="button" id="sendCodeBtn" class="btn btn-outline" style="width:100%;">إرسال كود التأكيد إلى البريد</button>
+        <div id="resetStep2" class="hidden" style="margin-top:14px;">
+          <div class="field">
+            <label for="resetCode">كود التأكيد (6 أرقام)</label>
+            <input id="resetCode" type="text" inputmode="numeric" maxlength="6" placeholder="123456" />
+          </div>
+          <div class="field">
+            <label for="newPass">كلمة السر الجديدة</label>
+            <div class="input-wrap">
+              <input id="newPass" type="password" placeholder="مثال: Karim@2026" />
+              <button type="button" class="eye-btn" data-target="newPass" title="إظهار/إخفاء">👁️</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="newPassConfirm">تأكيد كلمة السر الجديدة</label>
+            <div class="input-wrap">
+              <input id="newPassConfirm" type="password" placeholder="أعد كتابة كلمة السر" />
+              <button type="button" class="eye-btn" data-target="newPassConfirm" title="إظهار/إخفاء">👁️</button>
+            </div>
+          </div>
+          <button type="button" id="confirmResetBtn" class="btn btn-primary">تأكيد وتغيير كلمة السر</button>
+        </div>
+        <div id="forgotMsg" class="msg"></div>
+      </div>
+
+      <form id="registerPane" class="form-pane" novalidate>
+        <div class="field">
+          <label for="fullName">الاسم كامل</label>
+          <input id="fullName" type="text" required placeholder="اكتب الاسم الرباعي" />
+        </div>
+        <div class="field">
+          <label for="nationalId">الرقم القومي</label>
+          <input id="nationalId" type="text" inputmode="numeric" maxlength="14" required placeholder="14 رقم" />
+        </div>
+        <div class="field">
+          <label for="phone">رقم الهاتف</label>
+          <input id="phone" type="tel" inputmode="numeric" required placeholder="01xxxxxxxxx" />
+        </div>
+        <div class="field">
+          <label for="regEmail">البريد الإلكتروني</label>
+          <input id="regEmail" type="email" required placeholder="example@mail.com" />
+        </div>
+        <div class="field">
+          <label for="regPassword">كلمة المرور</label>
+          <div class="input-wrap">
+            <input id="regPassword" type="password" minlength="6" required placeholder="مثال: Karim@2026" />
+            <button type="button" class="eye-btn" data-target="regPassword" title="إظهار/إخفاء">👁️</button>
+          </div>
+          <ul class="pass-rules" id="passRules">
+            <li id="ruleLen">6 أحرف على الأقل</li>
+            <li id="ruleLetter">تحتوي على حرف واحد على الأقل</li>
+            <li id="ruleNum">تحتوي على رقم واحد على الأقل</li>
+            <li id="ruleSym">تحتوي على رمز خاص واحد على الأقل (@ # $ % ! & * _ -)</li>
+          </ul>
+        </div>
+        <div class="field">
+          <label for="regPasswordConfirm">تأكيد كلمة المرور</label>
+          <div class="input-wrap">
+            <input id="regPasswordConfirm" type="password" minlength="6" required placeholder="أعد كتابة كلمة المرور" />
+            <button type="button" class="eye-btn" data-target="regPasswordConfirm" title="إظهار/إخفاء">👁️</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="roleSelect">صفتك التطوعية داخل صناع</label>
+          <select id="roleSelect" required>
+            <option value="">اختر الصفة التطوعية</option>
+            <option value="منسق">منسق</option>
+            <option value="مسؤول ملف">مسؤول ملف</option>
+            <option value="متطوع">متطوع</option>
+          </select>
+        </div>
+        <div id="fileField" class="field hidden">
+          <label for="fileSelect">اختر الملف</label>
+          <select id="fileSelect">
+            <option value="">اختر الملف المسؤول عنه</option>
+            <option value="it">it</option><option value="تنمية">تنمية</option>
+            <option value="ادارة حالة">ادارة حالة</option><option value="ميديا">ميديا</option>
+            <option value="الاحتياجات الاساسية">الاحتياجات الاساسية</option><option value="تواصل">تواصل</option>
+            <option value="بيست باديز">بيست باديز</option><option value="طبي">طبي</option>
+            <option value="كهاتين">كهاتين</option><option value="دوي">دوي</option>
+            <option value="الاطفال">الاطفال</option><option value="عيش وملح">عيش وملح</option>
+            <option value="السبورة المحروسة">السبورة المحروسة</option><option value="المعارض">المعارض</option>
+            <option value="الاستقبال">الاستقبال</option><option value="التفعيل والتسكين">التفعيل والتسكين</option>
+            <option value="الطوارئ">الطوارئ</option><option value="الجذب">الجذب</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="photoInput">إرفاق صورة شخصية</label>
+          <div class="photo-box">
+            <input id="photoInput" type="file" accept="image/*" required />
+            <img id="photoPreview" class="photo-preview" alt="معاينة الصورة الشخصية" />
+          </div>
+        </div>
+        <button type="submit" id="registerBtn" class="btn btn-primary">إرسال طلب التسجيل</button>
+        <div id="regMsg" class="msg"></div>
+      </form>
+    </div>
+
+    <div id="dashboard" class="dashboard">
+      <div class="dash-topbar">
+        <div class="dash-brand">
+          <img src="logo-balina.png" alt="لوجو صناع الحياة البلينا" />
+          <p class="dash-brand-title">بيانات أسر صناع الحياة البلينا 2026-2027</p>
+        </div>
+        <div class="nav-pills">
+          <button type="button" class="nav-pill active" data-view="familiesView">بيانات الأسر</button>
+          <button type="button" class="nav-pill" data-view="profileView">حسابي</button>
+        </div>
+      </div>
+
+      <div class="dash-header">
+        <div class="dash-user">
+          <img id="dashPhoto" class="photo-preview" style="display:block; margin:0; width:62px; height:62px;" alt="صورة المتطوع" />
+          <div>
+            <h2 id="dashName" style="margin:0; font-size:1.12rem;"></h2>
+            <p id="dashRole" style="margin:3px 0 0; color:var(--muted); font-size:0.88rem;"></p>
+          </div>
+        </div>
+        <div class="dash-actions">
+          <button type="button" id="openAddFamilyBtn" class="btn btn-warm">+ إضافة أسرة</button>
+          <button type="button" id="refreshBtn" class="btn btn-outline">تحديث البيانات</button>
+          <button type="button" id="logoutBtn" class="btn btn-dark">تسجيل الخروج</button>
+        </div>
+      </div>
+
+      <div id="familiesView">
+        <div id="modeBanner" class="mode-banner">
+          <span id="modeText">التعديلات والإضافات الجديدة تُرسل إلى بريد المالك للموافقة قبل اعتمادها.</span>
+        </div>
+
+        <div class="stats">
+          <div class="stat-card"><div class="stat-label">إجمالي الأسر</div><div id="statFamilies" class="stat-val">0</div></div>
+          <div class="stat-card"><div class="stat-label">إجمالي الألحفة</div><div id="statBlankets" class="stat-val">0</div></div>
+          <div class="stat-card"><div class="stat-label">عدد القرى</div><div id="statVillages" class="stat-val">0</div></div>
+        </div>
+
+        <div class="toolbar">
+          <input id="familySearch" type="text" placeholder="ابحث بالاسم أو القرية أو رقم الفون..." />
+          <select id="villageFilter"><option value="">كل القرى</option></select>
+          <select id="statusFilter">
+            <option value="">كل الحالات</option>
+            <option value="قيد التوزيع">قيد التوزيع</option>
+            <option value="تم التسليم">تم التسليم</option>
+            <option value="تعذر الوصول">تعذر الوصول</option>
+          </select>
+          <button type="button" id="clearFiltersBtn" class="btn btn-outline">مسح البحث</button>
+        </div>
+
+        <div id="resultBar" class="result-bar">عرض 0 أسرة</div>
+        <div id="dashMsg" class="msg"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>الاسم</th>
+                <th>رقم الفون</th>
+                <th>القرية</th>
+                <th>العنوان بالتفصيل</th>
+                <th>عدد الألحفة</th>
+                <th>الحالة</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="familiesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="profileView" class="hidden">
+        <form id="profileForm" class="profile-card" novalidate>
+          <div class="profile-head">
+            <img id="profilePhotoPreview" class="photo-preview" style="display:block; margin:0; width:72px; height:72px;" alt="صورة المتطوع" />
+            <div>
+              <h3 id="profileHeadingName" style="margin:0; font-size:1.08rem; color:var(--primary);"></h3>
+              <p id="profileHeadingMeta" style="margin:4px 0 0; font-size:0.85rem; color:var(--muted);"></p>
+            </div>
+          </div>
+
+          <div class="profile-grid">
+            <div class="field">
+              <label for="profName">الاسم كامل</label>
+              <input id="profName" type="text" required />
+            </div>
+            <div class="field">
+              <label for="profNationalId">الرقم القومي (مغلق)</label>
+              <input id="profNationalId" type="text" readonly class="locked-field" tabindex="-1" />
+              <span class="locked-note">لا يمكن تعديل الرقم القومي لأسباب أمنية.</span>
+            </div>
+            <div class="field">
+              <label for="profPhone">رقم الهاتف</label>
+              <input id="profPhone" type="tel" required />
+            </div>
+            <div class="field">
+              <label for="profEmail">البريد الإلكتروني</label>
+              <input id="profEmail" type="email" required />
+            </div>
+            <div class="field">
+              <label for="profRole">الصفة التطوعية</label>
+              <select id="profRole" required>
+                <option value="منسق">منسق</option>
+                <option value="مسؤول ملف">مسؤول ملف</option>
+                <option value="متطوع">متطوع</option>
+              </select>
+            </div>
+            <div id="profFileField" class="field hidden">
+              <label for="profFile">الملف المسؤول عنه</label>
+              <select id="profFile">
+                <option value="">اختر الملف</option>
+                <option value="it">it</option><option value="تنمية">تنمية</option>
+                <option value="ادارة حالة">ادارة حالة</option><option value="ميديا">ميديا</option>
+                <option value="الاحتياجات الاساسية">الاحتياجات الاساسية</option><option value="تواصل">تواصل</option>
+                <option value="بيست باديز">بيست باديز</option><option value="طبي">طبي</option>
+                <option value="كهاتين">كهاتين</option><option value="دوي">دوي</option>
+                <option value="الاطفال">الاطفال</option><option value="عيش وملح">عيش وملح</option>
+                <option value="السبورة المحروسة">السبورة المحروسة</option><option value="المعارض">المعارض</option>
+                <option value="الاستقبال">الاستقبال</option><option value="التفعيل والتسكين">التفعيل والتسكين</option>
+                <option value="الطوارئ">الطوارئ</option><option value="الجذب">الجذب</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="profPhotoInput">تغيير الصورة الشخصية (اختياري)</label>
+            <input id="profPhotoInput" type="file" accept="image/*" />
+          </div>
+
+          <button type="submit" id="saveProfileBtn" class="btn btn-primary">حفظ تعديلات الحساب</button>
+          <div id="profileMsg" class="msg"></div>
+        </form>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <a href="https://wa.me/201156124676" target="_blank" rel="noopener noreferrer">
+        جميع الحقوق محفوظة © فريق IT صناع الحياة مركز البلينا
+      </a>
+    </footer>
+  </div>
+
+  <div id="familyModal" class="modal-backdrop hidden">
+    <form id="familyModalForm" class="modal-card" novalidate>
+      <div class="modal-head">
+        <h3 id="modalTitle">إضافة أسرة جديدة</h3>
+        <button type="button" id="closeModalBtn" class="link-btn">إغلاق</button>
+      </div>
+      <input type="hidden" id="modalMode" value="add" />
+      <input type="hidden" id="modalRowIndex" value="" />
+
+      <div class="modal-grid">
+        <div class="field">
+          <label for="mName">الاسم</label>
+          <input id="mName" type="text" required placeholder="اسم رب الأسرة" />
+        </div>
+        <div class="field">
+          <label for="mPhone">رقم الفون</label>
+          <input id="mPhone" type="tel" required placeholder="01xxxxxxxxx" />
+        </div>
+        <div class="field">
+          <label for="mVillage">القرية</label>
+          <input id="mVillage" type="text" required placeholder="اسم القرية" />
+        </div>
+        <div class="field">
+          <label for="mBlankets">عدد الألحفة</label>
+          <input id="mBlankets" type="number" min="0" required placeholder="0" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="mAddress">العنوان بالتفصيل</label>
+        <input id="mAddress" type="text" required placeholder="الشارع / العلامة المميزة" />
+      </div>
+      <div class="field">
+        <label for="mStatus">الحالة</label>
+        <select id="mStatus">
+          <option value="قيد التوزيع">قيد التوزيع</option>
+          <option value="تم التسليم">تم التسليم</option>
+          <option value="تعذر الوصول">تعذر الوصول</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="mNotes">توضيح التعديل أو البيانات الناقصة</label>
+        <textarea id="mNotes" placeholder="اكتب سبب التعديل أو أي بيانات إضافية..."></textarea>
+      </div>
+
+      <button type="submit" id="submitModalBtn" class="btn btn-primary">إرسال للموافقة</button>
+      <div id="modalMsg" class="msg"></div>
+    </form>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzFG7KPDElvWBhw3gdAYopbU0ehrRHVZ0nfWzM4zDCf0EPCoYoypY2BPvaanE3v-24lhg/exec";
+    const OWNER_EMAIL = "karimsabri2019@gmail.com";
+
+    const tabs = document.querySelectorAll(".tab-btn");
+    const panes = document.querySelectorAll(".form-pane");
+    const roleSelect = document.getElementById("roleSelect");
+    const fileField = document.getElementById("fileField");
+    const fileSelect = document.getElementById("fileSelect");
+    const photoInput = document.getElementById("photoInput");
+    const photoPreview = document.getElementById("photoPreview");
+    const regPasswordInput = document.getElementById("regPassword");
+    const profRoleSelect = document.getElementById("profRole");
+    const profFileField = document.getElementById("profFileField");
+    const profFileSelect = document.getElementById("profFile");
+    const profPhotoInput = document.getElementById("profPhotoInput");
+    let photoBase64 = "";
+    let profPhotoBase64 = "";
+    let currentUser = null;
+    let allFamilies = [];
+    let filteredFamilies = [];
+
+    const isOwner = () => Boolean(currentUser && String(currentUser.email || "").trim().toLowerCase() === OWNER_EMAIL);
+    const hasLetter = (s) => /[A-Za-z\u0600-\u06FF]/.test(s);
+    const hasNumber = (s) => /\d/.test(s);
+    const hasSymbol = (s) => /[^A-Za-z0-9\u0600-\u06FF\s]/.test(s);
+
+    async function hashPassword(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function postPayload(payload) {
+      return fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    document.querySelectorAll(".eye-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.target);
+        input.type = input.type === "password" ? "text" : "password";
+      });
+    });
+
+    regPasswordInput.addEventListener("input", () => {
+      const val = regPasswordInput.value;
+      document.getElementById("ruleLen").classList.toggle("valid", val.length >= 6);
+      document.getElementById("ruleLetter").classList.toggle("valid", hasLetter(val));
+      document.getElementById("ruleNum").classList.toggle("valid", hasNumber(val));
+      document.getElementById("ruleSym").classList.toggle("valid", hasSymbol(val));
+    });
+
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabs.forEach((b) => b.classList.remove("active"));
+        panes.forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+        document.getElementById("forgotBox").classList.add("hidden");
+      });
+    });
+
+    document.getElementById("openForgotBtn").addEventListener("click", () => {
+      document.getElementById("loginPane").classList.remove("active");
+      document.getElementById("forgotBox").classList.remove("hidden");
+      document.getElementById("forgotEmail").value = document.getElementById("loginEmail").value.trim();
+    });
+
+    document.getElementById("closeForgotBtn").addEventListener("click", () => {
+      document.getElementById("forgotBox").classList.add("hidden");
+      document.getElementById("loginPane").classList.add("active");
+    });
+
+    document.getElementById("sendCodeBtn").addEventListener("click", async () => {
+      const forgotMsg = document.getElementById("forgotMsg");
+      const btn = document.getElementById("sendCodeBtn");
+      const email = document.getElementById("forgotEmail").value.trim().toLowerCase();
+      if (!email) return showMsg(forgotMsg, "أدخل البريد الإلكتروني أولاً.");
+      btn.disabled = true; btn.textContent = "جاري الإرسال...";
+      try {
+        await postPayload({ action: "requestResetCode", email });
+        document.getElementById("resetStep2").classList.remove("hidden");
+        showMsg(forgotMsg, "تم إرسال كود التأكيد إلى بريدك (تحقق من الـ Spam أيضاً).", true);
+      } catch (_) {
+        showMsg(forgotMsg, "تعذر إرسال الكود، حاول مرة أخرى.");
+      } finally {
+        btn.disabled = false; btn.textContent = "إرسال كود التأكيد إلى البريد";
+      }
+    });
+
+    document.getElementById("confirmResetBtn").addEventListener("click", async () => {
+      const forgotMsg = document.getElementById("forgotMsg");
+      const btn = document.getElementById("confirmResetBtn");
+      const email = document.getElementById("forgotEmail").value.trim().toLowerCase();
+      const code = document.getElementById("resetCode").value.trim();
+      const newPass = document.getElementById("newPass").value;
+      const newPassConfirm = document.getElementById("newPassConfirm").value;
+      if (!email || code.length !== 6) return showMsg(forgotMsg, "أدخل البريد وكود التأكيد المكون من 6 أرقام.");
+      if (newPass.length < 6 || !hasLetter(newPass) || !hasNumber(newPass) || !hasSymbol(newPass)) {
+        return showMsg(forgotMsg, "كلمة السر الجديدة يجب أن تحتوي على حروف وأرقام ورمز خاص (6 خانات فأكثر).");
+      }
+      if (newPass !== newPassConfirm) return showMsg(forgotMsg, "كلمتا السر الجديدتان غير متطابقتين.");
+      const newHash = await hashPassword(newPass);
+      btn.disabled = true; btn.textContent = "جاري التحديث...";
+      try {
+        const res = await fetch(`${SCRIPT_URL}?action=resetPassword&email=${encodeURIComponent(email)}&code=${encodeURIComponent(code)}&passwordHash=${encodeURIComponent(newHash)}`);
+        const data = await res.json();
+        if (!data.ok) return showMsg(forgotMsg, data.error || "كود التأكيد غير صحيح أو منتهي.");
+        showMsg(forgotMsg, "تم تغيير كلمة السر بنجاح. يمكنك تسجيل الدخول الآن.", true);
+        setTimeout(() => {
+          document.getElementById("forgotBox").classList.add("hidden");
+          document.getElementById("loginPane").classList.add("active");
+          document.getElementById("loginEmail").value = email;
+        }, 1200);
+      } catch (_) {
+        showMsg(forgotMsg, "تعذر تأكيد الكود، حاول مرة أخرى.");
+      } finally {
+        btn.disabled = false; btn.textContent = "تأكيد وتغيير كلمة السر";
+      }
+    });
+
+    roleSelect.addEventListener("change", () => {
+      const isLead = roleSelect.value === "مسؤول ملف";
+      fileField.classList.toggle("hidden", !isLead);
+      fileSelect.required = isLead;
+      if (!isLead) fileSelect.value = "";
+    });
+
+    profRoleSelect.addEventListener("change", () => {
+      const isLead = profRoleSelect.value === "مسؤول ملف";
+      profFileField.classList.toggle("hidden", !isLead);
+      if (!isLead) profFileSelect.value = "";
+    });
+
+    function readResizedImage(file, cb) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxSide = 480;
+          const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          cb(canvas.toDataURL("image/jpeg", 0.78));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    photoInput.addEventListener("change", () => {
+      const file = photoInput.files[0];
+      if (!file) return;
+      readResizedImage(file, (b64) => { photoBase64 = b64; photoPreview.src = b64; photoPreview.style.display = "block"; });
+    });
+
+    profPhotoInput.addEventListener("change", () => {
+      const file = profPhotoInput.files[0];
+      if (!file) return;
+      readResizedImage(file, (b64) => { profPhotoBase64 = b64; document.getElementById("profilePhotoPreview").src = b64; });
+    });
+
+    document.querySelectorAll(".nav-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".nav-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        const view = pill.dataset.view;
+        document.getElementById("familiesView").classList.toggle("hidden", view !== "familiesView");
+        document.getElementById("profileView").classList.toggle("hidden", view !== "profileView");
+        if (view === "profileView") fillProfileForm();
+      });
+    });
+
+    function showMsg(el, text, ok = false) { el.textContent = text; el.className = "msg " + (ok ? "ok" : "err"); }
+    function escapeAttr(val) { return String(val || "").replace(/"/g, "&quot;"); }
+    function escapeHtml(val) { return String(val || "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
+    function getBlankets(row) { return row["عدد الالحفه"] ?? row["عدد الالحفه "] ?? ""; }
+    function getStatus(row) { return row["الحالة"] || "قيد التوزيع"; }
+
+    function updateModeUI() {
+      const text = document.getElementById("modeText");
+      text.textContent = isOwner()
+        ? "وضع المالك — يمكنك الحفظ المباشر أو مراجعة طلبات التعديل والإضافة الواردة على بريدك."
+        : "وضع المتطوع — يمكنك طلب تعديل أي أسرة أو إضافة أسرة جديدة، ولن تُعتمد إلا بعد موافقة المالك على البريد.";
+    }
+
+    function renderSkeleton() {
+      document.getElementById("familiesBody").innerHTML = Array.from({ length: 5 }).map(() => `
+        <tr>${Array.from({ length: 8 }).map(() => `<td><div class="skeleton"></div></td>`).join("")}</tr>
+      `).join("");
+    }
+
+    function updateStats(rows) {
+      document.getElementById("statFamilies").textContent = rows.length;
+      document.getElementById("statBlankets").textContent = rows.reduce((sum, r) => sum + (Number(getBlankets(r)) || 0), 0);
+      document.getElementById("statVillages").textContent = new Set(rows.map((r) => String(r["القرية"] || "").trim()).filter(Boolean)).size;
+    }
+
+    function applyUserHeader(user) {
+      currentUser = user;
+      document.getElementById("dashName").textContent = user.fullName || user.email;
+      document.getElementById("dashRole").textContent = isOwner()
+        ? "مالك الموقع"
+        : (user.role === "مسؤول ملف" ? `مسؤول ملف: ${user.fileName}` : (user.role || "متطوع"));
+      const dashPhoto = document.getElementById("dashPhoto");
+      const imgSrc = user.photoBase64 || user.photoUrl || "";
+      dashPhoto.src = imgSrc; dashPhoto.style.display = imgSrc ? "block" : "none";
+      updateModeUI();
+    }
+
+    function fillProfileForm() {
+      if (!currentUser) return;
+      profPhotoBase64 = currentUser.photoBase64 || "";
+      document.getElementById("profileHeadingName").textContent = currentUser.fullName || currentUser.email;
+      document.getElementById("profileHeadingMeta").textContent = `الرقم القومي: ${currentUser.nationalId || "-"}`;
+      document.getElementById("profilePhotoPreview").src = currentUser.photoBase64 || currentUser.photoUrl || "logo-balina.png";
+      document.getElementById("profName").value = currentUser.fullName || "";
+      document.getElementById("profNationalId").value = currentUser.nationalId || "";
+      document.getElementById("profPhone").value = currentUser.phone || "";
+      document.getElementById("profEmail").value = currentUser.email || "";
+      profRoleSelect.value = currentUser.role || "متطوع";
+      const isLead = profRoleSelect.value === "مسؤول ملف";
+      profFileField.classList.toggle("hidden", !isLead);
+      profFileSelect.value = isLead ? (currentUser.fileName || "") : "";
+    }
+
+    function openDashboard(user) {
+      document.getElementById("authSection").classList.add("hidden");
+      document.getElementById("dashboard").classList.add("active");
+      applyUserHeader(user);
+      loadFamilies();
+    }
+
+    async function loadFamilies() {
+      const tbody = document.getElementById("familiesBody");
+      const dashMsg = document.getElementById("dashMsg");
+      renderSkeleton();
+      try {
+        const res = await fetch(SCRIPT_URL);
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "خطأ");
+        allFamilies = (data.rows || []).map((r, idx) => ({ ...r, _rowIndex: r._rowIndex || idx + 2 }));
+        updateStats(allFamilies);
+        populateVillages(allFamilies);
+        applyFilters();
+      } catch (_) {
+        showMsg(dashMsg, "تعذر تحميل بيانات الأسر من الشيت.");
+        tbody.innerHTML = `<tr><td colspan="8" style="padding:16px; text-align:center; color:var(--danger);">فشل التحميل.</td></tr>`;
+      }
+    }
+
+    function populateVillages(rows) {
+      const select = document.getElementById("villageFilter");
+      const current = select.value;
+      const villages = [...new Set(rows.map((r) => String(r["القرية"] || "").trim()).filter(Boolean))];
+      select.innerHTML = `<option value="">كل القرى</option>` + villages.map((v) => `<option value="${escapeAttr(v)}">${escapeHtml(v)}</option>`).join("");
+      select.value = villages.includes(current) ? current : "";
+    }
+
+    function applyFilters() {
+      const q = document.getElementById("familySearch").value.trim().toLowerCase();
+      const village = document.getElementById("villageFilter").value;
+      const status = document.getElementById("statusFilter").value;
+      filteredFamilies = allFamilies.filter((r) => {
+        const matchVillage = !village || String(r["القرية"] || "").trim() === village;
+        const matchStatus = !status || getStatus(r) === status;
+        const matchQuery = !q || [r["الاسم"], r["رقم الفون"], r["القرية"], r["العنوان بالتفصيل"]]
+          .some((v) => String(v || "").toLowerCase().includes(q));
+        return matchVillage && matchStatus && matchQuery;
+      });
+      document.getElementById("resultBar").textContent = `عرض ${filteredFamilies.length} من ${allFamilies.length} أسرة`;
+      renderFamilies(filteredFamilies);
+    }
+
+    function renderFamilies(rows) {
+      const tbody = document.getElementById("familiesBody");
+      const owner = isOwner();
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="padding:16px; text-align:center; color:var(--muted);">لا توجد بيانات مطابقة.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map((r, i) => {
+        const st = getStatus(r);
+        const badgeClass = st === "تم التسليم" ? "badge done" : (st === "تعذر الوصول" ? "badge missed" : "badge");
+        const directBtn = owner ? `<button type="button" class="save-row-btn" onclick="saveRowDirect(this)">حفظ</button>` : "";
+        return `
+          <tr data-row="${r._rowIndex}">
+            <td>${i + 1}</td>
+            <td>${escapeHtml(r["الاسم"] || "-")}</td>
+            <td>${escapeHtml(r["رقم الفون"] || "-")}</td>
+            <td>${escapeHtml(r["القرية"] || "-")}</td>
+            <td>${owner ? `<input class="cell-input addr-input" type="text" value="${escapeAttr(r["العنوان بالتفصيل"])}" placeholder="أدخل العنوان" />` : escapeHtml(r["العنوان بالتفصيل"] || "-")}</td>
+            <td style="width:105px;">${owner ? `<input class="cell-input blankets-input" type="number" min="0" value="${escapeAttr(getBlankets(r))}" placeholder="0" />` : escapeHtml(getBlankets(r) || "0")}</td>
+            <td style="width:140px;">${owner ? `<select class="cell-select status-input"><option value="قيد التوزيع" ${st === "قيد التوزيع" ? "selected" : ""}>قيد التوزيع</option><option value="تم التسليم" ${st === "تم التسليم" ? "selected" : ""}>تم التسليم</option><option value="تعذر الوصول" ${st === "تعذر الوصول" ? "selected" : ""}>تعذر الوصول</option></select>` : `<span class="${badgeClass}">${escapeHtml(st)}</span>`}</td>
+            <td>
+              <div class="row-actions">${directBtn}<button type="button" class="edit-req-btn" onclick="openEditRequest(${r._rowIndex})">تعديل</button></div>
+              <span class="row-status"></span>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function saveRowDirect(btn) {
+      const dashMsg = document.getElementById("dashMsg");
+      if (!isOwner()) return showMsg(dashMsg, "الحفظ المباشر للمالك فقط.");
+      const tr = btn.closest("tr");
+      const rowIndex = Number(tr.dataset.row);
+      const address = tr.querySelector(".addr-input").value.trim();
+      const blankets = tr.querySelector(".blankets-input").value.trim();
+      const status = tr.querySelector(".status-input").value;
+      const statusEl = tr.querySelector(".row-status");
+      btn.disabled = true; btn.textContent = "...";
+      try {
+        await postPayload({ action: "updateFamily", ownerEmail: currentUser.email, rowIndex, address, blankets, status });
+        const item = allFamilies.find((x) => x._rowIndex === rowIndex);
+        if (item) { item["العنوان بالتفصيل"] = address; item["عدد الالحفه"] = blankets; item["الحالة"] = status; }
+        updateStats(allFamilies);
+        statusEl.textContent = "تم الحفظ ✓";
+      } catch (_) {
+        statusEl.style.color = "var(--danger)"; statusEl.textContent = "فشل الحفظ";
+      } finally {
+        btn.disabled = false; btn.textContent = "حفظ";
+      }
+    }
+
+    function openModal(mode, row = null) {
+      document.getElementById("familyModal").classList.remove("hidden");
+      document.getElementById("modalMsg").className = "msg";
+      document.getElementById("modalMode").value = mode;
+      document.getElementById("modalRowIndex").value = row ? row._rowIndex : "";
+      document.getElementById("modalTitle").textContent = mode === "add" ? "إضافة أسرة جديدة (بانتظار الموافقة)" : "طلب تعديل بيانات الأسرة";
+      document.getElementById("submitModalBtn").textContent = mode === "add" ? "إرسال طلب الإضافة" : "إرسال طلب التعديل";
+      document.getElementById("mName").value = row ? (row["الاسم"] || "") : "";
+      document.getElementById("mPhone").value = row ? (row["رقم الفون"] || "") : "";
+      document.getElementById("mVillage").value = row ? (row["القرية"] || "") : "";
+      document.getElementById("mAddress").value = row ? (row["العنوان بالتفصيل"] || "") : "";
+      document.getElementById("mBlankets").value = row ? (getBlankets(row) || 0) : 0;
+      document.getElementById("mStatus").value = row ? getStatus(row) : "قيد التوزيع";
+      document.getElementById("mNotes").value = "";
+    }
+
+    function openEditRequest(rowIndex) {
+      const row = allFamilies.find((r) => r._rowIndex === rowIndex);
+      if (row) openModal("edit", row);
+    }
+
+    document.getElementById("openAddFamilyBtn").addEventListener("click", () => openModal("add"));
+    document.getElementById("closeModalBtn").addEventListener("click", () => document.getElementById("familyModal").classList.add("hidden"));
+
+    document.getElementById("familyModalForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const modalMsg = document.getElementById("modalMsg");
+      const btn = document.getElementById("submitModalBtn");
+      const mode = document.getElementById("modalMode").value;
+      const payload = {
+        action: mode === "add" ? "requestAddFamily" : "requestEditFamily",
+        rowIndex: Number(document.getElementById("modalRowIndex").value || 0),
+        name: document.getElementById("mName").value.trim(),
+        phone: document.getElementById("mPhone").value.trim(),
+        village: document.getElementById("mVillage").value.trim(),
+        address: document.getElementById("mAddress").value.trim(),
+        blankets: document.getElementById("mBlankets").value.trim(),
+        status: document.getElementById("mStatus").value,
+        notes: document.getElementById("mNotes").value.trim(),
+        requestedByName: currentUser ? currentUser.fullName : "",
+        requestedByEmail: currentUser ? currentUser.email : "",
+        createdAt: new Date().toISOString()
+      };
+      if (!payload.name || !payload.phone || !payload.village || !payload.address) return showMsg(modalMsg, "أكمل الاسم ورقم الفون والقرية والعنوان.");
+      btn.disabled = true; btn.textContent = "جاري الإرسال...";
+      try {
+        await postPayload(payload);
+        showMsg(modalMsg, "تم إرسال الطلب إلى بريد المالك (karimsabri2019@gmail.com) ولن يظهر إلا بعد الموافقة.", true);
+        setTimeout(() => document.getElementById("familyModal").classList.add("hidden"), 1300);
+      } catch (_) {
+        showMsg(modalMsg, "تعذر إرسال الطلب، حاول مرة أخرى.");
+      } finally {
+        btn.disabled = false; btn.textContent = mode === "add" ? "إرسال طلب الإضافة" : "إرسال طلب التعديل";
+      }
+    });
+
+    document.getElementById("profileForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const profileMsg = document.getElementById("profileMsg");
+      const saveBtn = document.getElementById("saveProfileBtn");
+      if (!currentUser) return;
+      const lockedNationalId = currentUser.nationalId || "";
+      const fullName = document.getElementById("profName").value.trim();
+      const phone = document.getElementById("profPhone").value.trim();
+      const email = document.getElementById("profEmail").value.trim().toLowerCase();
+      const role = profRoleSelect.value;
+      const fileName = role === "مسؤول ملف" ? profFileSelect.value : "";
+      if (!fullName || !phone || !email || !role) return showMsg(profileMsg, "تأكد من إدخال الاسم والهاتف والبريد والصفة.");
+      if (role === "مسؤول ملف" && !fileName) return showMsg(profileMsg, "اختر الملف المسؤول عنه.");
+      const updatedUser = {
+        ...currentUser, fullName, nationalId: lockedNationalId, phone, email, role, fileName,
+        photoBase64: profPhotoBase64 || currentUser.photoBase64 || "", updatedAt: new Date().toISOString()
+      };
+      saveBtn.disabled = true; saveBtn.textContent = "جاري الحفظ...";
+      try {
+        await postPayload({
+          action: "updateProfile", nationalId: lockedNationalId, fullName, phone, email, role, fileName,
+          photoBase64: profPhotoBase64 || "", updatedAt: updatedUser.updatedAt
+        });
+        localStorage.setItem("sanad_session", JSON.stringify(updatedUser));
+        applyUserHeader(updatedUser); fillProfileForm();
+        showMsg(profileMsg, "تم حفظ تعديلات الحساب بنجاح (الرقم القومي ثابت كما هو).", true);
+      } catch (_) {
+        showMsg(profileMsg, "تعذر حفظ التعديلات.");
+      } finally {
+        saveBtn.disabled = false; saveBtn.textContent = "حفظ تعديلات الحساب";
+      }
+    });
+
+    document.getElementById("familySearch").addEventListener("input", applyFilters);
+    document.getElementById("villageFilter").addEventListener("change", applyFilters);
+    document.getElementById("statusFilter").addEventListener("change", applyFilters);
+    document.getElementById("clearFiltersBtn").addEventListener("click", () => {
+      document.getElementById("familySearch").value = ""; document.getElementById("villageFilter").value = "";
+      document.getElementById("statusFilter").value = ""; applyFilters();
+    });
+    document.getElementById("refreshBtn").addEventListener("click", loadFamilies);
+
+    document.getElementById("registerPane").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const regMsg = document.getElementById("regMsg"); const registerBtn = document.getElementById("registerBtn");
+      const nationalId = document.getElementById("nationalId").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const password = document.getElementById("regPassword").value;
+      const passwordConfirm = document.getElementById("regPasswordConfirm").value;
+      const email = document.getElementById("regEmail").value.trim().toLowerCase();
+      const payload = {
+        action: "register",
+        fullName: document.getElementById("fullName").value.trim(),
+        nationalId, phone, email,
+        passwordHash: await hashPassword(password),
+        role: roleSelect.value,
+        fileName: roleSelect.value === "مسؤول ملف" ? fileSelect.value : "",
+        photoBase64,
+        createdAt: new Date().toISOString()
+      };
+      if (!payload.fullName || !/^\d{14}$/.test(nationalId) || !phone || !email || !payload.role) return showMsg(regMsg, "تأكد من إدخال جميع البيانات بشكل صحيح (الرقم القومي 14 رقم).");
+      if (password.length < 6 || !hasLetter(password) || !hasNumber(password) || !hasSymbol(password)) return showMsg(regMsg, "كلمة المرور يجب أن تكون 6 خانات على الأقل وتحتوي على حروف وأرقام ورمز خاص.");
+      if (password !== passwordConfirm) return showMsg(regMsg, "كلمتا المرور غير متطابقتين.");
+      if (payload.role === "مسؤول ملف" && !payload.fileName) return showMsg(regMsg, "اختر الملف المسؤول عنه.");
+      if (!payload.photoBase64) return showMsg(regMsg, "برجاء إرفاق صورة شخصية.");
+
+      registerBtn.disabled = true; registerBtn.textContent = "جاري الإرسال...";
+      try {
+        await postPayload(payload);
+        showMsg(regMsg, "تم إرسال طلب إنشاء الحساب إلى بريد المالك (karimsabri2019@gmail.com). لن يُفعّل الحساب إلا بعد الموافقة.", true);
+        document.getElementById("registerPane").reset();
+        photoBase64 = "";
+        photoPreview.style.display = "none";
+      } catch (_) {
+        showMsg(regMsg, "تعذر إرسال البيانات إلى الشيت.");
+      } finally {
+        registerBtn.disabled = false; registerBtn.textContent = "إرسال طلب التسجيل";
+      }
+    });
+
+    document.getElementById("loginPane").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const loginMsg = document.getElementById("loginMsg"); const loginBtn = document.getElementById("loginBtn");
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+      const pwHash = await hashPassword(password);
+      loginBtn.disabled = true; loginBtn.textContent = "جاري التحقق...";
+      try {
+        const res = await fetch(`${SCRIPT_URL}?action=login&email=${encodeURIComponent(email)}&passwordHash=${encodeURIComponent(pwHash)}`);
+        const data = await res.json();
+        if (!data.ok || !data.user) return showMsg(loginMsg, data.error || "البريد الإلكتروني أو كلمة المرور غير صحيحة.");
+        localStorage.setItem("sanad_session", JSON.stringify(data.user));
+        openDashboard(data.user);
+      } catch (_) {
+        showMsg(loginMsg, "تعذر الاتصال بالخادم.");
+      } finally {
+        loginBtn.disabled = false; loginBtn.textContent = "دخول";
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => { localStorage.removeItem("sanad_session"); location.reload(); });
+    const savedSession = JSON.parse(localStorage.getItem("sanad_session") || "null");
+    if (savedSession) openDashboard(savedSession);
+  </script>
+</body>
+</html>
