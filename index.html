@@ -20,7 +20,7 @@
     @keyframes shake { 0%, 100% { transform: translateX(0); } 25%, 75% { transform: translateX(-5px); } 50% { transform: translateX(5px); } }
     @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
     .box {
-      width: 100%; max-width: 1120px; background: var(--card); border: 1px solid var(--border);
+      width: 100%; max-width: 1180px; background: var(--card); border: 1px solid var(--border);
       border-radius: 16px; box-shadow: 0 10px 30px rgba(17, 24, 39, 0.06); padding: 28px; animation: fadeIn 0.35s ease both;
     }
     .auth-box { max-width: 520px; margin: 0 auto; }
@@ -109,6 +109,35 @@
     .edit-req-btn { background: #fff; color: #374151; border: 1px solid var(--border); padding: 5px 10px; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 0.8rem; }
     .row-status { display: block; font-size: 0.74rem; margin-top: 4px; color: var(--success); min-height: 14px; }
     .skeleton { height: 18px; border-radius: 6px; background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; }
+
+    /* قسم الحملات */
+    .campaigns-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 16px; }
+    @media (max-width: 1024px) { .campaigns-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 580px) { .campaigns-grid { grid-template-columns: 1fr; } }
+    .campaign-card {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 16px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .campaign-card.active { border-color: var(--primary); box-shadow: 0 6px 18px rgba(15, 92, 86, 0.1); }
+    .campaign-logo-wrap {
+      height: 82px; display: flex; align-items: center; justify-content: center;
+      background: #f9fafb; border-radius: 10px; padding: 8px;
+    }
+    .campaign-logo-wrap img { max-height: 66px; max-width: 100%; object-fit: contain; }
+    .campaign-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .campaign-title { margin: 0; font-size: 1rem; font-weight: 800; color: var(--text); }
+    .campaign-sub { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); }
+    .campaign-panel {
+      margin-top: 18px; background: #fafafa; border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+    }
+    .campaign-panel-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 14px; border-bottom: 1px solid #e5e7eb;
+    }
+    .campaign-panel-brand { display: flex; align-items: center; gap: 12px; }
+    .campaign-panel-brand img { height: 52px; width: auto; object-fit: contain; background: #fff; padding: 6px; border-radius: 8px; border: 1px solid var(--border); }
+
     .modal-backdrop { position: fixed; inset: 0; background: rgba(17, 24, 39, 0.45); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
     .modal-card { width: 100%; max-width: 520px; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 24px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.16); }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
@@ -141,8 +170,8 @@
 
       <form id="loginPane" class="form-pane active" novalidate>
         <div class="field">
-          <label for="loginEmail">البريد الإلكتروني</label>
-          <input id="loginEmail" type="email" required placeholder="example@mail.com" />
+          <label for="loginEmail">البريد الإلكتروني أو اسم المستخدم (للأدمن)</label>
+          <input id="loginEmail" type="text" required placeholder="example@mail.com أو اسم مستخدم الأدمن" />
         </div>
         <div class="field">
           <label for="loginPassword">كلمة المرور</label>
@@ -197,22 +226,10 @@
       </div>
 
       <form id="registerPane" class="form-pane" novalidate>
-        <div class="field">
-          <label for="fullName">الاسم كامل (رباعي)</label>
-          <input id="fullName" type="text" required placeholder="اكتب الاسم الرباعي" />
-        </div>
-        <div class="field">
-          <label for="nationalId">الرقم القومي</label>
-          <input id="nationalId" type="text" inputmode="numeric" maxlength="14" required placeholder="14 رقم" />
-        </div>
-        <div class="field">
-          <label for="phone">رقم الهاتف</label>
-          <input id="phone" type="tel" inputmode="numeric" required placeholder="01xxxxxxxxx" />
-        </div>
-        <div class="field">
-          <label for="regEmail">البريد الإلكتروني</label>
-          <input id="regEmail" type="email" required placeholder="example@gmail.com" />
-        </div>
+        <div class="field"><label for="fullName">الاسم كامل (رباعي)</label><input id="fullName" type="text" required placeholder="اكتب الاسم الرباعي" /></div>
+        <div class="field"><label for="nationalId">الرقم القومي</label><input id="nationalId" type="text" inputmode="numeric" maxlength="14" required placeholder="14 رقم" /></div>
+        <div class="field"><label for="phone">رقم الهاتف</label><input id="phone" type="tel" inputmode="numeric" required placeholder="01xxxxxxxxx" /></div>
+        <div class="field"><label for="regEmail">البريد الإلكتروني</label><input id="regEmail" type="email" required placeholder="example@gmail.com" /></div>
         <div class="field">
           <label for="regPassword">كلمة المرور</label>
           <div class="input-wrap">
@@ -246,15 +263,12 @@
           <label id="fileLabel" for="fileSelect">اختر الملف</label>
           <select id="fileSelect">
             <option value="">اختر الملف المسؤول عنه</option>
-            <option value="it">it</option><option value="تنمية">تنمية</option>
-            <option value="ادارة حالة">ادارة حالة</option><option value="ميديا">ميديا</option>
-            <option value="الاحتياجات الاساسية">الاحتياجات الاساسية</option><option value="تواصل">تواصل</option>
-            <option value="بيست باديز">بيست باديز</option><option value="طبي">طبي</option>
-            <option value="كهاتين">كهاتين</option><option value="دوي">دوي</option>
-            <option value="الاطفال">الاطفال</option><option value="عيش وملح">عيش وملح</option>
-            <option value="السبورة المحروسة">السبورة المحروسة</option><option value="المعارض">المعارض</option>
-            <option value="الاستقبال">الاستقبال</option><option value="التفعيل والتسكين">التفعيل والتسكين</option>
-            <option value="الطوارئ">الطوارئ</option><option value="الجذب">الجذب</option>
+            <option value="it">it</option><option value="تنمية">تنمية</option><option value="ادارة حالة">ادارة حالة</option>
+            <option value="ميديا">ميديا</option><option value="الاحتياجات الاساسية">الاحتياجات الاساسية</option><option value="تواصل">تواصل</option>
+            <option value="بيست باديز">بيست باديز</option><option value="طبي">طبي</option><option value="كهاتين">كهاتين</option>
+            <option value="دوي">دوي</option><option value="الاطفال">الاطفال</option><option value="عيش وملح">عيش وملح</option>
+            <option value="السبورة المحروسة">السبورة المحروسة</option><option value="المعارض">المعارض</option><option value="الاستقبال">الاستقبال</option>
+            <option value="التفعيل والتسكين">التفعيل والتسكين</option><option value="الطوارئ">الطوارئ</option><option value="الجذب">الجذب</option>
           </select>
         </div>
         <div class="field">
@@ -277,6 +291,7 @@
         </div>
         <div class="nav-pills">
           <button type="button" class="nav-pill active" data-view="familiesView">بيانات الأسر</button>
+          <button type="button" class="nav-pill" data-view="campaignsView">الحملات</button>
           <button type="button" class="nav-pill" data-view="profileView">حسابي</button>
           <button type="button" class="nav-pill hidden" id="volunteersTabBtn" data-view="volunteersView">المتطوعين</button>
           <button type="button" class="nav-pill hidden" id="statsTabBtn" data-view="statsView">إحصائيات</button>
@@ -326,12 +341,57 @@
         <div class="table-wrap">
           <table>
             <thead>
-              <tr>
-                <th>#</th><th>الاسم</th><th>رقم الفون</th><th>القرية</th><th>العنوان بالتفصيل</th><th>عدد الألحفة</th><th>الحالة</th><th>إجراء</th>
-              </tr>
+              <tr><th>#</th><th>الاسم</th><th>رقم الفون</th><th>القرية</th><th>العنوان بالتفصيل</th><th>عدد الألحفة</th><th>الحالة</th><th>إجراء</th></tr>
             </thead>
             <tbody id="familiesBody"></tbody>
           </table>
+        </div>
+      </div>
+
+      <div id="campaignsView" class="hidden">
+        <div class="campaigns-grid" id="campaignsGrid"></div>
+
+        <div class="campaign-panel" id="campaignPanel">
+          <div class="campaign-panel-head">
+            <div class="campaign-panel-brand">
+              <img id="activeCampaignLogo" src="دفا ازرق.png" alt="لوجو الحملة" />
+              <div>
+                <h3 id="activeCampaignTitle" style="margin:0; color:var(--primary); font-size:1.12rem;"></h3>
+                <p id="activeCampaignDesc" style="margin:3px 0 0; color:var(--muted); font-size:0.86rem;"></p>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" id="addCampaignFamilyBtn" class="btn btn-warm">+ إضافة للحملة</button>
+              <button type="button" id="exportCampaignBtn" class="btn btn-outline">تصدير كشف الحملة (CSV)</button>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat-card"><div class="stat-label">أسر الحملة</div><div id="campStatTotal" class="stat-val">0</div></div>
+            <div class="stat-card"><div class="stat-label">تم التسليم</div><div id="campStatDone" class="stat-val">0</div></div>
+            <div class="stat-card"><div class="stat-label" id="campQtyLabel">إجمالي الكمية</div><div id="campStatQty" class="stat-val">0</div></div>
+          </div>
+
+          <div class="toolbar">
+            <input id="campSearch" type="text" placeholder="ابحث داخل الحملة بالاسم أو القرية أو الهاتف..." />
+            <select id="campVillageFilter"><option value="">كل القرى</option></select>
+            <select id="campStatusFilter">
+              <option value="">كل الحالات</option>
+              <option value="قيد التوزيع">قيد التوزيع</option>
+              <option value="تم التسليم">تم التسليم</option>
+              <option value="تعذر الوصول">تعذر الوصول</option>
+            </select>
+            <button type="button" id="campClearBtn" class="btn btn-outline">مسح البحث</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>#</th><th>الاسم</th><th>رقم الفون</th><th>القرية</th><th>العنوان بالتفصيل</th><th id="campQtyCol">الكمية</th><th>الحالة</th><th>إجراء</th></tr>
+              </thead>
+              <tbody id="campaignBody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
@@ -433,11 +493,12 @@
       </div>
       <input type="hidden" id="modalMode" value="add" />
       <input type="hidden" id="modalRowIndex" value="" />
+      <input type="hidden" id="modalCampaign" value="main" />
       <div class="modal-grid">
         <div class="field"><label for="mName">الاسم</label><input id="mName" type="text" required placeholder="اسم رب الأسرة" /></div>
         <div class="field"><label for="mPhone">رقم الفون</label><input id="mPhone" type="tel" required placeholder="01xxxxxxxxx" /></div>
         <div class="field"><label for="mVillage">القرية</label><input id="mVillage" type="text" required placeholder="اسم القرية" /></div>
-        <div class="field"><label for="mBlankets">عدد الألحفة</label><input id="mBlankets" type="number" min="0" required placeholder="0" /></div>
+        <div class="field"><label id="mQtyLabel" for="mBlankets">عدد الألحفة</label><input id="mBlankets" type="number" min="0" required placeholder="0" /></div>
       </div>
       <div class="field"><label for="mAddress">العنوان بالتفصيل</label><input id="mAddress" type="text" required placeholder="الشارع / العلامة المميزة" /></div>
       <div class="field">
@@ -456,6 +517,13 @@
     const SESSION_USER_KEY = "sanad_session";
     const SESSION_TOKEN_KEY = "sanad_session_token";
 
+    const CAMPAIGNS = [
+      { key: "schools", title: "حملة المدارس", desc: "شنط وأدوات مدرسية للأسر المستحقة", logo: "9اسطر.png", qtyLabel: "عدد الشنط", badge: "موسمية", badgeClass: "badge" },
+      { key: "dafa", title: "حملة دفا وأمان", desc: "توزيع الألحفة والبطاطين الشتوية", logo: "دفا ازرق.png", qtyLabel: "عدد الألحفة", badge: "نشطة", badgeClass: "badge done" },
+      { key: "ramadan", title: "حملة رمضان", desc: "كراتين وإفطار الأسر في البلينا", logo: "الود موصول ازرق.png", qtyLabel: "عدد الكراتين", badge: "موسمية", badgeClass: "badge pending" },
+      { key: "adha", title: "حملة الأضاحي", desc: "توزيع لحوم وصكوك الأضاحي", logo: "الاضاحي ازرق.png", qtyLabel: "عدد الحصص", badge: "أرشيف", badgeClass: "badge" }
+    ];
+
     const tabs = document.querySelectorAll(".tab-btn");
     const panes = document.querySelectorAll(".form-pane");
     const roleSelect = document.getElementById("roleSelect");
@@ -471,14 +539,28 @@
     const profPhotoInput = document.getElementById("profPhotoInput");
 
     let photoBase64 = "", profPhotoBase64 = "", currentUser = null, allFamilies = [], filteredFamilies = [];
+    let activeCampaignKey = "dafa";
+    const campaignDataMap = { schools: [], dafa: [], ramadan: [], adha: [] };
 
     const normalizeEmail = (e) => String(e || "").trim().toLowerCase();
-    const isOwner = () => Boolean(currentUser && normalizeEmail(currentUser.email) === OWNER_EMAIL);
+    const isOwner = () => Boolean(currentUser && (currentUser.isMainAdmin || normalizeEmail(currentUser.email) === OWNER_EMAIL));
     const canEditFamiliesDirectly = () => Boolean(currentUser && (isOwner() || String(currentUser.roleType || "").toLowerCase() === "family_editor"));
     const hasLetter = (s) => /[A-Za-z\u0600-\u06FF]/.test(s);
     const hasNumber = (s) => /\d/.test(s);
     const hasSymbol = (s) => /[^A-Za-z0-9\u0600-\u06FF\s]/.test(s);
     const isQuadName = (name) => String(name || "").trim().split(/\s+/).filter(Boolean).length >= 4;
+
+    function isValidLoginIdentifier(val) {
+      const clean = String(val || "").trim().toLowerCase();
+      if (!clean || /\s|,/.test(clean)) return false;
+      if (/^[a-z0-9_.-]{3,40}$/.test(clean) && !clean.includes("@")) return true;
+      const m = clean.match(/^[a-z0-9._%+-]+@([a-z0-9-]+(?:\.[a-z0-9-]+)+)$/);
+      if (!m) return false;
+      const typos = ["gmial.com", "gmai.com", "gamil.com", "gnail.com", "gmail.con", "gmail.cm", "yaho.com", "yahoo.con", "ymail.com", "hotmal.com", "hotmail.con", "outlok.com", "outlook.con"];
+      if (typos.includes(m[1])) return false;
+      const tld = m[1].split(".").pop();
+      return tld.length >= 2 && tld.length <= 6;
+    }
 
     function isValidEmailDomain(email) {
       const clean = normalizeEmail(email);
@@ -561,7 +643,7 @@
     function showMsg(el, text, ok = false) { el.textContent = text; el.className = "msg " + (ok ? "ok" : "err"); }
     function escapeAttr(val) { return String(val == null ? "" : val).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
     function escapeHtml(val) { return String(val || "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
-    function getBlankets(row) { return row["عدد الالحفه"] ?? row["عدد الالحفه "] ?? ""; }
+    function getBlankets(row) { return row["عدد الالحفه"] ?? row["عدد الالحفه "] ?? row["الكمية"] ?? ""; }
     function getStatus(row) { return row["الحالة"] || "قيد التوزيع"; }
 
     document.querySelectorAll(".eye-btn").forEach((btn) => btn.addEventListener("click", () => {
@@ -605,7 +687,6 @@
       document.getElementById("forgotBox").classList.remove("hidden");
       document.getElementById("forgotEmail").value = normalizeEmail(document.getElementById("loginEmail").value);
     });
-
     document.getElementById("closeForgotBtn").addEventListener("click", () => {
       document.getElementById("forgotBox").classList.add("hidden");
       document.getElementById("loginPane").classList.add("active");
@@ -619,7 +700,7 @@
       try {
         await postPayload({ action: "requestResetCode", email });
         document.getElementById("resetStep2").classList.remove("hidden");
-        showMsg(forgotMsg, "تم إرسال كود التأكيد إلى بريدك (تحقق من الـ Spam أيضاً).", true);
+        showMsg(forgotMsg, "تم إرسال كود التأكيد إلى بريدك.", true);
       } catch (_) { showMsg(forgotMsg, "تعذر إرسال الكود، حاول مرة أخرى."); }
       finally { btn.disabled = false; btn.textContent = "إرسال كود التأكيد إلى البريد"; }
     });
@@ -629,21 +710,16 @@
       const email = normalizeEmail(document.getElementById("forgotEmail").value);
       const code = document.getElementById("resetCode").value.trim();
       const newPass = document.getElementById("newPass").value, newPassConfirm = document.getElementById("newPassConfirm").value;
-      if (!isValidEmailDomain(email) || code.length !== 6) return showMsg(forgotMsg, "أدخل بريداً صحيحاً وكود التأكيد المكون من 6 أرقام.");
-      if (newPass.length < 6 || !hasLetter(newPass) || !hasNumber(newPass) || !hasSymbol(newPass)) return showMsg(forgotMsg, "كلمة السر الجديدة يجب أن تحتوي على حروف وأرقام ورمز خاص (6 خانات فأكثر).");
-      if (newPass !== newPassConfirm) return showMsg(forgotMsg, "كلمتا السر الجديدتان غير متطابقتين.");
-      const newHash = await hashPassword(newPass);
+      if (!isValidEmailDomain(email) || code.length !== 6) return showMsg(forgotMsg, "أدخل بريداً صحيحاً وكود التأكيد.");
+      if (newPass.length < 6 || !hasLetter(newPass) || !hasNumber(newPass) || !hasSymbol(newPass)) return showMsg(forgotMsg, "كلمة السر يجب أن تحتوي على حروف وأرقام ورمز خاص.");
+      if (newPass !== newPassConfirm) return showMsg(forgotMsg, "كلمتا السر غير متطابقتين.");
       btn.disabled = true; btn.textContent = "جاري التحديث...";
       try {
-        const data = (await postPayload({ action: "resetPassword", email, code, passwordHash: newHash })).json || {};
+        const data = (await postPayload({ action: "resetPassword", email, code, passwordHash: await hashPassword(newPass) })).json || {};
         if (!data.ok) return showMsg(forgotMsg, data.error || "كود التأكيد غير صحيح أو منتهي.");
-        showMsg(forgotMsg, "تم تغيير كلمة السر بنجاح. يمكنك تسجيل الدخول الآن.", true);
-        setTimeout(() => {
-          document.getElementById("forgotBox").classList.add("hidden");
-          document.getElementById("loginPane").classList.add("active");
-          document.getElementById("loginEmail").value = email;
-        }, 1200);
-      } catch (_) { showMsg(forgotMsg, "تعذر تأكيد الكود، حاول مرة أخرى."); }
+        showMsg(forgotMsg, "تم تغيير كلمة السر بنجاح.", true);
+        setTimeout(() => { document.getElementById("forgotBox").classList.add("hidden"); document.getElementById("loginPane").classList.add("active"); document.getElementById("loginEmail").value = email; }, 1200);
+      } catch (_) { showMsg(forgotMsg, "تعذر تأكيد الكود."); }
       finally { btn.disabled = false; btn.textContent = "تأكيد وتغيير كلمة السر"; }
     });
 
@@ -669,9 +745,11 @@
     function switchView(view) {
       document.querySelectorAll(".nav-pill").forEach((p) => p.classList.toggle("active", p.dataset.view === view));
       document.getElementById("familiesView").classList.toggle("hidden", view !== "familiesView");
+      document.getElementById("campaignsView").classList.toggle("hidden", view !== "campaignsView");
       document.getElementById("profileView").classList.toggle("hidden", view !== "profileView");
       document.getElementById("volunteersView").classList.toggle("hidden", view !== "volunteersView" || !isOwner());
       document.getElementById("statsView").classList.toggle("hidden", view !== "statsView" || !isOwner());
+      if (view === "campaignsView") { renderCampaignCards(); renderActiveCampaign(); }
       if (view === "profileView") fillProfileForm();
       if (view === "volunteersView" && isOwner()) loadVolunteers();
       if (view === "statsView" && isOwner()) loadStats();
@@ -683,10 +761,8 @@
     function updateModeUI() {
       const text = document.getElementById("modeText");
       text.textContent = isOwner()
-        ? "وضع المالك — صلاحيات كاملة: تعديل الأسر المباشر، إدارة المتطوعين، والإحصائيات."
-        : (canEditFamiliesDirectly()
-          ? "وضع محرر الأسر — يمكنك إضافة وتعديل بيانات الأسر مباشرة."
-          : "وضع المتطوع — يمكنك طلب تعديل أي أسرة أو إضافة أسرة جديدة، ولن تُعتمد إلا بعد موافقة المالك.");
+        ? "وضع المالك — صلاحيات كاملة: تعديل الأسر والحملات المباشر، إدارة المتطوعين، والإحصائيات."
+        : (canEditFamiliesDirectly() ? "وضع محرر الأسر — يمكنك إضافة وتعديل بيانات الأسر مباشرة." : "وضع المتطوع — يمكنك طلب تعديل أو إضافة أسرة وتُعتمد بعد موافقة المالك.");
     }
 
     function renderSkeleton() {
@@ -747,7 +823,16 @@
         const data = (await postPayload({ action: "listFamilies" })).json || {};
         if (!data.ok) throw new Error(data.error || "خطأ");
         allFamilies = (data.rows || []).map((r, idx) => ({ ...r, _rowIndex: r._rowIndex || idx + 2 }));
+        // توزيع مبدئي آمن للحملات إذا أعاد الباك إند campaigns أو الاعتماد على بيانات الشيت الرئيسية
+        if (data.campaigns && typeof data.campaigns === "object") {
+          CAMPAIGNS.forEach((c) => { campaignDataMap[c.key] = data.campaigns[c.key] || []; });
+        } else {
+          campaignDataMap.dafa = [...allFamilies];
+        }
         updateStats(allFamilies); populateVillages(allFamilies); applyFilters();
+        if (!document.getElementById("campaignsView").classList.contains("hidden")) {
+          renderCampaignCards(); renderActiveCampaign();
+        }
       } catch (_) {
         showMsg(dashMsg, "تعذر تحميل بيانات الأسر من الشيت.");
         tbody.innerHTML = `<tr><td colspan="8" style="padding:16px; text-align:center; color:var(--danger);">فشل التحميل.</td></tr>`;
@@ -785,6 +870,97 @@
       }).join("");
     }
 
+    function renderCampaignCards() {
+      const grid = document.getElementById("campaignsGrid");
+      grid.innerHTML = CAMPAIGNS.map((c) => {
+        const count = (campaignDataMap[c.key] || []).length;
+        const isAct = c.key === activeCampaignKey;
+        return `
+          <div class="campaign-card ${isAct ? "active" : ""}">
+            <div>
+              <div class="campaign-logo-wrap"><img src="${escapeAttr(c.logo)}" alt="${escapeAttr(c.title)}" /></div>
+              <div class="campaign-head" style="margin-top:10px;">
+                <h4 class="campaign-title">${escapeHtml(c.title)}</h4>
+                <span class="${c.badgeClass}">${escapeHtml(c.badge)}</span>
+              </div>
+              <p class="campaign-sub">${escapeHtml(c.desc)}</p>
+              <p class="campaign-sub" style="margin-top:6px; font-weight:700; color:var(--primary);">المسجلون: ${count} أسرة</p>
+            </div>
+            <button type="button" class="btn ${isAct ? "btn-dark" : "btn-outline"}" style="width:100%;" onclick="selectCampaign('${c.key}')">فتح صفحة الحملة</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectCampaign(key) {
+      activeCampaignKey = key;
+      document.getElementById("campSearch").value = "";
+      document.getElementById("campVillageFilter").value = "";
+      document.getElementById("campStatusFilter").value = "";
+      renderCampaignCards();
+      renderActiveCampaign();
+    }
+
+    function renderActiveCampaign() {
+      const camp = CAMPAIGNS.find((c) => c.key === activeCampaignKey) || CAMPAIGNS[1];
+      const rows = campaignDataMap[camp.key] || [];
+      document.getElementById("activeCampaignLogo").src = camp.logo;
+      document.getElementById("activeCampaignTitle").textContent = camp.title;
+      document.getElementById("activeCampaignDesc").textContent = camp.desc;
+      document.getElementById("campQtyLabel").textContent = `إجمالي ${camp.qtyLabel}`;
+      document.getElementById("campQtyCol").textContent = camp.qtyLabel;
+
+      document.getElementById("campStatTotal").textContent = rows.length;
+      document.getElementById("campStatDone").textContent = rows.filter((r) => getStatus(r) === "تم التسليم").length;
+      document.getElementById("campStatQty").textContent = rows.reduce((s, r) => s + (Number(getBlankets(r)) || 0), 0);
+
+      const vSel = document.getElementById("campVillageFilter"), curV = vSel.value;
+      const villages = [...new Set(rows.map((r) => String(r["القرية"] || "").trim()).filter(Boolean))];
+      vSel.innerHTML = `<option value="">كل القرى</option>` + villages.map((v) => `<option value="${escapeAttr(v)}">${escapeHtml(v)}</option>`).join("");
+      vSel.value = villages.includes(curV) ? curV : "";
+
+      const q = document.getElementById("campSearch").value.trim().toLowerCase();
+      const st = document.getElementById("campStatusFilter").value;
+      const filtered = rows.filter((r) => (!curV || String(r["القرية"] || "").trim() === curV) && (!st || getStatus(r) === st) && (!q || [r["الاسم"], r["رقم الفون"], r["القرية"], r["العنوان بالتفصيل"]].some((v) => String(v || "").toLowerCase().includes(q))));
+
+      const tbody = document.getElementById("campaignBody");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="padding:16px; text-align:center; color:var(--muted);">لا توجد بيانات مسجلة لهذه الحملة بعد.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filtered.map((r, i) => {
+        const s = getStatus(r), badgeClass = s === "تم التسليم" ? "badge done" : (s === "تعذر الوصول" ? "badge missed" : "badge");
+        return `<tr>
+          <td>${i + 1}</td><td>${escapeHtml(r["الاسم"] || "-")}</td><td>${escapeHtml(r["رقم الفون"] || "-")}</td><td>${escapeHtml(r["القرية"] || "-")}</td>
+          <td>${escapeHtml(r["العنوان بالتفصيل"] || "-")}</td><td>${escapeHtml(getBlankets(r) || "0")}</td><td><span class="${badgeClass}">${escapeHtml(s)}</span></td>
+          <td><button type="button" class="edit-req-btn" onclick="openCampaignEdit(${r._rowIndex || 0})">تعديل</button></td>
+        </tr>`;
+      }).join("");
+    }
+
+    function openCampaignEdit(rowIndex) {
+      const rows = campaignDataMap[activeCampaignKey] || [];
+      const row = rows.find((r) => Number(r._rowIndex) === Number(rowIndex)) || null;
+      openModal("edit", row, activeCampaignKey);
+    }
+
+    document.getElementById("addCampaignFamilyBtn").addEventListener("click", () => openModal("add", null, activeCampaignKey));
+    document.getElementById("campSearch").addEventListener("input", renderActiveCampaign);
+    document.getElementById("campVillageFilter").addEventListener("change", renderActiveCampaign);
+    document.getElementById("campStatusFilter").addEventListener("change", renderActiveCampaign);
+    document.getElementById("campClearBtn").addEventListener("click", () => {
+      document.getElementById("campSearch").value = ""; document.getElementById("campVillageFilter").value = ""; document.getElementById("campStatusFilter").value = "";
+      renderActiveCampaign();
+    });
+    document.getElementById("exportCampaignBtn").addEventListener("click", () => {
+      const camp = CAMPAIGNS.find((c) => c.key === activeCampaignKey) || CAMPAIGNS[1];
+      const rows = campaignDataMap[camp.key] || [];
+      const headers = ["الاسم", "رقم الفون", "القرية", "العنوان بالتفصيل", camp.qtyLabel, "الحالة"];
+      const csv = [headers.join(","), ...rows.map((r) => [r["الاسم"], r["رقم الفون"], r["القرية"], r["العنوان بالتفصيل"], getBlankets(r) || 0, getStatus(r)].map((v) => `"${String(v || "").replace(/"/g, '""')}"`).join(","))].join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${camp.key}_balina.csv`; a.click();
+    });
+
     async function saveRowDirect(btn) {
       if (!canEditFamiliesDirectly()) return showMsg(document.getElementById("dashMsg"), "الحفظ المباشر للمالك أو محرري الأسر فقط.");
       const tr = btn.closest("tr"), rowIndex = Number(tr.dataset.row);
@@ -800,14 +976,19 @@
       finally { btn.disabled = false; btn.textContent = "حفظ"; }
     }
 
-    function openModal(mode, row = null) {
+    function openModal(mode, row = null, campaignKey = "main") {
       const direct = canEditFamiliesDirectly();
+      const camp = CAMPAIGNS.find((c) => c.key === campaignKey);
       document.getElementById("familyModal").classList.remove("hidden");
       document.getElementById("modalMsg").className = "msg";
       document.getElementById("modalMode").value = mode;
-      document.getElementById("modalRowIndex").value = row ? row._rowIndex : "";
-      document.getElementById("modalTitle").textContent = mode === "add" ? (direct ? "إضافة أسرة جديدة (اعتماد مباشر)" : "إضافة أسرة جديدة (بانتظار الموافقة)") : (direct ? "تعديل بيانات الأسرة (اعتماد مباشر)" : "طلب تعديل بيانات الأسرة");
-      document.getElementById("submitModalBtn").textContent = direct ? (mode === "add" ? "حفظ الأسرة مباشرة" : "حفظ التعديل مباشرة") : (mode === "add" ? "إرسال طلب الإضافة" : "إرسال طلب التعديل");
+      document.getElementById("modalRowIndex").value = row ? (row._rowIndex || "") : "";
+      document.getElementById("modalCampaign").value = campaignKey;
+      document.getElementById("mQtyLabel").textContent = camp ? camp.qtyLabel : "عدد الألحفة";
+      document.getElementById("modalTitle").textContent = mode === "add"
+        ? (camp ? `إضافة إلى ${camp.title}` : (direct ? "إضافة أسرة جديدة (اعتماد مباشر)" : "إضافة أسرة جديدة (بانتظار الموافقة)"))
+        : (camp ? `تعديل في ${camp.title}` : (direct ? "تعديل بيانات الأسرة (اعتماد مباشر)" : "طلب تعديل بيانات الأسرة"));
+      document.getElementById("submitModalBtn").textContent = direct ? "حفظ مباشرة" : "إرسال للموافقة";
       document.getElementById("mName").value = row ? (row["الاسم"] || "") : "";
       document.getElementById("mPhone").value = row ? (row["رقم الفون"] || "") : "";
       document.getElementById("mVillage").value = row ? (row["القرية"] || "") : "";
@@ -817,15 +998,17 @@
       document.getElementById("mNotes").value = "";
     }
 
-    function openEditRequest(rowIndex) { const row = allFamilies.find((r) => r._rowIndex === rowIndex); if (row) openModal("edit", row); }
-    document.getElementById("openAddFamilyBtn").addEventListener("click", () => openModal("add"));
+    function openEditRequest(rowIndex) { const row = allFamilies.find((r) => r._rowIndex === rowIndex); if (row) openModal("edit", row, "main"); }
+    document.getElementById("openAddFamilyBtn").addEventListener("click", () => openModal("add", null, "main"));
     document.getElementById("closeModalBtn").addEventListener("click", () => document.getElementById("familyModal").classList.add("hidden"));
 
     document.getElementById("familyModalForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const modalMsg = document.getElementById("modalMsg"), btn = document.getElementById("submitModalBtn"), mode = document.getElementById("modalMode").value;
+      const modalMsg = document.getElementById("modalMsg"), btn = document.getElementById("submitModalBtn");
+      const mode = document.getElementById("modalMode").value, campaignKey = document.getElementById("modalCampaign").value;
       const payload = {
         action: mode === "add" ? "requestAddFamily" : "requestEditFamily",
+        campaignKey,
         rowIndex: Number(document.getElementById("modalRowIndex").value || 0),
         name: document.getElementById("mName").value.trim(), phone: document.getElementById("mPhone").value.trim(),
         village: document.getElementById("mVillage").value.trim(), address: document.getElementById("mAddress").value.trim(),
@@ -836,8 +1019,14 @@
       btn.disabled = true; btn.textContent = "جاري الإرسال...";
       try {
         await postPayload(payload);
-        showMsg(modalMsg, canEditFamiliesDirectly() ? "تم حفظ بيانات الأسرة مباشرة في الشيت." : "تم إرسال الطلب إلى بريد المالك للموافقة.", true);
-        setTimeout(() => { document.getElementById("familyModal").classList.add("hidden"); if (canEditFamiliesDirectly()) loadFamilies(); }, 1200);
+        if (campaignKey !== "main" && canEditFamiliesDirectly()) {
+          const entry = { "الاسم": payload.name, "رقم الفون": payload.phone, "القرية": payload.village, "العنوان بالتفصيل": payload.address, "الكمية": payload.blankets, "الحالة": payload.status, _rowIndex: payload.rowIndex || Date.now() };
+          campaignDataMap[campaignKey] = campaignDataMap[campaignKey] || [];
+          if (mode === "add") campaignDataMap[campaignKey].push(entry);
+          renderCampaignCards(); renderActiveCampaign();
+        }
+        showMsg(modalMsg, canEditFamiliesDirectly() ? "تم حفظ البيانات بنجاح." : "تم إرسال الطلب إلى بريد المالك للموافقة.", true);
+        setTimeout(() => { document.getElementById("familyModal").classList.add("hidden"); if (canEditFamiliesDirectly() && campaignKey === "main") loadFamilies(); }, 1000);
       } catch (_) { showMsg(modalMsg, "تعذر إرسال الطلب، حاول مرة أخرى."); }
       finally { btn.disabled = false; }
     });
@@ -951,19 +1140,20 @@
       e.preventDefault();
       document.getElementById("authNotice").style.display = "none";
       const loginMsg = document.getElementById("loginMsg"), loginBtn = document.getElementById("loginBtn");
-      const email = normalizeEmail(document.getElementById("loginEmail").value), password = document.getElementById("loginPassword").value;
-      if (!isValidEmailDomain(email)) return showMsg(loginMsg, "تأكد من كتابة البريد الإلكتروني ونطاقه بشكل صحيح.");
+      const identifier = String(document.getElementById("loginEmail").value || "").trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+      if (!isValidLoginIdentifier(identifier)) return showMsg(loginMsg, "تأكد من كتابة البريد الإلكتروني أو اسم المستخدم بشكل صحيح.");
       loginBtn.disabled = true; loginBtn.textContent = "جاري التحقق...";
       try {
         const dev = await getClientDeviceInfo();
-        const data = (await postPayload({ action: "login", email, passwordHash: await hashPassword(password), ...dev })).json || {};
+        const data = (await postPayload({ action: "login", email: identifier, username: identifier, passwordHash: await hashPassword(password), ...dev })).json || {};
         if (data.code === "ACCOUNT_DISABLED" || data.code === "ACCOUNT_BLOCKED" || data.code === "IP_BLOCKED") {
           loginMsg.className = "msg";
           document.getElementById("authNoticeText").textContent = data.error;
           document.getElementById("authNotice").style.display = "block";
           return;
         }
-        if (!data.ok || !data.user) return showMsg(loginMsg, data.error || "البريد الإلكتروني أو كلمة المرور غير صحيحة.");
+        if (!data.ok || !data.user) return showMsg(loginMsg, data.error || "بيانات الدخول غير صحيحة.");
         sessionStorage.setItem(SESSION_TOKEN_KEY, data.sessionToken);
         sessionStorage.setItem(SESSION_USER_KEY, JSON.stringify(data.user));
         openDashboard(data.user, Boolean(data.firstLogin));
