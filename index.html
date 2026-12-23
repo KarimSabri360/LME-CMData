@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="logo-balina.png" />
   <title>بيانات أسر صناع الحياة البلينا 2026-2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #f4f7f6;
@@ -19,16 +22,19 @@
       --success: #15803d;
       --warn: #b45309;
     }
-    * { box-sizing: border-box; font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif; }
+    * {
+      box-sizing: border-box;
+      font-family: "RPT", "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+    }
     body {
       margin: 0;
       min-height: 100vh;
       background: var(--bg);
       color: var(--text);
-      padding: 18px 14px 32px;
+      padding: 16px 12px 28px;
     }
     .shell {
-      max-width: 1360px;
+      max-width: 1400px;
       margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--border);
@@ -76,11 +82,25 @@
     .wa-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; background: #22a06b; color: #fff; text-decoration: none; font-weight: 700; font-size: 0.82rem; border: 0; cursor: pointer; }
     .photo-preview { width: 72px; height: 72px; object-fit: cover; border-radius: 50%; border: 2px solid var(--primary); display: none; margin: 8px auto 0; }
 
-    /* Topbar like reference */
+    /* Topbar: Logo + Title on the RIGHT */
     .topbar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 12px 20px; background: #fff; border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
     }
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-box img { height: 44px; width: auto; object-fit: contain; }
+    .brand-title { margin: 0; font-size: 1.05rem; font-weight: 800; color: var(--primary); line-height: 1.25; }
+    .brand-sub { margin: 0; font-size: 0.76rem; color: var(--muted); }
     .topbar-left { display: flex; align-items: center; gap: 10px; }
     .status-pill {
       display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
@@ -91,16 +111,46 @@
       width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: #fff;
       display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.9rem;
     }
-    .nav-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-    .nav-pill {
-      border: 0; background: transparent; color: #4b5563; padding: 7px 14px; border-radius: 999px;
-      font-weight: 700; font-size: 0.86rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+
+    /* App Layout: Vertical Sidebar on the Right + Main Content */
+    .app-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: calc(100vh - 140px);
     }
+    @media (max-width: 900px) {
+      .app-layout { grid-template-columns: 1fr; }
+    }
+    .sidebar {
+      background: #fff;
+      border-left: 1px solid var(--border);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    @media (max-width: 900px) {
+      .sidebar { border-left: 0; border-bottom: 1px solid var(--border); }
+    }
+    .nav-pill {
+      width: 100%;
+      text-align: right;
+      border: 0;
+      background: transparent;
+      color: #374151;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-pill:hover { background: #f0f5f4; color: var(--primary); }
     .nav-pill.active { background: var(--primary); color: #fff; }
-    .brand-box { display: flex; align-items: center; gap: 10px; }
-    .brand-box img { height: 42px; width: auto; object-fit: contain; }
-    .brand-title { margin: 0; font-size: 1.02rem; font-weight: 800; color: var(--primary); line-height: 1.25; }
-    .brand-sub { margin: 0; font-size: 0.76rem; color: var(--muted); }
+    .sidebar-divider { height: 1px; background: var(--border); margin: 8px 0; }
 
     /* Content */
     .content { padding: 18px 20px 22px; background: var(--bg); }
@@ -108,11 +158,9 @@
     .user-chip { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px 4px 6px; font-size: 0.84rem; font-weight: 700; }
     .user-chip img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
 
-    /* KPIs & Charts */
-    .kpi-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+    /* KPIs */
     .kpi-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0; }
-    @media (max-width: 1024px) { .kpi-grid-4 { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 640px) { .kpi-grid-4, .kpi-grid-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .kpi-grid-3 { grid-template-columns: 1fr; } }
     .kpi-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
     .kpi-card.gold { border-color: var(--gold); background: #fffdf7; }
     .kpi-label { font-size: 0.8rem; color: var(--muted); font-weight: 700; }
@@ -120,7 +168,7 @@
 
     /* Campaign Cards */
     .campaigns-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
-    @media (max-width: 1120px) { .campaigns-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 1180px) { .campaigns-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 580px) { .campaigns-grid { grid-template-columns: 1fr; } }
     .camp-card {
       background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 14px;
@@ -147,7 +195,7 @@
 
     /* Table */
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 780px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 760px; }
     th { background: #f3f6f5; color: #374151; padding: 10px; border-bottom: 1px solid var(--border); text-align: right; font-weight: 700; }
     td { padding: 9px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: middle; }
     tbody tr:hover { background: #f9fafb; }
@@ -265,213 +313,209 @@
 
     <!-- Dashboard -->
     <div id="dashboard" class="hidden">
+      <!-- Topbar: Brand + Logo on the RIGHT (first child in RTL) -->
       <header class="topbar">
+        <div class="brand-box">
+          <img src="logo-balina.png" alt="صناع الحياة البلينا" />
+          <div>
+            <p class="brand-title">بيانات أسر صناع الحياة البلينا 2026-2027</p>
+            <p class="brand-sub">إدارة الحملات والمشاريع</p>
+          </div>
+        </div>
+
         <div class="topbar-left">
           <span class="status-pill"><span class="status-dot"></span> متصل</span>
           <button type="button" class="icon-btn" title="الموافقات" onclick="switchView('approvalsView')">🔔</button>
           <button type="button" class="icon-btn" title="حسابي" onclick="switchView('profileView')">👤</button>
         </div>
-
-        <nav class="nav-pills">
-          <button type="button" class="nav-pill" data-view="overviewView">الرئيسية</button>
-          <button type="button" class="nav-pill active" data-view="campaignsView">الحملات</button>
-          <button type="button" class="nav-pill hidden" id="approvalsTabBtn" data-view="approvalsView">الموافقات المعلقة</button>
-          <button type="button" class="nav-pill" data-view="familiesView">الأسر</button>
-          <button type="button" class="nav-pill hidden" id="volunteersTabBtn" data-view="volunteersView">المتطوعين</button>
-          <button type="button" class="nav-pill hidden" id="statsTabBtn" data-view="statsView">الأمان والسجل</button>
-        </nav>
-
-        <div class="brand-box">
-          <div>
-            <p class="brand-title">بيانات أسر صناع الحياة البلينا 2026-2027</p>
-            <p class="brand-sub">إدارة الحملات والمشاريع</p>
-          </div>
-          <img src="logo-balina.png" alt="صناع الحياة البلينا" />
-        </div>
       </header>
 
-      <main class="content">
-        <div class="sub-bar">
-          <div class="user-chip">
-            <img id="dashPhoto" src="logo-balina.png" alt="صورة المستخدم" />
-            <span id="dashName"></span>
-            <span id="dashRole" style="color:var(--muted); font-weight:600;"></span>
+      <div class="app-layout">
+        <!-- Vertical Sidebar Navigation (under each other) -->
+        <aside class="sidebar">
+          <button type="button" class="nav-pill active" data-view="campaignsView">🏠 الرئيسية والحملات</button>
+          <button type="button" class="nav-pill hidden" id="approvalsTabBtn" data-view="approvalsView">✅ الموافقات المعلقة</button>
+          <button type="button" class="nav-pill" data-view="familiesView">👨‍👩‍👧‍👦 الأسر</button>
+          <button type="button" class="nav-pill hidden" id="volunteersTabBtn" data-view="volunteersView">🤝 المتطوعين</button>
+          <button type="button" class="nav-pill hidden" id="statsTabBtn" data-view="statsView">🛡️ الأمان والسجل</button>
+          <div class="sidebar-divider"></div>
+          <button type="button" class="nav-pill" data-view="profileView">👤 حسابي</button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+          <div class="sub-bar">
+            <div class="user-chip">
+              <img id="dashPhoto" src="logo-balina.png" alt="صورة المستخدم" />
+              <span id="dashName"></span>
+              <span id="dashRole" style="color:var(--muted); font-weight:600;"></span>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" id="refreshBtn" class="btn btn-outline">تحديث البيانات</button>
+              <button type="button" id="logoutBtn" class="btn btn-dark">تسجيل الخروج</button>
+            </div>
           </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" id="refreshBtn" class="btn btn-outline">تحديث البيانات</button>
-            <button type="button" id="logoutBtn" class="btn btn-dark">تسجيل الخروج</button>
-          </div>
-        </div>
 
-        <div id="dashMsg" class="msg"></div>
+          <div id="dashMsg" class="msg"></div>
 
-        <!-- Overview -->
-        <section id="overviewView" class="hidden">
-          <div class="kpi-grid-4">
-            <div class="kpi-card"><div class="kpi-label">إجمالي الأسر</div><div id="ovTotal" class="kpi-val">0</div></div>
-            <div class="kpi-card"><div class="kpi-label">تم التسليم</div><div id="ovDone" class="kpi-val">0</div></div>
-            <div class="kpi-card gold"><div class="kpi-label">قيد التوزيع</div><div id="ovPending" class="kpi-val">0</div></div>
-            <div class="kpi-card"><div class="kpi-label">تعذر الوصول</div><div id="ovMissed" class="kpi-val">0</div></div>
-          </div>
-        </section>
+          <!-- Home / Campaigns (Default View) -->
+          <section id="campaignsView">
+            <div class="campaigns-grid" id="campaignsGrid"></div>
 
-        <!-- Campaigns (Default active view matching reference) -->
-        <section id="campaignsView">
-          <div class="campaigns-grid" id="campaignsGrid"></div>
-
-          <div class="panel">
-            <div class="panel-head">
-              <div class="panel-brand">
-                <img id="activeCampLogo" src="camp-dafa.png" alt="شعار الحملة" />
-                <div>
-                  <h3 id="activeCampTitle" style="margin:0; font-size:1.08rem; color:var(--text);"></h3>
-                  <p id="activeCampDesc" style="margin:2px 0 0; font-size:0.82rem; color:var(--muted);"></p>
+            <div class="panel">
+              <div class="panel-head">
+                <div class="panel-brand">
+                  <img id="activeCampLogo" src="camp-dafa.png" alt="شعار الحملة" onerror="this.src='logo-balina.png';" />
+                  <div>
+                    <h3 id="activeCampTitle" style="margin:0; font-size:1.08rem; color:var(--text);"></h3>
+                    <p id="activeCampDesc" style="margin:2px 0 0; font-size:0.82rem; color:var(--muted);"></p>
+                  </div>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" id="addCampRowBtn" class="btn btn-warm">+ إضافة للحملة</button>
+                  <button type="button" id="exportCampBtn" class="btn btn-outline">⬇ تصدير كشف الحملة</button>
                 </div>
               </div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button type="button" id="addCampRowBtn" class="btn btn-warm">+ إضافة للحملة</button>
-                <button type="button" id="exportCampBtn" class="btn btn-outline">⬇ تصدير كشف الحملة</button>
+
+              <div class="kpi-grid-3">
+                <div class="kpi-card"><div class="kpi-label">إجمالي الأسر</div><div id="campTotal" class="kpi-val">0</div></div>
+                <div class="kpi-card"><div class="kpi-label">تم التسليم</div><div id="campDone" class="kpi-val">0</div></div>
+                <div class="kpi-card gold"><div class="kpi-label">قيد التوزيع / تعذر الوصول</div><div id="campRest" class="kpi-val">0</div></div>
+              </div>
+
+              <div class="toolbar">
+                <input id="campSearch" type="text" placeholder="ابحث بالاسم، القرية، أو الهاتف..." />
+                <select id="campVillageFilter"><option value="">كل القرى</option></select>
+                <select id="campStatusFilter">
+                  <option value="">كل الحالات</option>
+                  <option value="تم التسليم">تم التسليم</option>
+                  <option value="قيد التوزيع">قيد التوزيع</option>
+                  <option value="تعذر الوصول">تعذر الوصول</option>
+                </select>
+                <button type="button" id="campClearBtn" class="btn btn-outline">مسح</button>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>اسم رب الأسرة</th>
+                      <th>رقم الهاتف</th>
+                      <th>القرية</th>
+                      <th>العنوان بالتفصيل</th>
+                      <th id="campQtyHeader">عدد الألحفة</th>
+                      <th>الحالة</th>
+                      <th>إجراء</th>
+                    </tr>
+                  </thead>
+                  <tbody id="campBody"></tbody>
+                </table>
               </div>
             </div>
+          </section>
 
-            <div class="kpi-grid-3">
-              <div class="kpi-card"><div class="kpi-label">إجمالي الأسر</div><div id="campTotal" class="kpi-val">0</div></div>
-              <div class="kpi-card"><div class="kpi-label">تم التسليم</div><div id="campDone" class="kpi-val">0</div></div>
-              <div class="kpi-card gold"><div class="kpi-label">قيد التوزيع / تعذر الوصول</div><div id="campRest" class="kpi-val">0</div></div>
+          <!-- Families -->
+          <section id="familiesView" class="hidden">
+            <div class="panel">
+              <div class="panel-head">
+                <h3 style="margin:0; color:var(--primary);">بيانات الأسر الرئيسية</h3>
+                <button type="button" id="openAddMainBtn" class="btn btn-warm">+ إضافة أسرة</button>
+              </div>
+              <div class="toolbar">
+                <input id="famSearch" type="text" placeholder="ابحث بالاسم أو القرية أو الهاتف..." />
+                <select id="famVillageFilter"><option value="">كل القرى</option></select>
+                <select id="famStatusFilter">
+                  <option value="">كل الحالات</option>
+                  <option value="تم التسليم">تم التسليم</option>
+                  <option value="قيد التوزيع">قيد التوزيع</option>
+                  <option value="تعذر الوصول">تعذر الوصول</option>
+                </select>
+                <button type="button" id="famClearBtn" class="btn btn-outline">مسح</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>#</th><th>اسم رب الأسرة</th><th>رقم الهاتف</th><th>القرية</th><th>العنوان بالتفصيل</th><th>عدد الألحفة</th><th>الحالة</th><th>إجراء</th></tr>
+                  </thead>
+                  <tbody id="famBody"></tbody>
+                </table>
+              </div>
             </div>
+          </section>
 
-            <div class="toolbar">
-              <input id="campSearch" type="text" placeholder="ابحث بالاسم، القرية، أو الهاتف..." />
-              <select id="campVillageFilter"><option value="">كل القرى</option></select>
-              <select id="campStatusFilter">
-                <option value="">كل الحالات</option>
-                <option value="تم التسليم">تم التسليم</option>
-                <option value="قيد التوزيع">قيد التوزيع</option>
-                <option value="تعذر الوصول">تعذر الوصول</option>
-              </select>
-              <button type="button" id="campClearBtn" class="btn btn-outline">مسح</button>
+          <!-- Approvals -->
+          <section id="approvalsView" class="hidden">
+            <div class="panel">
+              <h3 style="margin:0 0 10px; color:var(--primary);">الموافقات المعلقة</h3>
+              <p style="margin:0; color:var(--muted); font-size:0.88rem;">تُراجع طلبات التسجيل الجديدة وتعديلات الأسر عبر البريد الإلكتروني أو من تبويب المتطوعين.</p>
             </div>
+          </section>
 
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>#</th>
-                    <th>اسم رب الأسرة</th>
-                    <th>رقم الهاتف</th>
-                    <th>القرية</th>
-                    <th>العنوان بالتفصيل</th>
-                    <th id="campQtyHeader">عدد الألحفة</th>
-                    <th>الحالة</th>
-                    <th>إجراء</th>
-                  </tr>
-                </thead>
-                <tbody id="campBody"></tbody>
-              </table>
+          <!-- Volunteers -->
+          <section id="volunteersView" class="hidden">
+            <div class="panel">
+              <div class="panel-head">
+                <h3 style="margin:0; color:var(--primary);">إدارة المتطوعين والصلاحيات</h3>
+                <button type="button" id="reloadVolBtn" class="btn btn-outline">تحديث</button>
+              </div>
+              <div id="volMsg" class="msg"></div>
+              <div class="table-wrap" style="margin-top:12px;">
+                <table>
+                  <thead><tr><th>#</th><th>الاسم</th><th>البريد</th><th>الهاتف</th><th>الصفة</th><th>الصورة</th><th>الحالة</th><th>الصلاحية</th><th>إجراء</th></tr></thead>
+                  <tbody id="volBody"></tbody>
+                </table>
+              </div>
             </div>
+          </section>
+
+          <!-- Security & Stats -->
+          <section id="statsView" class="hidden">
+            <div class="panel">
+              <div class="panel-head">
+                <h3 style="margin:0; color:var(--primary);">الأمان وسجل النشاط</h3>
+                <button type="button" id="reloadStatsBtn" class="btn btn-outline">تحديث</button>
+              </div>
+              <div class="kpi-grid-3">
+                <div class="kpi-card"><div class="kpi-label">إضافات</div><div id="stAdded" class="kpi-val">0</div></div>
+                <div class="kpi-card"><div class="kpi-label">تعديلات</div><div id="stEdited" class="kpi-val">0</div></div>
+                <div class="kpi-card"><div class="kpi-label">معتمد</div><div id="stApproved" class="kpi-val">0</div></div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>#</th><th>المتطوع</th><th>البريد</th><th>إضافة</th><th>تعديل</th><th>معتمد</th><th>الإجمالي</th></tr></thead>
+                  <tbody id="statsBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- Profile -->
+          <section id="profileView" class="hidden">
+            <form id="profileForm" class="panel" style="max-width:620px; margin:0 auto;">
+              <h3 style="margin:0 0 12px; color:var(--primary);">بيانات الحساب</h3>
+              <div class="modal-grid">
+                <div class="field"><label for="profName">الاسم</label><input id="profName" type="text" required /></div>
+                <div class="field"><label for="profPhone">الهاتف</label><input id="profPhone" type="tel" required /></div>
+                <div class="field"><label for="profEmail">البريد</label><input id="profEmail" type="text" readonly class="locked" /></div>
+                <div class="field"><label for="profRole">الصفة</label><input id="profRole" type="text" readonly class="locked" /></div>
+              </div>
+              <button type="submit" class="btn btn-primary">حفظ التعديلات</button>
+              <div id="profileMsg" class="msg"></div>
+            </form>
+          </section>
+
+          <!-- Bottom Security Strip -->
+          <div class="security-bar">
+            <div class="security-info">
+              <span>🛡️ الأمان وسجل النشاط</span>
+              <span class="badge done">مقبول</span>
+              <span id="lastLogText">آخر دخول مسجل عبر الجلسة الحالية</span>
+            </div>
+            <a class="wa-btn" href="https://wa.me/201156124676" target="_blank" rel="noopener noreferrer">💬 تواصل مع فريق IT عبر واتساب</a>
           </div>
-        </section>
-
-        <!-- Families -->
-        <section id="familiesView" class="hidden">
-          <div class="panel">
-            <div class="panel-head">
-              <h3 style="margin:0; color:var(--primary);">بيانات الأسر الرئيسية</h3>
-              <button type="button" id="openAddMainBtn" class="btn btn-warm">+ إضافة أسرة</button>
-            </div>
-            <div class="toolbar">
-              <input id="famSearch" type="text" placeholder="ابحث بالاسم أو القرية أو الهاتف..." />
-              <select id="famVillageFilter"><option value="">كل القرى</option></select>
-              <select id="famStatusFilter">
-                <option value="">كل الحالات</option>
-                <option value="تم التسليم">تم التسليم</option>
-                <option value="قيد التوزيع">قيد التوزيع</option>
-                <option value="تعذر الوصول">تعذر الوصول</option>
-              </select>
-              <button type="button" id="famClearBtn" class="btn btn-outline">مسح</button>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr><th>#</th><th>اسم رب الأسرة</th><th>رقم الهاتف</th><th>القرية</th><th>العنوان بالتفصيل</th><th>عدد الألحفة</th><th>الحالة</th><th>إجراء</th></tr>
-                </thead>
-                <tbody id="famBody"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- Approvals -->
-        <section id="approvalsView" class="hidden">
-          <div class="panel">
-            <h3 style="margin:0 0 10px; color:var(--primary);">الموافقات المعلقة</h3>
-            <p style="margin:0; color:var(--muted); font-size:0.88rem;">تُراجع طلبات التسجيل الجديدة وتعديلات الأسر عبر البريد الإلكتروني أو من تبويب المتطوعين.</p>
-          </div>
-        </section>
-
-        <!-- Volunteers -->
-        <section id="volunteersView" class="hidden">
-          <div class="panel">
-            <div class="panel-head">
-              <h3 style="margin:0; color:var(--primary);">إدارة المتطوعين والصلاحيات</h3>
-              <button type="button" id="reloadVolBtn" class="btn btn-outline">تحديث</button>
-            </div>
-            <div id="volMsg" class="msg"></div>
-            <div class="table-wrap" style="margin-top:12px;">
-              <table>
-                <thead><tr><th>#</th><th>الاسم</th><th>البريد</th><th>الهاتف</th><th>الصفة</th><th>الصورة</th><th>الحالة</th><th>الصلاحية</th><th>إجراء</th></tr></thead>
-                <tbody id="volBody"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- Security & Stats -->
-        <section id="statsView" class="hidden">
-          <div class="panel">
-            <div class="panel-head">
-              <h3 style="margin:0; color:var(--primary);">الأمان وسجل النشاط</h3>
-              <button type="button" id="reloadStatsBtn" class="btn btn-outline">تحديث</button>
-            </div>
-            <div class="kpi-grid-3">
-              <div class="kpi-card"><div class="kpi-label">إضافات</div><div id="stAdded" class="kpi-val">0</div></div>
-              <div class="kpi-card"><div class="kpi-label">تعديلات</div><div id="stEdited" class="kpi-val">0</div></div>
-              <div class="kpi-card"><div class="kpi-label">معتمد</div><div id="stApproved" class="kpi-val">0</div></div>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>#</th><th>المتطوع</th><th>البريد</th><th>إضافة</th><th>تعديل</th><th>معتمد</th><th>الإجمالي</th></tr></thead>
-                <tbody id="statsBody"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- Profile -->
-        <section id="profileView" class="hidden">
-          <form id="profileForm" class="panel" style="max-width:620px; margin:0 auto;">
-            <h3 style="margin:0 0 12px; color:var(--primary);">بيانات الحساب</h3>
-            <div class="modal-grid">
-              <div class="field"><label for="profName">الاسم</label><input id="profName" type="text" required /></div>
-              <div class="field"><label for="profPhone">الهاتف</label><input id="profPhone" type="tel" required /></div>
-              <div class="field"><label for="profEmail">البريد</label><input id="profEmail" type="text" readonly class="locked" /></div>
-              <div class="field"><label for="profRole">الصفة</label><input id="profRole" type="text" readonly class="locked" /></div>
-            </div>
-            <button type="submit" class="btn btn-primary">حفظ التعديلات</button>
-            <div id="profileMsg" class="msg"></div>
-          </form>
-        </section>
-
-        <!-- Bottom Security Strip -->
-        <div class="security-bar">
-          <div class="security-info">
-            <span>🛡️ الأمان وسجل النشاط</span>
-            <span class="badge done">مقبول</span>
-            <span id="lastLogText">آخر دخول مسجل عبر الجلسة الحالية</span>
-          </div>
-          <a class="wa-btn" href="https://wa.me/201156124676" target="_blank" rel="noopener noreferrer">💬 تواصل مع فريق IT عبر واتساب</a>
-        </div>
-      </main>
+        </main>
+      </div>
 
       <footer class="site-footer">
         <a href="https://wa.me/201156124676" target="_blank" rel="noopener noreferrer">جميع الحقوق محفوظة © فريق IT صناع الحياة مركز البلينا</a>
@@ -528,7 +572,6 @@
     const norm = (s) => String(s || "").trim().toLowerCase();
     const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     const isAdmin = () => Boolean(currentUser && (currentUser.isMainAdmin || norm(currentUser.email) === OWNER_EMAIL));
-    const canDirect = () => Boolean(currentUser && (isAdmin() || norm(currentUser.roleType) === "family_editor"));
     const getQty = (r) => r["عدد الألحفة"] ?? r["عدد الالحفه"] ?? r["الكمية"] ?? 0;
     const getSt = (r) => r["الحالة"] || "قيد التوزيع";
 
@@ -568,7 +611,7 @@
 
     function switchView(view) {
       document.querySelectorAll(".nav-pill").forEach(p => p.classList.toggle("active", p.dataset.view === view));
-      ["overviewView", "campaignsView", "approvalsView", "familiesView", "volunteersView", "statsView", "profileView"].forEach(id => {
+      ["campaignsView", "approvalsView", "familiesView", "volunteersView", "statsView", "profileView"].forEach(id => {
         document.getElementById(id).classList.toggle("hidden", id !== view);
       });
       if (view === "campaignsView") { renderCampaignsGrid(); renderActiveCampaign(); }
@@ -675,10 +718,6 @@
         if (!data.ok) return showMsg(dashMsg, data.error || "تعذر تحميل البيانات");
         mainRows = data.rows || [];
         if (data.campaigns) CAMPAIGNS.forEach(c => { campRows[c.key] = data.campaigns[c.key] || []; });
-        ovTotal.textContent = mainRows.length;
-        ovDone.textContent = mainRows.filter(r => getSt(r) === "تم التسليم").length;
-        ovPending.textContent = mainRows.filter(r => getSt(r) === "قيد التوزيع").length;
-        ovMissed.textContent = mainRows.filter(r => getSt(r) === "تعذر الوصول").length;
         renderCampaignsGrid(); renderActiveCampaign(); renderMainFamilies();
       } catch (_) { showMsg(dashMsg, "تعذر الاتصال بالخادم"); }
     }
