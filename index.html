@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="logo-balina.png" />
   <title>بيانات أسر صناع الحياة البلينا 2026-2027</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f4f7f6;
@@ -22,30 +22,13 @@
       --success: #15803d;
       --warn: #b45309;
     }
-    * {
-      box-sizing: border-box;
-      font-family: "RPT", "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
-    }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: var(--bg);
-      color: var(--text);
-      padding: 16px 12px 28px;
-    }
-    .shell {
-      max-width: 1400px;
-      margin: 0 auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: 0 12px 32px rgba(14, 77, 64, 0.06);
-      overflow: hidden;
-    }
+    * { box-sizing: border-box; font-family: "RPT", "Cairo", "Segoe UI", Tahoma, Arial, sans-serif; }
+    body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); padding: 16px 12px 28px; }
+    .shell { max-width: 1400px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 12px 32px rgba(14, 77, 64, 0.06); overflow: hidden; }
     .hidden { display: none !important; }
 
     /* Auth */
-    .auth-wrap { max-width: 500px; margin: 36px auto; padding: 28px; }
+    .auth-wrap { max-width: 520px; margin: 36px auto; padding: 28px; }
     .auth-brand { text-align: center; margin-bottom: 20px; }
     .auth-brand img { height: 74px; object-fit: contain; display: block; margin: 0 auto 10px; }
     .auth-brand h1 { margin: 0; font-size: 1.3rem; color: var(--primary); font-weight: 800; }
@@ -56,15 +39,12 @@
     .tab-btn.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2.5px; background: var(--primary); }
     .field { margin-bottom: 12px; }
     label { display: block; font-size: 0.84rem; font-weight: 700; color: #374151; margin-bottom: 5px; }
-    input, select, textarea {
-      width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px;
-      font-size: 0.9rem; background: #fff; color: var(--text);
-    }
+    input, select, textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem; background: #fff; color: var(--text); }
     input[readonly], input.locked { background: #f3f4f6; color: #4b5563; cursor: not-allowed; }
     .input-wrap { position: relative; display: flex; align-items: center; }
     .input-wrap input { padding-left: 38px; }
     .eye-btn { position: absolute; left: 8px; border: 0; background: none; cursor: pointer; font-size: 0.95rem; color: var(--muted); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 8px; font-weight: 700; font-size: 0.86rem; cursor: pointer; border: 1px solid transparent; padding: 8px 14px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; border: 1px solid transparent; padding: 8px 14px; }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-primary { width: 100%; padding: 11px; background: var(--primary); color: #fff; border-color: var(--primary); font-size: 0.95rem; }
     .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
@@ -82,101 +62,51 @@
     .wa-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; background: #22a06b; color: #fff; text-decoration: none; font-weight: 700; font-size: 0.82rem; border: 0; cursor: pointer; }
     .photo-preview { width: 72px; height: 72px; object-fit: cover; border-radius: 50%; border: 2px solid var(--primary); display: none; margin: 8px auto 0; }
 
-    /* Topbar: Logo + Title on the RIGHT */
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 20px;
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-    }
-    .brand-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .brand-box img { height: 44px; width: auto; object-fit: contain; }
-    .brand-title { margin: 0; font-size: 1.05rem; font-weight: 800; color: var(--primary); line-height: 1.25; }
+    /* Topbar */
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 20px; background: #fff; border-bottom: 1px solid var(--border); }
+    .brand-box { display: flex; align-items: center; gap: 12px; }
+    .brand-box img { height: 46px; width: auto; object-fit: contain; }
+    .brand-title { margin: 0; font-size: 1.06rem; font-weight: 800; color: var(--primary); line-height: 1.25; }
     .brand-sub { margin: 0; font-size: 0.76rem; color: var(--muted); }
-    .topbar-left { display: flex; align-items: center; gap: 10px; }
-    .status-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
-      background: #ecfdf5; color: #0f766e; border: 1px solid #a7f3d0; font-size: 0.8rem; font-weight: 700;
-    }
+    .topbar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .status-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: #ecfdf5; color: #0f766e; border: 1px solid #a7f3d0; font-size: 0.8rem; font-weight: 700; }
     .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; }
-    .icon-btn {
-      width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: #fff;
-      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.9rem;
-    }
+    .role-chip { padding: 5px 11px; border-radius: 999px; background: #fffbeb; color: var(--warn); border: 1px solid var(--gold); font-size: 0.78rem; font-weight: 800; }
+    .icon-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.9rem; }
 
-    /* App Layout: Vertical Sidebar on the Right + Main Content */
-    .app-layout {
-      display: grid;
-      grid-template-columns: 240px 1fr;
-      min-height: calc(100vh - 140px);
-    }
-    @media (max-width: 900px) {
-      .app-layout { grid-template-columns: 1fr; }
-    }
-    .sidebar {
-      background: #fff;
-      border-left: 1px solid var(--border);
-      padding: 16px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    @media (max-width: 900px) {
-      .sidebar { border-left: 0; border-bottom: 1px solid var(--border); }
-    }
-    .nav-pill {
-      width: 100%;
-      text-align: right;
-      border: 0;
-      background: transparent;
-      color: #374151;
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
+    /* Layout */
+    .app-layout { display: grid; grid-template-columns: 245px 1fr; min-height: calc(100vh - 140px); }
+    @media (max-width: 900px) { .app-layout { grid-template-columns: 1fr; } }
+    .sidebar { background: #fff; border-left: 1px solid var(--border); padding: 16px 12px; display: flex; flex-direction: column; gap: 6px; }
+    @media (max-width: 900px) { .sidebar { border-left: 0; border-bottom: 1px solid var(--border); } }
+    .nav-pill { width: 100%; text-align: right; border: 0; background: transparent; color: #374151; padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .nav-pill:hover { background: #f0f5f4; color: var(--primary); }
     .nav-pill.active { background: var(--primary); color: #fff; }
     .sidebar-divider { height: 1px; background: var(--border); margin: 8px 0; }
+    .sidebar-user { margin-top: auto; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: #f9fafb; display: flex; align-items: center; gap: 10px; }
+    .sidebar-user img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--primary); }
 
     /* Content */
     .content { padding: 18px 20px 22px; background: var(--bg); }
     .sub-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-    .user-chip { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px 4px 6px; font-size: 0.84rem; font-weight: 700; }
-    .user-chip img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
-
-    /* KPIs */
+    .kpi-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
     .kpi-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0; }
-    @media (max-width: 640px) { .kpi-grid-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 1060px) { .kpi-grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .kpi-grid-4, .kpi-grid-3 { grid-template-columns: 1fr; } }
     .kpi-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
     .kpi-card.gold { border-color: var(--gold); background: #fffdf7; }
     .kpi-label { font-size: 0.8rem; color: var(--muted); font-weight: 700; }
     .kpi-val { font-size: 1.35rem; font-weight: 800; color: var(--text); margin-top: 4px; }
 
-    /* Campaign Cards */
+    /* Campaigns */
     .campaigns-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
     @media (max-width: 1180px) { .campaigns-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 580px) { .campaigns-grid { grid-template-columns: 1fr; } }
-    .camp-card {
-      background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 14px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
-    }
+    .camp-card { background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
     .camp-card.active { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(14, 77, 64, 0.1); }
-    .camp-logo { height: 96px; display: flex; align-items: center; justify-content: center; background: #fafcfb; border-radius: 10px; padding: 8px; }
+    .camp-logo { height: 96px; display: flex; align-items: center; justify-content: center; background: #fafcfb; border-radius: 10px; padding: 8px; position: relative; }
     .camp-logo img { max-height: 78px; max-width: 100%; object-fit: contain; }
+    .img-err { font-size: 0.74rem; color: var(--danger); font-weight: 700; text-align: center; padding: 6px; border: 1px dashed #fecaca; border-radius: 8px; background: #fef2f2; }
     .camp-name { margin: 0; font-size: 1rem; font-weight: 800; color: var(--text); text-align: center; }
     .camp-desc { margin: 2px 0 6px; font-size: 0.78rem; color: var(--muted); text-align: center; }
     .camp-meta { display: flex; justify-content: space-between; font-size: 0.76rem; color: #374151; font-weight: 700; margin-top: 6px; }
@@ -185,20 +115,19 @@
     .progress.gold > span { background: var(--gold); }
     .progress.muted > span { background: #9ca3af; }
 
-    /* Campaign Detail Panel */
+    /* Panels & Tables */
     .panel { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
     .panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb; }
     .panel-brand { display: flex; align-items: center; gap: 12px; }
-    .panel-brand img { height: 44px; width: auto; object-fit: contain; border: 1px solid var(--border); border-radius: 8px; padding: 4px; background: #fff; }
+    .panel-brand img { height: 46px; width: auto; object-fit: contain; border: 1px solid var(--border); border-radius: 8px; padding: 4px; background: #fff; }
     .toolbar { display: grid; grid-template-columns: 1fr 170px 170px auto; gap: 10px; margin: 12px 0; }
     @media (max-width: 820px) { .toolbar { grid-template-columns: 1fr; } }
-
-    /* Table */
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 760px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 780px; }
     th { background: #f3f6f5; color: #374151; padding: 10px; border-bottom: 1px solid var(--border); text-align: right; font-weight: 700; }
     td { padding: 9px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: middle; }
     tbody tr:hover { background: #f9fafb; }
+    .cell-input, .cell-select { padding: 6px 8px; font-size: 0.84rem; border-radius: 7px; }
     .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; background: #f3f4f6; color: #374151; }
     .badge.done { background: #dcfce7; color: #166534; }
     .badge.missed { background: #fee2e2; color: #991b1b; }
@@ -207,11 +136,8 @@
     .badge.blocked { background: #111827; color: #fff; }
     .row-actions { display: flex; gap: 5px; flex-wrap: wrap; }
 
-    /* Security strip & footer */
-    .security-bar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px;
-    }
+    /* Bottom Strip & Footer */
+    .security-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; }
     .security-info { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.82rem; color: #374151; }
     .site-footer { text-align: center; padding: 12px; font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--border); background: #fff; }
     .site-footer a { color: var(--primary); font-weight: 700; text-decoration: none; }
@@ -313,43 +239,44 @@
 
     <!-- Dashboard -->
     <div id="dashboard" class="hidden">
-      <!-- Topbar: Brand + Logo on the RIGHT (first child in RTL) -->
       <header class="topbar">
         <div class="brand-box">
           <img src="logo-balina.png" alt="صناع الحياة البلينا" />
           <div>
             <p class="brand-title">بيانات أسر صناع الحياة البلينا 2026-2027</p>
-            <p class="brand-sub">إدارة الحملات والمشاريع</p>
+            <p class="brand-sub">لوحة الإدارة المركزية والحملات</p>
           </div>
         </div>
-
         <div class="topbar-left">
           <span class="status-pill"><span class="status-dot"></span> متصل</span>
+          <span id="roleBadge" class="role-chip">متطوع</span>
           <button type="button" class="icon-btn" title="الموافقات" onclick="switchView('approvalsView')">🔔</button>
           <button type="button" class="icon-btn" title="حسابي" onclick="switchView('profileView')">👤</button>
         </div>
       </header>
 
       <div class="app-layout">
-        <!-- Vertical Sidebar Navigation (under each other) -->
         <aside class="sidebar">
-          <button type="button" class="nav-pill active" data-view="campaignsView">🏠 الرئيسية والحملات</button>
-          <button type="button" class="nav-pill hidden" id="approvalsTabBtn" data-view="approvalsView">✅ الموافقات المعلقة</button>
-          <button type="button" class="nav-pill" data-view="familiesView">👨‍👩‍👧‍👦 الأسر</button>
-          <button type="button" class="nav-pill hidden" id="volunteersTabBtn" data-view="volunteersView">🤝 المتطوعين</button>
-          <button type="button" class="nav-pill hidden" id="statsTabBtn" data-view="statsView">🛡️ الأمان والسجل</button>
+          <button type="button" class="nav-pill active" data-view="campaignsView"><span>🏠 الرئيسية والحملات</span></button>
+          <button type="button" class="nav-pill" data-view="overviewView"><span>📊 ملخص النظام</span></button>
+          <button type="button" class="nav-pill hidden" id="approvalsTabBtn" data-view="approvalsView"><span>✅ الموافقات</span></button>
+          <button type="button" class="nav-pill" data-view="familiesView"><span>👨‍👩‍👧‍👦 الأسر</span></button>
+          <button type="button" class="nav-pill hidden" id="volunteersTabBtn" data-view="volunteersView"><span>🤝 المتطوعين</span></button>
+          <button type="button" class="nav-pill hidden" id="statsTabBtn" data-view="statsView"><span>🛡️ الأمان والسجل</span></button>
           <div class="sidebar-divider"></div>
-          <button type="button" class="nav-pill" data-view="profileView">👤 حسابي</button>
+          <button type="button" class="nav-pill" data-view="profileView"><span>👤 حسابي</span></button>
+          <div class="sidebar-user">
+            <img id="dashPhoto" src="logo-balina.png" alt="صورة المستخدم" />
+            <div style="min-width:0;">
+              <div id="dashName" style="font-size:0.84rem; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
+              <div id="dashRole" style="font-size:0.74rem; color:var(--muted);"></div>
+            </div>
+          </div>
         </aside>
 
-        <!-- Main Content -->
         <main class="content">
           <div class="sub-bar">
-            <div class="user-chip">
-              <img id="dashPhoto" src="logo-balina.png" alt="صورة المستخدم" />
-              <span id="dashName"></span>
-              <span id="dashRole" style="color:var(--muted); font-weight:600;"></span>
-            </div>
+            <div id="modeBanner" class="badge done" style="padding:6px 12px;"></div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="button" id="refreshBtn" class="btn btn-outline">تحديث البيانات</button>
               <button type="button" id="logoutBtn" class="btn btn-dark">تسجيل الخروج</button>
@@ -358,14 +285,14 @@
 
           <div id="dashMsg" class="msg"></div>
 
-          <!-- Home / Campaigns (Default View) -->
+          <!-- Home / Campaigns (Default) -->
           <section id="campaignsView">
             <div class="campaigns-grid" id="campaignsGrid"></div>
 
             <div class="panel">
               <div class="panel-head">
                 <div class="panel-brand">
-                  <img id="activeCampLogo" src="camp-dafa.png" alt="شعار الحملة" onerror="this.src='logo-balina.png';" />
+                  <img id="activeCampLogo" src="camp-dafa.png" alt="شعار الحملة" />
                   <div>
                     <h3 id="activeCampTitle" style="margin:0; font-size:1.08rem; color:var(--text);"></h3>
                     <p id="activeCampDesc" style="margin:2px 0 0; font-size:0.82rem; color:var(--muted);"></p>
@@ -373,7 +300,7 @@
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
                   <button type="button" id="addCampRowBtn" class="btn btn-warm">+ إضافة للحملة</button>
-                  <button type="button" id="exportCampBtn" class="btn btn-outline">⬇ تصدير كشف الحملة</button>
+                  <button type="button" id="exportCampBtn" class="btn btn-outline">⬇ تصدير CSV</button>
                 </div>
               </div>
 
@@ -399,14 +326,8 @@
                 <table>
                   <thead>
                     <tr>
-                      <th>#</th>
-                      <th>اسم رب الأسرة</th>
-                      <th>رقم الهاتف</th>
-                      <th>القرية</th>
-                      <th>العنوان بالتفصيل</th>
-                      <th id="campQtyHeader">عدد الألحفة</th>
-                      <th>الحالة</th>
-                      <th>إجراء</th>
+                      <th>#</th><th>اسم رب الأسرة</th><th>رقم الهاتف</th><th>القرية</th>
+                      <th>العنوان بالتفصيل</th><th id="campQtyHeader">عدد الألحفة</th><th>الحالة</th><th>إجراء</th>
                     </tr>
                   </thead>
                   <tbody id="campBody"></tbody>
@@ -415,11 +336,29 @@
             </div>
           </section>
 
-          <!-- Families -->
+          <!-- Overview Summary -->
+          <section id="overviewView" class="hidden">
+            <div class="kpi-grid-4">
+              <div class="kpi-card"><div class="kpi-label">إجمالي الأسر المرجعية</div><div id="ovTotal" class="kpi-val">0</div></div>
+              <div class="kpi-card"><div class="kpi-label">تم التسليم</div><div id="ovDone" class="kpi-val">0</div></div>
+              <div class="kpi-card gold"><div class="kpi-label">قيد التوزيع</div><div id="ovPending" class="kpi-val">0</div></div>
+              <div class="kpi-card"><div class="kpi-label">تعذر الوصول</div><div id="ovMissed" class="kpi-val">0</div></div>
+            </div>
+            <div class="panel">
+              <h3 style="margin:0 0 8px; color:var(--primary);">وصول سريع</h3>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" style="width:auto;" onclick="switchView('campaignsView')">إدارة الحملات الأربع</button>
+                <button type="button" class="btn btn-outline" onclick="switchView('familiesView')">سجل الأسر الرئيسي</button>
+                <button type="button" class="btn btn-outline" onclick="switchView('volunteersView')">إدارة المتطوعين</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Families Master -->
           <section id="familiesView" class="hidden">
             <div class="panel">
               <div class="panel-head">
-                <h3 style="margin:0; color:var(--primary);">بيانات الأسر الرئيسية</h3>
+                <h3 style="margin:0; color:var(--primary);">قاعدة بيانات الأسر المرجعية</h3>
                 <button type="button" id="openAddMainBtn" class="btn btn-warm">+ إضافة أسرة</button>
               </div>
               <div class="toolbar">
@@ -447,8 +386,8 @@
           <!-- Approvals -->
           <section id="approvalsView" class="hidden">
             <div class="panel">
-              <h3 style="margin:0 0 10px; color:var(--primary);">الموافقات المعلقة</h3>
-              <p style="margin:0; color:var(--muted); font-size:0.88rem;">تُراجع طلبات التسجيل الجديدة وتعديلات الأسر عبر البريد الإلكتروني أو من تبويب المتطوعين.</p>
+              <h3 style="margin:0 0 8px; color:var(--primary);">الموافقات المعلقة</h3>
+              <p style="margin:0; color:var(--muted); font-size:0.88rem;">تُعتمد طلبات المتطوعين الجدد من البريد أو من تبويب المتطوعين، وتُنفّذ طلبات الأسر عبر رابط التأكيد.</p>
             </div>
           </section>
 
@@ -469,7 +408,7 @@
             </div>
           </section>
 
-          <!-- Security & Stats -->
+          <!-- Security & Audit -->
           <section id="statsView" class="hidden">
             <div class="panel">
               <div class="panel-head">
@@ -505,12 +444,11 @@
             </form>
           </section>
 
-          <!-- Bottom Security Strip -->
           <div class="security-bar">
             <div class="security-info">
               <span>🛡️ الأمان وسجل النشاط</span>
-              <span class="badge done">مقبول</span>
-              <span id="lastLogText">آخر دخول مسجل عبر الجلسة الحالية</span>
+              <span class="badge done">جلسة نشطة</span>
+              <span id="lastLogText">IP: - | OS: -</span>
             </div>
             <a class="wa-btn" href="https://wa.me/201156124676" target="_blank" rel="noopener noreferrer">💬 تواصل مع فريق IT عبر واتساب</a>
           </div>
@@ -560,10 +498,10 @@
     const SESSION_TOKEN_KEY = "sanad_session_token";
 
     const CAMPAIGNS = [
-      { key: "schools", title: "حملة المدارس", desc: "حملة المدارس - شنط وأدوات", logo: "camp-schools.png", qty: "عدد الشنط", status: "مكتملة", badge: "badge", bar: "muted", pct: 100, target: "850 أسرة مستهدفة", meta2: "100% مكتملة" },
-      { key: "dafa", title: "حملة دفا وأمان", desc: "توزيع الألحفة والبطاطين", logo: "camp-dafa.png", qty: "عدد الألحفة", status: "نشطة حالياً", badge: "badge done", bar: "", pct: 78, target: "1,482 أسرة مستهدفة", meta2: "78% تم التسليم" },
-      { key: "ramadan", title: "حملة رمضان", desc: "كراتين رمضان وإفطار", logo: "camp-ramadan.png", qty: "عدد الكراتين", status: "قيد التجهيز", badge: "badge pending", bar: "gold", pct: 25, target: "2,000 أسرة مستهدفة", meta2: "25% تجهيز" },
-      { key: "adha", title: "حملة الأضاحي", desc: "توزيع لحوم الأضاحي", logo: "camp-adha.png", qty: "عدد الحصص", status: "مؤرشفة", badge: "badge", bar: "muted", pct: 100, target: "1,200 أسرة مستهدفة", meta2: "100% منتهي" }
+      { key: "schools", title: "حملة المدارس", desc: "شنط وأدوات مدرسية", logo: "camp-schools.png", qty: "عدد الشنط", status: "مكتملة", badge: "badge", bar: "muted", pct: 100, target: "850 أسرة مستهدفة", meta2: "100%" },
+      { key: "dafa", title: "حملة دفا وأمان", desc: "توزيع الألحفة والبطاطين", logo: "camp-dafa.png", qty: "عدد الألحفة", status: "نشطة حالياً", badge: "badge done", bar: "", pct: 78, target: "1,482 أسرة مستهدفة", meta2: "78%" },
+      { key: "ramadan", title: "حملة رمضان", desc: "كراتين رمضان وإفطار", logo: "camp-ramadan.png", qty: "عدد الكراتين", status: "قيد التجهيز", badge: "badge pending", bar: "gold", pct: 25, target: "2,000 أسرة مستهدفة", meta2: "25%" },
+      { key: "adha", title: "حملة الأضاحي", desc: "توزيع لحوم الأضاحي", logo: "camp-adha.png", qty: "عدد الحصص", status: "مؤرشفة", badge: "badge", bar: "muted", pct: 100, target: "1,200 أسرة مستهدفة", meta2: "100%" }
     ];
 
     let currentUser = null, photoBase64 = "", activeCamp = "dafa", mainRows = [];
@@ -572,6 +510,7 @@
     const norm = (s) => String(s || "").trim().toLowerCase();
     const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     const isAdmin = () => Boolean(currentUser && (currentUser.isMainAdmin || norm(currentUser.email) === OWNER_EMAIL));
+    const canDirect = () => Boolean(currentUser && (isAdmin() || norm(currentUser.roleType) === "family_editor"));
     const getQty = (r) => r["عدد الألحفة"] ?? r["عدد الالحفه"] ?? r["الكمية"] ?? 0;
     const getSt = (r) => r["الحالة"] || "قيد التوزيع";
 
@@ -611,10 +550,11 @@
 
     function switchView(view) {
       document.querySelectorAll(".nav-pill").forEach(p => p.classList.toggle("active", p.dataset.view === view));
-      ["campaignsView", "approvalsView", "familiesView", "volunteersView", "statsView", "profileView"].forEach(id => {
+      ["campaignsView", "overviewView", "approvalsView", "familiesView", "volunteersView", "statsView", "profileView"].forEach(id => {
         document.getElementById(id).classList.toggle("hidden", id !== view);
       });
       if (view === "campaignsView") { renderCampaignsGrid(); renderActiveCampaign(); }
+      if (view === "familiesView") renderMainFamilies();
       if (view === "volunteersView" && isAdmin()) loadVolunteers();
       if (view === "statsView" && isAdmin()) loadStats();
       if (view === "profileView" && currentUser) {
@@ -632,7 +572,9 @@
         return `
           <div class="camp-card ${active ? "active" : ""}">
             <div>
-              <div class="camp-logo"><img src="${esc(c.logo)}" alt="${esc(c.title)}" onerror="this.src='logo-balina.png';" /></div>
+              <div class="camp-logo">
+                <img src="${esc(c.logo)}" alt="${esc(c.title)}" onload="if(this.nextElementSibling)this.nextElementSibling.remove()" onerror="this.remove();this.parentElement.innerHTML='<div class=img-err>تعذر تحميل ${esc(c.logo)}</div>'" />
+              </div>
               <h4 class="camp-name" style="margin-top:8px;">${esc(c.title)}</h4>
               <p class="camp-desc">${esc(c.desc)}</p>
               <div style="text-align:center;"><span class="${c.badge}">${esc(c.status)}</span></div>
@@ -683,7 +625,7 @@
           <td>${i + 1}</td><td>${esc(r["الاسم"] || "-")}</td><td>${esc(r["رقم الهاتف"] || "-")}</td>
           <td>${esc(r["القرية"] || "-")}</td><td>${esc(r["العنوان بالتفصيل"] || "-")}</td>
           <td>${esc(getQty(r))}</td><td><span class="${cls}">${esc(s)}</span></td>
-          <td><button type="button" class="btn btn-outline" style="padding:4px 9px; font-size:0.78rem;" onclick="openModal('edit','${c.key}',${r._rowIndex || 0})">تعديل</button></td>
+          <td><button type="button" class="btn btn-outline" style="padding:4px 9px; font-size:0.78rem;" onclick="openModal('edit','${c.key}',${r._rowIndex || 0})">${canDirect() ? "تعديل مباشر" : "طلب تعديل"}</button></td>
         </tr>`;
       }).join("") : `<tr><td colspan="8" style="text-align:center; color:var(--muted); padding:16px;">لا توجد بيانات مسجلة لهذه الحملة بعد.</td></tr>`;
     }
@@ -707,7 +649,7 @@
           <td>${i + 1}</td><td>${esc(r["الاسم"] || "-")}</td><td>${esc(r["رقم الهاتف"] || "-")}</td>
           <td>${esc(r["القرية"] || "-")}</td><td>${esc(r["العنوان بالتفصيل"] || "-")}</td>
           <td>${esc(getQty(r))}</td><td><span class="${cls}">${esc(s)}</span></td>
-          <td><button type="button" class="btn btn-outline" style="padding:4px 9px; font-size:0.78rem;" onclick="openModal('edit','main',${r._rowIndex || 0})">تعديل</button></td>
+          <td><button type="button" class="btn btn-outline" style="padding:4px 9px; font-size:0.78rem;" onclick="openModal('edit','main',${r._rowIndex || 0})">${canDirect() ? "حفظ مباشر" : "طلب تعديل"}</button></td>
         </tr>`;
       }).join("") : `<tr><td colspan="8" style="text-align:center; color:var(--muted); padding:16px;">لا توجد بيانات.</td></tr>`;
     }
@@ -718,6 +660,10 @@
         if (!data.ok) return showMsg(dashMsg, data.error || "تعذر تحميل البيانات");
         mainRows = data.rows || [];
         if (data.campaigns) CAMPAIGNS.forEach(c => { campRows[c.key] = data.campaigns[c.key] || []; });
+        ovTotal.textContent = mainRows.length;
+        ovDone.textContent = mainRows.filter(r => getSt(r) === "تم التسليم").length;
+        ovPending.textContent = mainRows.filter(r => getSt(r) === "قيد التوزيع").length;
+        ovMissed.textContent = mainRows.filter(r => getSt(r) === "تعذر الوصول").length;
         renderCampaignsGrid(); renderActiveCampaign(); renderMainFamilies();
       } catch (_) { showMsg(dashMsg, "تعذر الاتصال بالخادم"); }
     }
@@ -727,11 +673,14 @@
       authSection.classList.add("hidden");
       dashboard.classList.remove("hidden");
       dashName.textContent = user.fullName || user.email;
-      dashRole.textContent = isAdmin() ? "(مدير النظام)" : `(${user.role || "متطوع"})`;
+      const admin = isAdmin();
+      dashRole.textContent = admin ? "مالك النظام" : (canDirect() ? "محرر أسر" : (user.role || "متطوع"));
+      roleBadge.textContent = admin ? "👑 مالك النظام" : (canDirect() ? "✏️ محرر أسر" : "متطوع");
+      modeBanner.textContent = admin ? "وضع المالك — تحكم كامل وصلاحيات مباشرة" : (canDirect() ? "وضع المحرر — تعديل مباشر" : "وضع المتطوع — إرسال طلبات للمراجعة");
       if (user.photoUrl) dashPhoto.src = user.photoUrl;
-      approvalsTabBtn.classList.toggle("hidden", !isAdmin());
-      volunteersTabBtn.classList.toggle("hidden", !isAdmin());
-      statsTabBtn.classList.toggle("hidden", !isAdmin());
+      approvalsTabBtn.classList.toggle("hidden", !admin);
+      volunteersTabBtn.classList.toggle("hidden", !admin);
+      statsTabBtn.classList.toggle("hidden", !admin);
       loadData();
     }
 
@@ -744,6 +693,7 @@
       modalMode.value = mode; modalCampaign.value = campKey; modalRowIndex.value = row ? (row._rowIndex || "") : "";
       mQtyLabel.textContent = c ? c.qty : "عدد الألحفة";
       modalTitle.textContent = (mode === "add" ? "إضافة إلى " : "تعديل في ") + (c ? c.title : "الأسر");
+      submitModalBtn.textContent = canDirect() ? "حفظ مباشر" : "إرسال للموافقة";
       mName.value = row ? (row["الاسم"] || "") : "";
       mPhone.value = row ? (row["رقم الهاتف"] || "") : "";
       mVillage.value = row ? (row["القرية"] || "") : "";
@@ -785,20 +735,22 @@
     async function loadVolunteers() {
       const data = await api({ action: "listVolunteers" });
       if (!data.ok) return showMsg(volMsg, data.error || "تعذر التحميل");
-      volBody.innerHTML = (data.volunteers || []).map((v, i) => `
-        <tr>
+      const labels = { approved: ["badge done", "مقبول"], rejected: ["badge missed", "مرفوض"], disabled: ["badge disabled", "معطّل"], blocked: ["badge blocked", "محظور"] };
+      volBody.innerHTML = (data.volunteers || []).map((v, i) => {
+        const [cls, lbl] = labels[v.status] || ["badge pending", "معلّق"];
+        return `<tr>
           <td>${i + 1}</td><td>${esc(v.fullName)}</td><td>${esc(v.email)}</td><td>${esc(v.phone)}</td><td>${esc(v.role)}</td>
           <td>${v.photoUrl ? `<a href="${esc(v.photoUrl)}" target="_blank">عرض</a>` : "-"}</td>
-          <td><span class="badge">${esc(v.status)}</span></td>
-          <td><select class="vol-role"><option value="volunteer" ${v.roleType !== "family_editor" ? "selected" : ""}>متطوع</option><option value="family_editor" ${v.roleType === "family_editor" ? "selected" : ""}>محرر أسر</option></select></td>
+          <td><span class="${cls}">${esc(lbl)}</span></td>
+          <td><select class="cell-select vol-role"><option value="volunteer" ${v.roleType !== "family_editor" ? "selected" : ""}>متطوع</option><option value="family_editor" ${v.roleType === "family_editor" ? "selected" : ""}>محرر أسر</option></select></td>
           <td><div class="row-actions">
             <button class="btn-success" onclick="setVol('${esc(v.email)}','approved',this)">قبول</button>
             <button class="btn-danger" onclick="setVol('${esc(v.email)}','rejected',this)">رفض</button>
             <button class="btn-warn" onclick="setVol('${esc(v.email)}','disabled',this)">تعطيل</button>
             <button class="btn-block" onclick="setVol('${esc(v.email)}','blocked',this)">حظر</button>
           </div></td>
-        </tr>
-      `).join("");
+        </tr>`;
+      }).join("");
     }
 
     async function setVol(targetEmail, status, btn) {
@@ -834,7 +786,7 @@
         if (!data.ok || !data.user) return showMsg(loginMsg, data.error || "بيانات الدخول غير صحيحة.");
         sessionStorage.setItem(SESSION_TOKEN_KEY, data.sessionToken);
         sessionStorage.setItem(SESSION_USER_KEY, JSON.stringify(data.user));
-        lastLogText.textContent = `IP: ${dev.ip} | OS: ${dev.os}`;
+        lastLogText.textContent = `IP: ${dev.ip} | OS: ${dev.os} | ${dev.location}`;
         openDashboard(data.user);
       } catch (_) { showMsg(loginMsg, "تعذر الاتصال بالخادم."); }
       finally { loginBtn.disabled = false; }
