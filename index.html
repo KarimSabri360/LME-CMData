@@ -292,7 +292,7 @@
             <div class="panel">
               <div class="panel-head">
                 <div class="panel-brand">
-                  <img id="activeCampLogo" src="camp-dafa.png" alt="شعار الحملة" />
+                  <img id="activeCampLogo" src="%D8%AF%D9%81%D8%A7%20%D8%A7%D8%B2%D8%B1%D9%82.png" alt="شعار الحملة" onerror="this.style.opacity='0.35'" />
                   <div>
                     <h3 id="activeCampTitle" style="margin:0; font-size:1.08rem; color:var(--text);"></h3>
                     <p id="activeCampDesc" style="margin:2px 0 0; font-size:0.82rem; color:var(--muted);"></p>
@@ -498,10 +498,10 @@
     const SESSION_TOKEN_KEY = "sanad_session_token";
 
     const CAMPAIGNS = [
-      { key: "schools", title: "حملة المدارس", desc: "شنط وأدوات مدرسية", logo: "camp-schools.png", qty: "عدد الشنط", status: "مكتملة", badge: "badge", bar: "muted", pct: 100, target: "850 أسرة مستهدفة", meta2: "100%" },
-      { key: "dafa", title: "حملة دفا وأمان", desc: "توزيع الألحفة والبطاطين", logo: "camp-dafa.png", qty: "عدد الألحفة", status: "نشطة حالياً", badge: "badge done", bar: "", pct: 78, target: "1,482 أسرة مستهدفة", meta2: "78%" },
-      { key: "ramadan", title: "حملة رمضان", desc: "كراتين رمضان وإفطار", logo: "camp-ramadan.png", qty: "عدد الكراتين", status: "قيد التجهيز", badge: "badge pending", bar: "gold", pct: 25, target: "2,000 أسرة مستهدفة", meta2: "25%" },
-      { key: "adha", title: "حملة الأضاحي", desc: "توزيع لحوم الأضاحي", logo: "camp-adha.png", qty: "عدد الحصص", status: "مؤرشفة", badge: "badge", bar: "muted", pct: 100, target: "1,200 أسرة مستهدفة", meta2: "100%" }
+      { key: "schools", title: "حملة المدارس", desc: "شنط وأدوات مدرسية", logo: "9اسطر.png", qty: "عدد الشنط", status: "مكتملة", badge: "badge", bar: "muted", pct: 100, target: "850 أسرة مستهدفة", meta2: "100%" },
+      { key: "dafa", title: "حملة دفا وأمان", desc: "توزيع الألحفة والبطاطين", logo: "دفا ازرق.png", qty: "عدد الألحفة", status: "نشطة حالياً", badge: "badge done", bar: "", pct: 78, target: "1,482 أسرة مستهدفة", meta2: "78%" },
+      { key: "ramadan", title: "حملة رمضان", desc: "كراتين رمضان وإفطار", logo: "الود موصول ازرق.png", qty: "عدد الكراتين", status: "قيد التجهيز", badge: "badge pending", bar: "gold", pct: 25, target: "2,000 أسرة مستهدفة", meta2: "25%" },
+      { key: "adha", title: "حملة الأضاحي", desc: "توزيع لحوم الأضاحي", logo: "الاضاحي ازرق.png", qty: "عدد الحصص", status: "مؤرشفة", badge: "badge", bar: "muted", pct: 100, target: "1,200 أسرة مستهدفة", meta2: "100%" }
     ];
 
     let currentUser = null, photoBase64 = "", activeCamp = "dafa", mainRows = [];
@@ -509,6 +509,7 @@
 
     const norm = (s) => String(s || "").trim().toLowerCase();
     const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    const imgSrc = (p) => encodeURI(String(p || ""));
     const isAdmin = () => Boolean(currentUser && (currentUser.isMainAdmin || norm(currentUser.email) === OWNER_EMAIL));
     const canDirect = () => Boolean(currentUser && (isAdmin() || norm(currentUser.roleType) === "family_editor"));
     const getQty = (r) => r["عدد الألحفة"] ?? r["عدد الالحفه"] ?? r["الكمية"] ?? 0;
@@ -573,7 +574,7 @@
           <div class="camp-card ${active ? "active" : ""}">
             <div>
               <div class="camp-logo">
-                <img src="${esc(c.logo)}" alt="${esc(c.title)}" onload="if(this.nextElementSibling)this.nextElementSibling.remove()" onerror="this.remove();this.parentElement.innerHTML='<div class=img-err>تعذر تحميل ${esc(c.logo)}</div>'" />
+                <img src="${imgSrc(c.logo)}" alt="${esc(c.title)}" onload="if(this.nextElementSibling)this.nextElementSibling.remove()" onerror="this.remove();this.parentElement.innerHTML='<div class=img-err>تعذر تحميل ${esc(c.logo)}</div>'" />
               </div>
               <h4 class="camp-name" style="margin-top:8px;">${esc(c.title)}</h4>
               <p class="camp-desc">${esc(c.desc)}</p>
@@ -596,7 +597,7 @@
     function renderActiveCampaign() {
       const c = CAMPAIGNS.find(x => x.key === activeCamp) || CAMPAIGNS[1];
       const rows = campRows[c.key] || [];
-      activeCampLogo.src = c.logo;
+      activeCampLogo.src = imgSrc(c.logo);
       activeCampTitle.textContent = `تفاصيل ${c.title}`;
       activeCampDesc.textContent = c.desc;
       campQtyHeader.textContent = c.qty;
