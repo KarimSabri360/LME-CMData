@@ -425,63 +425,65 @@
     .badge.blocked { background: #111827; color: #fff; }
     .row-actions { display: flex; gap: 5px; flex-wrap: wrap; }
 
-    /* Board Cinematic Spotlight */
-    .spotlight-card {
-      position: relative; max-width: 780px; margin: 0 auto 18px;
-      border-radius: 18px; overflow: hidden; background: #061826;
-      border: 2px solid var(--gold); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+    /* Board Cards Grid & Multi-Scope Switcher */
+    .board-filter-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      margin: 14px 0 6px;
     }
-    .spotlight-stage { position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 540px; overflow: hidden; background: #061826; }
-    .spotlight-stage img {
-      width: 100%; height: 100%; object-fit: cover; transform-origin: center center;
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease; will-change: transform;
-    }
-    .spotlight-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(6, 24, 38, 0.92) 0%, rgba(6, 24, 38, 0.2) 38%, transparent 70%); pointer-events: none; }
-    .spotlight-group-badge {
-      position: absolute; top: 14px; right: 14px; background: rgba(14, 77, 64, 0.92); color: #fff;
-      padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 800;
-      border: 1px solid rgba(255, 255, 255, 0.25); backdrop-filter: blur(6px);
-    }
-    .spotlight-counter {
-      position: absolute; top: 14px; left: 14px; background: rgba(0, 0, 0, 0.55); color: #fde68a;
-      padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 800;
-    }
-    .spotlight-caption {
-      position: absolute; bottom: 0; right: 0; left: 0; padding: 20px 22px 18px;
-      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px;
-    }
-    .spotlight-info { animation: fadeSlideUp 0.55s ease; }
-    .spotlight-name { margin: 0; font-size: 1.55rem; font-weight: 900; color: #facc15; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6); }
-    .spotlight-role { margin: 3px 0 0; font-size: 0.98rem; font-weight: 700; color: #ffffff; }
-    .spotlight-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .sp-btn {
-      border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.14);
-      color: #fff; border-radius: 999px; padding: 6px 14px; font-size: 0.8rem; font-weight: 700;
-      cursor: pointer; backdrop-filter: blur(4px); transition: all 0.2s ease;
-    }
-    .sp-btn:hover { background: var(--gold); color: #111827; border-color: var(--gold); transform: translateY(-2px); }
-    .sp-progress { height: 4px; background: rgba(255, 255, 255, 0.15); width: 100%; }
-    .sp-progress > span { display: block; height: 100%; background: linear-gradient(90deg, #10b981, #facc15); width: 0%; transition: width 0.35s linear; }
-    .spotlight-thumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 12px 14px; background: #0a2233; }
-    .sp-chip {
-      border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.06);
-      color: #e5e7eb; padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+    .board-filter-btn {
+      border: 1px solid var(--border); background: #fff; color: #374151;
+      padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
       cursor: pointer; transition: all 0.2s ease;
     }
-    .sp-chip:hover { background: rgba(250, 204, 21, 0.25); color: #fff; transform: translateY(-2px); }
-    .sp-chip.active { background: var(--gold); color: #111827; border-color: var(--gold); }
+    .board-filter-btn:hover { border-color: var(--teal); color: var(--primary); transform: translateY(-1px); }
+    .board-filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .board-scope-modal-list {
+      display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px;
+    }
+    .board-scope-option {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--border);
+      background: #fafcfb; cursor: pointer; text-align: right; width: 100%;
+      transition: all 0.2s ease;
+    }
+    .board-scope-option:hover {
+      border-color: var(--teal); background: var(--teal-soft);
+      transform: translateX(-3px); box-shadow: 0 6px 14px rgba(14, 77, 64, 0.1);
+    }
+    .board-scope-opt-main { display: flex; align-items: center; gap: 10px; }
+    .board-scope-opt-icon {
+      width: 38px; height: 38px; border-radius: 10px; background: #fff;
+      border: 1px solid var(--border); display: inline-flex; align-items: center;
+      justify-content: center; overflow: hidden; flex-shrink: 0; font-size: 1.1rem;
+    }
+    .board-scope-opt-icon img { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
+    .board-scope-opt-title { font-weight: 800; font-size: 0.92rem; color: var(--primary); }
+    .board-scope-opt-type { font-size: 0.74rem; color: var(--muted); font-weight: 700; }
 
     /* Board & Tags */
     .back-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
     .board-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .board-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px;
-      display: flex; align-items: center; gap: 12px;
-      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+      background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px;
+      display: flex; align-items: center; gap: 14px; cursor: pointer; text-align: right;
+      position: relative;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease, background 0.24s ease;
     }
-    .board-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--teal); }
+    .board-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--teal); background: #f8fcfa; }
     .board-card.lead-coord { border-color: var(--gold); background: #fffdf7; }
-    .board-card img { width: 46px; height: 46px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); background: #fff; }
+    .board-card.lead-coord:hover { border-color: #c28e2b; background: #fffbeb; }
+    .board-card img {
+      width: 62px; height: 62px; object-fit: cover; border-radius: 12px;
+      border: 2px solid var(--border); background: #eef2f1; flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+    .board-card:hover img { transform: scale(1.06); }
+    .board-card-body { min-width: 0; flex: 1; }
+    .board-card-name { font-weight: 800; font-size: 0.96rem; color: var(--primary); margin-bottom: 2px; }
+    .board-card-role { font-size: 0.8rem; font-weight: 700; color: #374151; line-height: 1.35; }
+    .board-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+    .board-card-hint { font-size: 0.72rem; color: var(--teal); font-weight: 700; }
     .board-box-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .board-tag { background: #edf5f3; color: var(--primary); border: 1px solid #cce0da; border-radius: 999px; padding: 4px 10px; font-size: 0.78rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; transition: transform 0.2s; }
     .board-tag:hover { transform: scale(1.05); }
@@ -862,45 +864,23 @@
           <div id="fileDetailBody"></div>
         </section>
 
-        <!-- Board of Balyana (Animated Showcase) -->
+        <!-- Board of Balyana (Interactive Cards Grid) -->
         <section id="boardView" class="hidden">
           <div class="panel">
             <div class="panel-head">
               <div>
                 <h3 style="margin:0; color:var(--primary);">🏛️ بورد مركز البلينا 2026</h3>
-                <p style="margin:4px 0 0; color:var(--muted); font-size:0.82rem;">عرض متحرك تلقائي: يبدأ ببورد الشباب بالترتيب ثم ينتقل لبورد البنات.</p>
+                <p style="margin:4px 0 0; color:var(--muted); font-size:0.82rem;">اضغط على أي شخص للانتقال مباشرة إلى ملفه أو حملته. إذا كان مسؤولاً عن أكثر من جهة سيظهر لك اختيار سريع للتنقل بينها.</p>
               </div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button type="button" class="btn btn-outline btn-sm" onclick="showFullBoardImage('board-boys.jpg')">صورة الشباب كاملة</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="jumpBoardGroup('boys')">بورد الشباب</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="jumpBoardGroup('girls')">بورد البنات</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="showFullBoardImage('board-girls.jpg')">صورة البنات كاملة</button>
-              </div>
+              <input id="boardSearchInput" type="text" placeholder="ابحث باسم الشخص أو المسؤولية..." style="max-width:250px;" />
             </div>
-
-            <div class="spotlight-card" style="margin-top:16px;">
-              <div class="spotlight-stage">
-                <img id="spImg" src="board-boys.jpg" alt="بورد مركز البلينا 2026" />
-                <div class="spotlight-overlay"></div>
-                <span id="spGroupBadge" class="spotlight-group-badge">بورد الشباب</span>
-                <span id="spCounter" class="spotlight-counter">1 / 16</span>
-                <div class="spotlight-caption">
-                  <div id="spInfoBox" class="spotlight-info">
-                    <h2 id="spName" class="spotlight-name">إبراهيم محمد</h2>
-                    <p id="spRole" class="spotlight-role">منسق المتطوعين</p>
-                  </div>
-                  <div class="spotlight-controls">
-                    <button type="button" class="sp-btn" onclick="prevBoardSlide()">السابق</button>
-                    <button type="button" id="spPlayBtn" class="sp-btn" onclick="toggleBoardAuto()">إيقاف مؤقت ⏸</button>
-                    <button type="button" class="sp-btn" onclick="nextBoardSlide()">التالي</button>
-                  </div>
-                </div>
-              </div>
-              <div class="sp-progress"><span id="spProgressBar"></span></div>
-              <div id="spThumbs" class="spotlight-thumbs"></div>
+            <div class="board-filter-bar">
+              <button type="button" class="board-filter-btn active" data-bfilter="all" onclick="setBoardFilter('all')">الكل</button>
+              <button type="button" class="board-filter-btn" data-bfilter="boys" onclick="setBoardFilter('boys')">الشباب</button>
+              <button type="button" class="board-filter-btn" data-bfilter="girls" onclick="setBoardFilter('girls')">البنات</button>
+              <button type="button" class="board-filter-btn" data-bfilter="multi" onclick="setBoardFilter('multi')">مسؤولو أكثر من جهة</button>
             </div>
-
-            <div id="boardGrid" class="board-grid" style="margin-top:14px;"></div>
+            <div id="boardGrid" class="board-grid" style="margin-top:12px;"></div>
           </div>
         </section>
 
@@ -1064,6 +1044,18 @@
     </form>
   </div>
 
+  <!-- Board Multi-Scope Switcher Modal -->
+  <div id="boardScopeModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:460px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <h3 id="bsmTitle" style="margin:0; color:var(--primary); font-size:1.05rem;">اختر الملف أو الحملة</h3>
+        <button type="button" id="closeBoardScopeModalBtn" class="link-btn">إغلاق</button>
+      </div>
+      <p id="bsmSub" style="margin:0; font-size:0.82rem; color:var(--muted);">هذا المسؤول يدير أكثر من ملف/حملة، اختر الوجهة التي تريد الانتقال إليها:</p>
+      <div id="bsmList" class="board-scope-modal-list"></div>
+    </div>
+  </div>
+
   <!-- Add Volunteer By Lead Modal -->
   <div id="volModal" class="modal-backdrop hidden">
     <form id="volModalForm" class="modal-card">
@@ -1129,24 +1121,181 @@
 
     const QUICK_FILE_KEYS = ["it", "case_management", "basic_needs", "medical", "eish_malh", "exhibitions", "kahatin", "saboura"];
 
-    const BOARD_SLIDES = [
-      { group: "boys", groupLabel: "بورد الشباب", img: "board-boys.jpg", name: "إبراهيم محمد", role: "منسق المتطوعين", x: 52, y: 21, scale: 2.35 },
-      { group: "boys", groupLabel: "بورد الشباب", img: "board-boys.jpg", name: "كريم صبري", role: "مسؤول تكنولوجيا المعلومات وتنمية", x: 52, y: 39, scale: 2.35 },
-      { group: "boys", groupLabel: "بورد الشباب", img: "board-boys.jpg", name: "عبدالله مهدي", role: "مسؤول إدارة الحالة", x: 69, y: 38, scale: 2.35 },
-      { group: "boys", groupLabel: "بورد الشباب", img: "board-boys.jpg", name: "أحمد صابر", role: "مسؤول الميديا", x: 37, y: 39, scale: 2.35 },
-      { group: "boys", groupLabel: "بورد الشباب", img: "board-boys.jpg", name: "عبدالعزيز عابد", role: "مسؤول بيست باديز", x: 74, y: 58, scale: 2.25 },
-      { group: "boys", groupLabel: "بورد الشباب", img: "board-boys.jpg", name: "محمد راضي", role: "مسؤول الإحتياجات الأساسية", x: 61, y: 59, scale: 2.25 },
-      { group: "boys", groupLabel: "بورد الشباب", img: "board-boys.jpg", name: "عبدالله محمود", role: "مسؤول التواصل", x: 45, y: 60, scale: 2.25 },
-      { group: "boys", groupLabel: "بورد الشباب", img: "board-boys.jpg", name: "علي خلف", role: "مسؤول الملف الطبي", x: 29, y: 59, scale: 2.25 },
-      { group: "girls", groupLabel: "بورد البنات", img: "board-girls.jpg", name: "أمل نبيل", role: "نائب منسق المتطوعين ومسؤول ملف كهاتين وحملة دوي", x: 50, y: 21, scale: 2.35 },
-      { group: "girls", groupLabel: "بورد البنات", img: "board-girls.jpg", name: "سارة السمان", role: "مسؤولة ملف الأطفال", x: 65, y: 40, scale: 2.35 },
-      { group: "girls", groupLabel: "بورد البنات", img: "board-girls.jpg", name: "آيات منصور", role: "مسؤولة السبورة المحروسة", x: 34, y: 40, scale: 2.35 },
-      { group: "girls", groupLabel: "بورد البنات", img: "board-girls.jpg", name: "أزهار السيد", role: "مسؤولة ملف المعارض", x: 49, y: 38, scale: 2.35 },
-      { group: "girls", groupLabel: "بورد البنات", img: "board-girls.jpg", name: "وئام علي", role: "مسؤولة ملف الاستقبال", x: 74, y: 59, scale: 2.25 },
-      { group: "girls", groupLabel: "بورد البنات", img: "board-girls.jpg", name: "دعاء أشرف", role: "مسؤولة التفعيل والتسكين", x: 59, y: 59, scale: 2.25 },
-      { group: "girls", groupLabel: "بورد البنات", img: "board-girls.jpg", name: "مريم عبدالستار", role: "مسؤولة ملف الطوارئ", x: 41, y: 59, scale: 2.25 },
-      { group: "girls", groupLabel: "بورد البنات", img: "board-girls.jpg", name: "مريم جمال", role: "مسؤولة ملف الجذب وحملة دفا", x: 25, y: 59, scale: 2.25 }
+    const BOARD_MEMBERS = [
+      {
+        name: "إبراهيم محمد",
+        group: "boys",
+        groupLabel: "بورد الشباب",
+        role: "منسق المتطوعين",
+        img: "board-boys.jpg",
+        pos: "52% 20%",
+        coord: true,
+        scopes: [{ type: "view", key: "volunteersView", label: "إدارة المتطوعين والصلاحيات", icon: "🤝" }]
+      },
+      {
+        name: "كريم صبري",
+        group: "boys",
+        groupLabel: "بورد الشباب",
+        role: "مسؤول تكنولوجيا المعلومات وتنمية",
+        img: "board-boys.jpg",
+        pos: "52% 38%",
+        coord: false,
+        scopes: [
+          { type: "file", key: "it", label: "ملف تكنولوجيا المعلومات" },
+          { type: "file", key: "development", label: "ملف تنمية" }
+        ]
+      },
+      {
+        name: "عبدالله مهدي",
+        group: "boys",
+        groupLabel: "بورد الشباب",
+        role: "مسؤول إدارة الحالة",
+        img: "board-boys.jpg",
+        pos: "69% 38%",
+        coord: false,
+        scopes: [{ type: "file", key: "case_management", label: "ملف إدارة حالة" }]
+      },
+      {
+        name: "أحمد صابر",
+        group: "boys",
+        groupLabel: "بورد الشباب",
+        role: "مسؤول الميديا",
+        img: "board-boys.jpg",
+        pos: "37% 38%",
+        coord: false,
+        scopes: [{ type: "file", key: "media", label: "ملف ميديا" }]
+      },
+      {
+        name: "عبدالعزيز عابد",
+        group: "boys",
+        groupLabel: "بورد الشباب",
+        role: "مسؤول بيست باديز",
+        img: "board-boys.jpg",
+        pos: "74% 58%",
+        coord: false,
+        scopes: [{ type: "file", key: "best_buddies", label: "ملف بيست باديز" }]
+      },
+      {
+        name: "محمد راضي",
+        group: "boys",
+        groupLabel: "بورد الشباب",
+        role: "مسؤول الاحتياجات الأساسية",
+        img: "board-boys.jpg",
+        pos: "61% 58%",
+        coord: false,
+        scopes: [{ type: "file", key: "basic_needs", label: "ملف الاحتياجات الأساسية" }]
+      },
+      {
+        name: "عبدالله محمود",
+        group: "boys",
+        groupLabel: "بورد الشباب",
+        role: "مسؤول التواصل",
+        img: "board-boys.jpg",
+        pos: "45% 58%",
+        coord: false,
+        scopes: [{ type: "file", key: "communication", label: "ملف تواصل" }]
+      },
+      {
+        name: "علي خلف",
+        group: "boys",
+        groupLabel: "بورد الشباب",
+        role: "مسؤول الملف الطبي",
+        img: "board-boys.jpg",
+        pos: "29% 58%",
+        coord: false,
+        scopes: [{ type: "file", key: "medical", label: "ملف طبي" }]
+      },
+      {
+        name: "أمل نبيل",
+        group: "girls",
+        groupLabel: "بورد البنات",
+        role: "نائب منسق المتطوعين ومسؤول ملف كهاتين وحملة دوي",
+        img: "board-girls.jpg",
+        pos: "50% 20%",
+        coord: true,
+        scopes: [
+          { type: "file", key: "kahatin", label: "ملف كهاتين" },
+          { type: "file", key: "dawwie", label: "حملة دوي" }
+        ]
+      },
+      {
+        name: "سارة السمان",
+        group: "girls",
+        groupLabel: "بورد البنات",
+        role: "مسؤولة ملف الأطفال",
+        img: "board-girls.jpg",
+        pos: "65% 39%",
+        coord: false,
+        scopes: [{ type: "file", key: "children", label: "ملف الأطفال" }]
+      },
+      {
+        name: "آيات منصور",
+        group: "girls",
+        groupLabel: "بورد البنات",
+        role: "مسؤولة السبورة المحروسة وعيش وملح",
+        img: "board-girls.jpg",
+        pos: "34% 39%",
+        coord: false,
+        scopes: [
+          { type: "file", key: "saboura", label: "ملف السبورة المحروسة" },
+          { type: "file", key: "eish_malh", label: "ملف عيش وملح" }
+        ]
+      },
+      {
+        name: "أزهار السيد",
+        group: "girls",
+        groupLabel: "بورد البنات",
+        role: "مسؤولة ملف المعارض",
+        img: "board-girls.jpg",
+        pos: "49% 38%",
+        coord: false,
+        scopes: [{ type: "file", key: "exhibitions", label: "ملف المعارض" }]
+      },
+      {
+        name: "وئام علي",
+        group: "girls",
+        groupLabel: "بورد البنات",
+        role: "مسؤولة ملف الاستقبال",
+        img: "board-girls.jpg",
+        pos: "74% 58%",
+        coord: false,
+        scopes: [{ type: "file", key: "reception", label: "ملف الاستقبال" }]
+      },
+      {
+        name: "دعاء أشرف",
+        group: "girls",
+        groupLabel: "بورد البنات",
+        role: "مسؤولة التفعيل والتسكين",
+        img: "board-girls.jpg",
+        pos: "59% 58%",
+        coord: false,
+        scopes: [{ type: "file", key: "activation", label: "ملف التفعيل والتسكين" }]
+      },
+      {
+        name: "مريم عبدالستار",
+        group: "girls",
+        groupLabel: "بورد البنات",
+        role: "مسؤولة ملف الطوارئ",
+        img: "board-girls.jpg",
+        pos: "41% 58%",
+        coord: false,
+        scopes: [{ type: "file", key: "emergency", label: "ملف الطوارئ" }]
+      },
+      {
+        name: "مريم جمال",
+        group: "girls",
+        groupLabel: "بورد البنات",
+        role: "مسؤولة ملف الجذب وحملة دفا",
+        img: "board-girls.jpg",
+        pos: "25% 58%",
+        coord: false,
+        scopes: [
+          { type: "file", key: "attraction", label: "ملف الجذب" },
+          { type: "camp", key: "dafa", label: "حملة دفا وأمان" }
+        ]
+      }
     ];
+    let boardFilter = "all";
 
     function loadDB() {
       try {
@@ -1162,7 +1311,7 @@
     let summaries = {}, mainSummary = { total: 0, delivered: 0, pending: 0, missed: 0 };
     const campRows = { schools: [], dafa: [], ramadan: [], adha: [] };
     let crudCallback = null;
-    let spIndex = 0, spPlaying = true, spTimer = null;
+    
 
     const norm = (s) => String(s || "").trim().toLowerCase();
     const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
@@ -1277,10 +1426,10 @@
       document.querySelectorAll(".nav-pill").forEach(p => p.classList.toggle("active", p.dataset.view === view));
       hideAllSections();
       document.getElementById(view).classList.remove("hidden");
-      if (view === "campaignsView") { clearInterval(spTimer); renderCampaignsGrid(); renderQuickFiles(); renderHomeFamilies(); }
-      else if (view === "filesView") { clearInterval(spTimer); renderFilesGrid(); }
+      if (view === "campaignsView") { renderCampaignsGrid(); renderQuickFiles(); renderHomeFamilies(); }
+      else if (view === "filesView") { renderFilesGrid(); }
       else if (view === "boardView") { renderBoard(); showBoardSlide(0); startBoardAuto(); }
-      else { clearInterval(spTimer); }
+      else { }
       if (view === "familiesView") renderMainFamilies();
       if (view === "volunteersView" && isAdmin()) loadVolunteers();
       if (view === "statsView" && isAdmin()) loadStats();
@@ -1291,73 +1440,6 @@
       renderScopeSwitcher();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-
-    /* Spotlight Board Functions */
-    function renderSpotlightThumbs() {
-      const wrap = document.getElementById("spThumbs");
-      if (!wrap) return;
-      wrap.innerHTML = BOARD_SLIDES.map((s, i) =>
-        `<button type="button" class="sp-chip ${i === spIndex ? "active" : ""}" onclick="goToBoardSlide(${i})">${esc(s.name)}</button>`
-      ).join("");
-    }
-    function showBoardSlide(index) {
-      spIndex = (index + BOARD_SLIDES.length) % BOARD_SLIDES.length;
-      const s = BOARD_SLIDES[spIndex];
-      const img = document.getElementById("spImg");
-      if (!img) return;
-      if (img.getAttribute("src") !== s.img) {
-        img.style.opacity = "0";
-        setTimeout(() => {
-          img.src = s.img;
-          img.style.transformOrigin = `${s.x}% ${s.y}%`;
-          img.style.transform = `scale(${s.scale})`;
-          img.style.opacity = "1";
-        }, 180);
-      } else {
-        img.style.transformOrigin = `${s.x}% ${s.y}%`;
-        img.style.transform = `scale(${s.scale})`;
-      }
-      document.getElementById("spGroupBadge").textContent = s.groupLabel;
-      document.getElementById("spCounter").textContent = `${spIndex + 1} / ${BOARD_SLIDES.length}`;
-      document.getElementById("spName").textContent = s.name;
-      document.getElementById("spRole").textContent = s.role;
-      document.getElementById("spProgressBar").style.width = `${Math.round(((spIndex + 1) / BOARD_SLIDES.length) * 100)}%`;
-      const infoBox = document.getElementById("spInfoBox");
-      infoBox.style.animation = "none";
-      void infoBox.offsetWidth;
-      infoBox.style.animation = "fadeSlideUp 0.55s ease";
-      renderSpotlightThumbs();
-    }
-    function showFullBoardImage(imgPath) {
-      clearInterval(spTimer);
-      spPlaying = false;
-      const btn = document.getElementById("spPlayBtn");
-      if (btn) btn.textContent = "تشغيل ▶";
-      const img = document.getElementById("spImg");
-      img.src = imgPath;
-      img.style.transformOrigin = "center center";
-      img.style.transform = "scale(1)";
-      img.style.opacity = "1";
-      document.getElementById("spGroupBadge").textContent = imgPath.includes("boys") ? "صورة الشباب كاملة" : "صورة البنات كاملة";
-      document.getElementById("spName").textContent = "بورد مركز البلينا 2026";
-      document.getElementById("spRole").textContent = "مؤسسة صناع الحياة مصر";
-    }
-    function startBoardAuto() {
-      clearInterval(spTimer);
-      spPlaying = true;
-      const btn = document.getElementById("spPlayBtn");
-      if (btn) btn.textContent = "إيقاف مؤقت ⏸";
-      spTimer = setInterval(() => showBoardSlide(spIndex + 1), 3200);
-    }
-    function toggleBoardAuto() {
-      const btn = document.getElementById("spPlayBtn");
-      if (spPlaying) { clearInterval(spTimer); spPlaying = false; if (btn) btn.textContent = "تشغيل ▶"; }
-      else { startBoardAuto(); }
-    }
-    function goToBoardSlide(i) { showBoardSlide(i); if (spPlaying) startBoardAuto(); }
-    function nextBoardSlide() { goToBoardSlide(spIndex + 1); }
-    function prevBoardSlide() { goToBoardSlide(spIndex - 1); }
-    function jumpBoardGroup(group) { const idx = BOARD_SLIDES.findIndex(s => s.group === group); if (idx >= 0) goToBoardSlide(idx); }
 
     function renderCampaignsGrid() {
       campaignsGrid.innerHTML = DB.campaigns.map(c => {
@@ -1423,7 +1505,6 @@
     }
 
     function openCampaignPage(key) {
-      clearInterval(spTimer);
       activeCamp = key;
       const c = DB.campaigns.find(x => x.key === key) || DB.campaigns[0];
       const allowed = hasScope(key);
@@ -1493,7 +1574,6 @@
     }
 
     function openFilePage(key) {
-      clearInterval(spTimer);
       activeFileKey = key;
       const f = DB.files[key]; if (!f) return;
       const allowed = hasScope(key);
@@ -1552,23 +1632,82 @@
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8;" })); a.download = `${activeFileKey}_balina.csv`; a.click();
     };
 
+    function setBoardFilter(filter) {
+      boardFilter = filter;
+      document.querySelectorAll(".board-filter-btn").forEach(b => b.classList.toggle("active", b.dataset.bfilter === filter));
+      renderBoard();
+    }
+
+    function openScopeTarget(type, key) {
+      document.getElementById("boardScopeModal").classList.add("hidden");
+      if (type === "camp") openCampaignPage(key);
+      else if (type === "file") openFilePage(key);
+      else if (type === "view") switchView(key);
+    }
+
+    function handleBoardCardClick(index) {
+      const m = BOARD_MEMBERS[index];
+      if (!m || !m.scopes || !m.scopes.length) return;
+      if (m.scopes.length === 1) {
+        openScopeTarget(m.scopes[0].type, m.scopes[0].key);
+        return;
+      }
+      document.getElementById("bsmTitle").textContent = `مسؤوليات ${m.name}`;
+      document.getElementById("bsmSub").textContent = `عايز تروح لانهي ملف أو حملة من المسؤول عنهم ${m.name}؟`;
+      document.getElementById("bsmList").innerHTML = m.scopes.map(sc => {
+        let iconHtml = sc.icon || "📂";
+        let typeLabel = "صفحة";
+        if (sc.type === "file" && DB.files[sc.key]) {
+          const f = DB.files[sc.key];
+          iconHtml = `<img src="${imgSrc(f.logo)}" alt="${esc(sc.label)}" onerror="this.parentElement.textContent='${f.icon || "📂"}'" />`;
+          typeLabel = "ملف";
+        } else if (sc.type === "camp") {
+          const c = DB.campaigns.find(x => x.key === sc.key);
+          if (c) iconHtml = `<img src="${imgSrc(c.logo)}" alt="${esc(sc.label)}" onerror="this.parentElement.textContent='🎯'" />`;
+          typeLabel = "حملة";
+        }
+        return `
+          <button type="button" class="board-scope-option" onclick="openScopeTarget('${sc.type}','${sc.key}')">
+            <div class="board-scope-opt-main">
+              <div class="board-scope-opt-icon">${iconHtml}</div>
+              <div>
+                <div class="board-scope-opt-title">${esc(sc.label)}</div>
+                <div class="board-scope-opt-type">${typeLabel}</div>
+              </div>
+            </div>
+            <span style="color:var(--primary); font-weight:800;">فتح ←</span>
+          </button>`;
+      }).join("");
+      document.getElementById("boardScopeModal").classList.remove("hidden");
+    }
+
     function renderBoard() {
-      const list = BOARD_SLIDES.map(s => ({
-        name: s.name,
-        role: s.role,
-        scope: s.groupLabel,
-        logo: s.img,
-        coord: s.name === "إبراهيم محمد" || s.name === "أمل نبيل"
-      }));
-      boardGrid.innerHTML = list.map(m => `
-        <div class="board-card ${m.coord ? "lead-coord" : ""}">
-          <img src="${imgSrc(m.logo)}" alt="${esc(m.name)}" onerror="this.src='logo-balina.png'" />
-          <div>
-            <div style="font-weight:800;color:var(--primary);">${esc(m.name)}</div>
-            <div style="font-size:0.8rem;font-weight:700;">${esc(m.role)}</div>
-            <div style="font-size:0.76rem;color:var(--muted);">${esc(m.scope)}</div>
-          </div>
-        </div>`).join("");
+      const qEl = document.getElementById("boardSearchInput");
+      const q = norm(qEl ? qEl.value : "");
+      const filtered = BOARD_MEMBERS.map((m, idx) => ({ ...m, _idx: idx })).filter(m => {
+        if (boardFilter === "boys" && m.group !== "boys") return false;
+        if (boardFilter === "girls" && m.group !== "girls") return false;
+        if (boardFilter === "multi" && m.scopes.length <= 1) return false;
+        if (q && !norm(m.name).includes(q) && !norm(m.role).includes(q)) return false;
+        return true;
+      });
+      boardGrid.innerHTML = filtered.length ? filtered.map(m => {
+        const isMulti = m.scopes.length > 1;
+        return `
+          <div class="board-card ${m.coord ? "lead-coord" : ""}" onclick="handleBoardCardClick(${m._idx})">
+            <img src="${imgSrc(m.img)}" alt="${esc(m.name)}" style="object-position:${esc(m.pos || "center top")};" onerror="this.src='logo-balina.png'" />
+            <div class="board-card-body">
+              <div class="board-card-name">${esc(m.name)}</div>
+              <div class="board-card-role">${esc(m.role)}</div>
+              <div class="board-card-meta">
+                <span class="badge ${m.group === "boys" ? "done" : "pending"}">${esc(m.groupLabel)}</span>
+                ${isMulti
+                  ? `<span class="badge" style="background:#e0f2fe;color:#0369a1;">${m.scopes.length} مسؤوليات — اضغط للاختيار</span>`
+                  : `<span class="board-card-hint">اضغط للانتقال ←</span>`}
+              </div>
+            </div>
+          </div>`;
+      }).join("") : `<div class="lock-note" style="grid-column:1/-1;text-align:center;">لا توجد نتائج مطابقة للبحث.</div>`;
     }
 
     function renderMainFamilies() {
@@ -1702,6 +1841,9 @@
     document.querySelectorAll(".eye-btn").forEach(b => b.onclick = () => { const i = document.getElementById(b.dataset.target); i.type = i.type === "password" ? "text" : "password"; });
     roleSelect.onchange = () => fileField.classList.toggle("hidden", !["مسؤول ملف", "متطوع"].includes(roleSelect.value));
     fileCardSearch.oninput = renderFilesGrid;
+    if (document.getElementById("boardSearchInput")) document.getElementById("boardSearchInput").oninput = renderBoard;
+    if (document.getElementById("closeBoardScopeModalBtn")) document.getElementById("closeBoardScopeModalBtn").onclick = () => document.getElementById("boardScopeModal").classList.add("hidden");
+    if (document.getElementById("boardScopeModal")) document.getElementById("boardScopeModal").onclick = (e) => { if (e.target.id === "boardScopeModal") e.target.classList.add("hidden"); };
     globalSearch.oninput = renderHomeFamilies;
     homeVillageFilter.onchange = homeStatusFilter.onchange = renderHomeFamilies;
     famSearch.oninput = famVillageFilter.onchange = famStatusFilter.onchange = renderMainFamilies;
