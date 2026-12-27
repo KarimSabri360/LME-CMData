@@ -136,7 +136,6 @@
       min-height: 100vh;
     }
 
-    /* Dark Teal Sidebar (Right side in RTL) */
     .sidebar {
       background: linear-gradient(180deg, #0e4d40 0%, #09382e 100%);
       color: #e6f2ef;
@@ -199,7 +198,6 @@
     }
     .sidebar-logout:hover { background: rgba(239,68,68,0.85); }
 
-    /* Main Column */
     .main-col { display: flex; flex-direction: column; min-width: 0; }
 
     /* Topbar */
@@ -252,11 +250,6 @@
       cursor: pointer; color: #374151; position: relative; transition: 0.15s;
     }
     .icon-btn:hover { background: #f4f7f6; color: var(--primary); }
-    .icon-btn .notif-dot {
-      position: absolute; top: -2px; right: -2px; background: #10b981; color: #fff;
-      font-size: 0.62rem; font-weight: 800; min-width: 16px; height: 16px; border-radius: 999px;
-      display: flex; align-items: center; justify-content: center; padding: 0 3px;
-    }
 
     .scope-switcher {
       display: flex; align-items: center; gap: 4px; background: #f4f7f6;
@@ -301,13 +294,12 @@
     .kpi-bar-wrap { width: 100%; }
     .kpi-bar-label { font-size: 0.74rem; font-weight: 800; color: #0f766e; margin-bottom: 4px; }
 
-    /* Progress Bar */
     .progress { height: 6px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
     .progress > span { display: block; height: 100%; background: var(--teal); border-radius: 999px; transition: width 0.35s ease; }
     .progress.gold > span { background: var(--gold); }
     .progress.muted > span { background: #9ca3af; }
 
-    /* Campaigns Grid (4 Modern Cards) */
+    /* Campaigns Grid */
     .campaigns-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
     .camp-card {
       background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
@@ -328,7 +320,7 @@
     .camp-stats-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.73rem; font-weight: 700; color: #374151; }
     .camp-foot { font-size: 0.72rem; color: var(--muted); display: flex; align-items: center; gap: 5px; }
 
-    /* Quick Files Grid (2x4 matching image) */
+    /* Quick Files Grid */
     .quick-files-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
     .quick-file-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 12px;
@@ -383,7 +375,6 @@
     tbody tr:hover { background: #f9fbfa; }
     .cell-select { padding: 5px 8px; font-size: 0.8rem; border-radius: 7px; }
 
-    /* Badges */
     .badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; background: #f3f4f6; color: #374151; white-space: nowrap; }
     .badge.done { background: var(--success-soft); color: #166534; }
     .badge.missed { background: #fee2e2; color: #991b1b; }
@@ -391,6 +382,121 @@
     .badge.disabled { background: #ffedd5; color: #9a3412; }
     .badge.blocked { background: #111827; color: #fff; }
     .row-actions { display: flex; gap: 5px; flex-wrap: wrap; }
+
+    /* Board Cinematic Spotlight */
+    .spotlight-card {
+      position: relative;
+      max-width: 780px;
+      margin: 0 auto 18px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #061826;
+      border: 2px solid var(--gold);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+    }
+    .spotlight-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 540px;
+      overflow: hidden;
+      background: #061826;
+    }
+    .spotlight-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform-origin: center center;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+      will-change: transform;
+    }
+    .spotlight-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(6, 24, 38, 0.92) 0%, rgba(6, 24, 38, 0.2) 38%, transparent 70%);
+      pointer-events: none;
+    }
+    .spotlight-group-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(14, 77, 64, 0.92);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(6px);
+    }
+    .spotlight-counter {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(0, 0, 0, 0.55);
+      color: #fde68a;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .spotlight-caption {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      padding: 20px 22px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .spotlight-info { animation: fadeUpName 0.55s ease; }
+    @keyframes fadeUpName {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .spotlight-name {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #facc15;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    }
+    .spotlight-role {
+      margin: 3px 0 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .spotlight-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .sp-btn {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+    .sp-btn:hover { background: var(--gold); color: #111827; border-color: var(--gold); }
+    .sp-progress { height: 4px; background: rgba(255, 255, 255, 0.15); width: 100%; }
+    .sp-progress > span { display: block; height: 100%; background: linear-gradient(90deg, #10b981, #facc15); width: 0%; transition: width 0.35s linear; }
+    .spotlight-thumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 12px 14px; background: #0a2233; }
+    .sp-chip {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e5e7eb;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sp-chip.active { background: var(--gold); color: #111827; border-color: var(--gold); }
 
     /* Board & Tags */
     .back-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
@@ -417,7 +523,6 @@
     .modal-card { width: 100%; max-width: 560px; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 22px; max-height: 92vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.18); }
     .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    /* Responsive */
     @media (max-width: 1180px) {
       .kpi-grid-4, .campaigns-grid, .quick-files-grid, .files-grid { grid-template-columns: repeat(2, 1fr); }
     }
@@ -522,7 +627,6 @@
 
   <!-- ================= Main Dashboard ================= -->
   <div id="dashboard" class="app-shell hidden">
-    <!-- Dark Teal Sidebar -->
     <aside class="sidebar">
       <div class="sidebar-brand">
         <div class="sidebar-brand-logo"><img src="logo-balina.png" alt="صناع الحياة" /></div>
@@ -600,9 +704,7 @@
       </div>
     </aside>
 
-    <!-- Main Column -->
     <div class="main-col">
-      <!-- Topbar -->
       <header class="topbar">
         <div class="topbar-title-box">
           <h2>بيانات أسر صناع الحياة البلينا 2026-2027</h2>
@@ -627,13 +729,11 @@
         </div>
       </header>
 
-      <!-- Main Content -->
       <main class="content">
         <div id="dashMsg" class="msg"></div>
 
-        <!-- Home & Campaigns View (Matches the Design Exactly) -->
+        <!-- Home & Campaigns View -->
         <section id="campaignsView">
-          <!-- 4 KPI Cards -->
           <div class="kpi-grid-4">
             <div class="kpi-card">
               <div class="kpi-top">
@@ -697,21 +797,18 @@
             </div>
           </div>
 
-          <!-- Campaigns Grid (4 Cards) -->
           <div class="section-title">
             <span>الحملات الحالية</span>
             <button type="button" id="refreshBtn" class="btn btn-outline btn-sm">تحديث البيانات</button>
           </div>
           <div class="campaigns-grid" id="campaignsGrid"></div>
 
-          <!-- Quick Active Files (2x4) -->
           <div class="section-title">
             <span>الملفات والأقسام الأكثر نشاطاً</span>
             <button type="button" class="link-btn" onclick="switchView('filesView')">عرض كل الـ 18 ملف ←</button>
           </div>
           <div class="quick-files-grid" id="quickFilesGrid"></div>
 
-          <!-- Recent Families Table directly on Home -->
           <div class="panel" style="margin-top:18px;">
             <div class="panel-head">
               <h3 style="margin:0; font-size:0.98rem; font-weight:800; color:var(--text);">قاعدة بيانات الأسر المرجعية الأخيرة</h3>
@@ -786,15 +883,44 @@
           <div id="fileDetailBody"></div>
         </section>
 
-        <!-- Board of Balyana -->
+        <!-- Board of Balyana (Animated Showcase) -->
         <section id="boardView" class="hidden">
           <div class="panel">
             <div class="panel-head">
               <div>
-                <h3 style="margin:0; color:var(--primary);">🏛️ بورد مركز البلينا</h3>
-                <p style="margin:4px 0 0; color:var(--muted); font-size:0.82rem;">منسق المركز ومسؤولو الحملات والملفات.</p>
+                <h3 style="margin:0; color:var(--primary);">🏛️ بورد مركز البلينا 2026</h3>
+                <p style="margin:4px 0 0; color:var(--muted); font-size:0.82rem;">عرض متحرك تلقائي: يبدأ ببورد الشباب بالترتيب ثم ينتقل لبورد البنات[cite: 4, 5].</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="showFullBoardImage('board-boys.jpg')">صورة الشباب كاملة</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="jumpBoardGroup('boys')">بورد الشباب</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="jumpBoardGroup('girls')">بورد البنات</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="showFullBoardImage('board-girls.jpg')">صورة البنات كاملة</button>
               </div>
             </div>
+
+            <div class="spotlight-card" style="margin-top:16px;">
+              <div class="spotlight-stage">
+                <img id="spImg" src="board-boys.jpg" alt="بورد مركز البلينا 2026" />
+                <div class="spotlight-overlay"></div>
+                <span id="spGroupBadge" class="spotlight-group-badge">بورد الشباب</span>
+                <span id="spCounter" class="spotlight-counter">1 / 16</span>
+                <div class="spotlight-caption">
+                  <div id="spInfoBox" class="spotlight-info">
+                    <h2 id="spName" class="spotlight-name">إبراهيم محمد</h2>
+                    <p id="spRole" class="spotlight-role">منسق المتطوعين</p>
+                  </div>
+                  <div class="spotlight-controls">
+                    <button type="button" class="sp-btn" onclick="prevBoardSlide()">السابق</button>
+                    <button type="button" id="spPlayBtn" class="sp-btn" onclick="toggleBoardAuto()">إيقاف مؤقت ⏸</button>
+                    <button type="button" class="sp-btn" onclick="nextBoardSlide()">التالي</button>
+                  </div>
+                </div>
+              </div>
+              <div class="sp-progress"><span id="spProgressBar"></span></div>
+              <div id="spThumbs" class="spotlight-thumbs"></div>
+            </div>
+
             <div id="boardGrid" class="board-grid" style="margin-top:14px;"></div>
           </div>
         </section>
@@ -901,7 +1027,6 @@
         </section>
       </main>
 
-      <!-- Bottom Security Strip -->
       <div class="security-bar">
         <div class="security-info">
           <span>🛡️ الأمان وسجل النشاط:</span>
@@ -1003,27 +1128,46 @@
       ],
       files: {
         it: { title: "تكنولوجيا المعلومات", lead: "كريم صبري", icon: "💻", logo: "شعارات/تكنولوجيا المعلومات.png", desc: "ملخص رقمي شامل لكل حملة وملف", board: ["كريم صبري"], columns: ["البند", "المسؤول", "القيمة", "التاريخ", "الحالة"], rows: [["تحديث بوابة الأسر", "كريم صبري", "100%", "2026-12-27", "مكتمل"]] },
-        case_management: { title: "إدارة حالة", lead: "عبد الله مهدي", icon: "🗂️", logo: "شعارات/إدارة حالة.png", desc: "بحث الأسر، تقويم شهري، قصة واحتياجات الأسرة", board: ["عبد الله مهدي"], columns: ["الشهر", "رب الأسرة", "الهاتف", "القرية", "الدليل ورقمه", "العنوان", "القصة", "الاحتياجات", "المعتمد"], rows: [["ديسمبر 2026", "أمينة محمود علي", "01011223344", "بني حميل", "أ/ حسن - 01122334455", "شارع المدرسة", "أسرة بدون عائل ثابت", "سقف + مساعدة", "مساعدة + 2 لحاف"], ["نوفمبر 2026", "حسناء فتحي السيد", "01155443322", "السمطا", "أ/ علي - 01222334411", "السوق القديم", "أيتام بالتعليم", "شنط + كفالة", "شنط + كهاتين"]] },
-        basic_needs: { title: "الاحتياجات الاساسية", lead: "محمد أبو الخير", icon: "📦", logo: "شعارات/الاحتياجات الاساسية.png", desc: "وصلات مياه، عمليات، علاج، أسقف، ألحفة، لحوم، وجبات", board: ["محمد أبو الخير"], columns: ["البند", "العدد المنفذ", "الأسماء / التفاصيل", "القرية", "الحالة"], rows: [["وصلات مياه", "12", "أحمد محمود، فاطمة حسن", "بني حميل وبرديس", "تم"], ["عمليات", "23", "كشف مياه بيضاء", "البلينا", "قيد التنفيذ"], ["علاج", "43", "جرد وصرف أدوية", "المقر", "تم"], ["أسقف", "8", "عمر فتحي، رمضان جابر", "بني حميل والسمطا", "تم"], ["ألحفة", "310", "حملة دفا وأمان", "المركز", "تم"]] },
-        medical: { title: "طبي", lead: "علي علام", icon: "🩺", logo: "شعارات/طبي.png", desc: "إجمالي العمليات + الروشتات وصرف العلاج", board: ["علي علام"], columns: ["البند", "العدد", "الجهة / الملاحظات", "الحالة"], rows: [["عمليات مياه بيضاء", "50", "مستشفى العيون", "تم"], ["عمليات أخرى", "50", "متنوع", "تم"], ["روشتات وصرف علاج", "135", "صيدلية المركز", "مستمر"]] },
+        case_management: { title: "إدارة حالة", lead: "عبد الله مهدي", icon: "🗂️", logo: "شعارات/إدارة حالة.png", desc: "بحث الأسر، تقويم شهري، قصة واحتياجات الأسرة", board: ["عبد الله مهدي"], columns: ["الشهر", "رب الأسرة", "الهاتف", "القرية", "الدليل ورقمه", "العنوان", "القصة", "الاحتياجات", "المعتمد"], rows: [["ديسمبر 2026", "أمينة محمود علي", "01011223344", "بني حميل", "أ/ حسن - 01122334455", "شارع المدرسة", "أسرة بدون عائل ثابت", "سقف + مساعدة", "مساعدة + 2 لحاف"]] },
+        basic_needs: { title: "الاحتياجات الاساسية", lead: "محمد راضي", icon: "📦", logo: "شعارات/الاحتياجات الاساسية.png", desc: "وصلات مياه، عمليات، علاج، أسقف، ألحفة، لحوم، وجبات", board: ["محمد راضي"], columns: ["البند", "العدد المنفذ", "الأسماء / التفاصيل", "القرية", "الحالة"], rows: [["وصلات مياه", "12", "أحمد محمود، فاطمة حسن", "بني حميل وبرديس", "تم"]] },
+        medical: { title: "طبي", lead: "علي خلف", icon: "🩺", logo: "شعارات/طبي.png", desc: "إجمالي العمليات + الروشتات وصرف العلاج", board: ["علي خلف"], columns: ["البند", "العدد", "الجهة / الملاحظات", "الحالة"], rows: [["عمليات مياه بيضاء", "50", "مستشفى العيون", "تم"]] },
         eish_malh: { title: "عيش وملح", lead: "آيات منصور", icon: "🍲", logo: "شعارات/عيش وملح.png", desc: "وجبات الإطعام", board: ["آيات منصور"], columns: ["الدفعة", "عدد الوجبات", "المنطقة", "الحالة"], rows: [["دفعة ديسمبر", "650", "البلينا وقراها", "تم"]] },
-        exhibitions: { title: "المعارض", lead: "أزهار السيد", icon: "🛍️", logo: "شعارات/المعارض.png", desc: "معارض شهرية + صافي ربح تلقائي", board: ["أزهار السيد"], columns: ["الشهر", "التاريخ", "المتطوعون", "القطع المباعة", "إجمالي الربح", "المصروفات"], rows: [["ديسمبر 2026", "2026-12-20", "18", "420", "18500", "3200"], ["نوفمبر 2026", "2026-11-15", "15", "350", "14200", "2700"]] },
-        kahatin: { title: "كهاتين", lead: "أمل نبيل", icon: "🤍", logo: "شعارات/كهاتين.png", desc: "صرف مبالغ مالية شهرية", board: ["أمل نبيل"], columns: ["الشهر", "المبلغ المنصرف", "عدد الأسر", "الحالة"], rows: [["ديسمبر 2026", "18,000 ج", "24", "تم"], ["نوفمبر 2026", "16,500 ج", "22", "تم"]] },
-        saboura: { title: "السبورة المحروسة", lead: "آيات منصور", icon: "📚", logo: "شعارات/السبورة المحروسة.png", desc: "المستلمة، المعلقة، غير المعلقة، والأماكن والمتابعين", board: ["آيات منصور"], columns: ["المكان", "اسم المتابع", "رقم التليفون", "المستلمة", "المعلقة", "غير المعلقة"], rows: [["بني حميل", "محمد أحمد", "01012345678", "10", "8", "2"], ["برديس", "سارة محمود", "01198765432", "6", "6", "0"]] },
-        development: { title: "تنمية", lead: "كريم صبري", icon: "🌱", logo: "شعارات/تنمية.png", desc: "الكورسات، المستفيدون أونلاين وأوفلاين", board: ["كريم صبري"], columns: ["الكورس", "النوع", "المستفيدون", "التاريخ", "الحالة"], rows: [["كورس تنمية بشرية", "أوفلاين", "28", "2026-12-20", "مكتمل"], ["معرفة النفس", "أونلاين", "35", "2026-12-22", "مكتمل"], ["كورس تصوير للمبتدئين", "أوفلاين", "22", "2026-12-25", "مكتمل"]] },
-        media: { title: "ميديا", lead: "أحمد صابر", icon: "🎬", logo: "شعارات/ميديا.png", desc: "الوصول، المشاركات، تبرعات الصفحة، المحتوى والتصميم والمونتاج", board: ["أحمد صابر"], columns: ["القسم", "الوصف", "المنفذ", "الشهر / القيمة", "الحالة"], rows: [["الوصول الإلكتروني", "مشاهدات منشورات الصفحة", "أحمد صابر", "42,500", "تم"], ["تبرعات الصفحة", "إجمالي تبرعات ديسمبر", "أحمد صابر", "19,200 ج", "تم"], ["التصميمات", "بوسترات دفا وأمان", "كريم صبري", "ديسمبر 2026", "تم"], ["المونتاج", "ريلز القافلة الطبية", "كريم صبري", "ديسمبر 2026", "تم"]] },
+        exhibitions: { title: "المعارض", lead: "أزهار السيد", icon: "🛍️", logo: "شعارات/المعارض.png", desc: "معارض شهرية + صافي ربح تلقائي", board: ["أزهار السيد"], columns: ["الشهر", "التاريخ", "المتطوعون", "القطع المباعة", "إجمالي الربح", "المصروفات"], rows: [["ديسمبر 2026", "2026-12-20", "18", "420", "18500", "3200"]] },
+        kahatin: { title: "كهاتين", lead: "أمل نبيل", icon: "🤍", logo: "شعارات/كهاتين.png", desc: "صرف مبالغ مالية شهرية", board: ["أمل نبيل"], columns: ["الشهر", "المبلغ المنصرف", "عدد الأسر", "الحالة"], rows: [["ديسمبر 2026", "18,000 ج", "24", "تم"]] },
+        saboura: { title: "السبورة المحروسة", lead: "آيات منصور", icon: "📚", logo: "شعارات/السبورة المحروسة.png", desc: "المستلمة، المعلقة، غير المعلقة، والأماكن والمتابعين", board: ["آيات منصور"], columns: ["المكان", "اسم المتابع", "رقم التليفون", "المستلمة", "المعلقة", "غير المعلقة"], rows: [["بني حميل", "محمد أحمد", "01012345678", "10", "8", "2"]] },
+        development: { title: "تنمية", lead: "كريم صبري", icon: "🌱", logo: "شعارات/تنمية.png", desc: "الكورسات، المستفيدون أونلاين وأوفلاين", board: ["كريم صبري"], columns: ["الكورس", "النوع", "المستفيدون", "التاريخ", "الحالة"], rows: [["كورس تنمية بشرية", "أوفلاين", "28", "2026-12-20", "مكتمل"]] },
+        media: { title: "ميديا", lead: "أحمد صابر", icon: "🎬", logo: "شعارات/ميديا.png", desc: "الوصول، المشاركات، تبرعات الصفحة، المحتوى والتصميم والمونتاج", board: ["أحمد صابر"], columns: ["القسم", "الوصف", "المنفذ", "الشهر / القيمة", "الحالة"], rows: [["الوصول الإلكتروني", "مشاهدات منشورات الصفحة", "أحمد صابر", "42,500", "تم"]] },
         communication: { title: "تواصل", lead: "عبد الله محمود", icon: "📞", logo: "شعارات/تواصل.png", desc: "التواصل مع المتطوعين (مؤجل حالياً)", board: ["عبد الله محمود"], columns: ["النطاق", "عدد المتطوعين", "المسؤول", "الحالة"], rows: [["حملة رمضان", "0", "عبد الله محمود", "مؤجل"]] },
-        best_buddies: { title: "بيست باديز", lead: "لا يوجد حالياً", icon: "🤝", logo: "شعارات/بيست باديز.png", desc: "التوعية، الدمج، الصداقات، الميديا، الشراكات، اللوجيستك", board: [], columns: ["المحور", "العدد", "ملاحظة"], rows: [["التوعية", "—", ""], ["الدمج", "—", ""], ["تكوين الصداقات", "—", ""], ["الميديا", "—", ""], ["الشراكات", "—", ""], ["تفعيل المتطوعين", "—", ""], ["الحسابات", "—", ""], ["اللوجيستك المستلم", "—", ""]] },
+        best_buddies: { title: "بيست باديز", lead: "عبدالعزيز عابد", icon: "🤝", logo: "شعارات/بيست باديز.png", desc: "التوعية، الدمج، الصداقات، الميديا، الشراكات، اللوجيستك", board: ["عبدالعزيز عابد"], columns: ["المحور", "العدد", "ملاحظة"], rows: [["التوعية", "—", ""]] },
         dawwie: { title: "دوي", lead: "أمل نبيل", icon: "✨", logo: "شعارات/دوي.png", desc: "جاهز للتجهيز لاحقاً", board: ["أمل نبيل"], columns: ["النشاط", "التاريخ", "الحالة"], rows: [["تمهيدي", "—", "قيد التجهيز"]] },
         children: { title: "الاطفال", lead: "سارة السمان", icon: "🧸", logo: "شعارات/الاطفال.png", desc: "أعداد الأطفال والحضانات", board: ["سارة السمان"], columns: ["اسم الحضانة / النشاط", "عدد الأطفال", "المكان", "الحالة"], rows: [["حضانة البلينا", "140", "4 حضانات", "نشطة"]] },
-        reception: { title: "الاستقبال", lead: "وئام علي", icon: "🛎️", logo: "شعارات/الاستقبال.png", desc: "أونلاين وأوفلاين", board: ["وئام علي"], columns: ["النوع", "العدد", "الشهر"], rows: [["الاستقبال أونلاين", "42", "ديسمبر 2026"], ["الاستقبال أوفلاين", "23", "ديسمبر 2026"]] },
-        activation: { title: "التفعيل والتسكين", lead: "دعاء أشرف", icon: "🧩", logo: "شعارات/التفعيل والتسكين.png", desc: "الفعّالين، غير المفعّلين، والتسكين", board: ["دعاء أشرف"], columns: ["البند", "العدد", "ملاحظات"], rows: [["المتطوعون الفعّالون", "48", ""], ["غير المفعّلين", "17", ""], ["التسكين بعد الاستقبال", "31", ""]] },
-        emergency: { title: "الطوارئ", lead: "مريم عبد الستار", icon: "🚨", logo: "شعارات/الطوارئ.png", desc: "جاهز للتجهيز لاحقاً", board: ["مريم عبد الستار"], columns: ["البلاغ", "الأولوية", "الحالة"], rows: [["تمهيدي", "—", "قيد التجهيز"]] },
-        attraction: { title: "الجذب", lead: "مريم جمال", icon: "🧲", logo: "شعارات/الجذب.png", desc: "أسبوعي وشهري", board: ["مريم جمال"], columns: ["الفترة", "العدد", "ملاحظات"], rows: [["أسبوعي", "19", "الأسبوع 4"], ["شهري", "75", "ديسمبر 2026"]] }
+        reception: { title: "الاستقبال", lead: "وئام علي", icon: "🛎️", logo: "شعارات/الاستقبال.png", desc: "أونلاين وأوفلاين", board: ["وئام علي"], columns: ["النوع", "العدد", "الشهر"], rows: [["الاستقبال أونلاين", "42", "ديسمبر 2026"]] },
+        activation: { title: "التفعيل والتسكين", lead: "دعاء أشرف", icon: "🧩", logo: "شعارات/التفعيل والتسكين.png", desc: "الفعّالين، غير المفعّلين، والتسكين", board: ["دعاء أشرف"], columns: ["البند", "العدد", "ملاحظات"], rows: [["المتطوعون الفعّالون", "48", ""]] },
+        emergency: { title: "الطوارئ", lead: "مريم عبدالستار", icon: "🚨", logo: "شعارات/الطوارئ.png", desc: "جاهز للتجهيز لاحقاً", board: ["مريم عبدالستار"], columns: ["البلاغ", "الأولوية", "الحالة"], rows: [["تمهيدي", "—", "قيد التجهيز"]] },
+        attraction: { title: "الجذب", lead: "مريم جمال", icon: "🧲", logo: "شعارات/الجذب.png", desc: "أسبوعي وشهري", board: ["مريم جمال"], columns: ["الفترة", "العدد", "ملاحظات"], rows: [["أسبوعي", "19", "الأسبوع 4"]] }
       }
     };
 
     const QUICK_FILE_KEYS = ["it", "case_management", "basic_needs", "medical", "eish_malh", "exhibitions", "kahatin", "saboura"];
+
+    const BOARD_SLIDES = [
+      { group: "boys", groupLabel: "بورد الشباب", img: "board-boys.jpg", name: "إبراهيم محمد", role: "منسق المتطوعين", x: 52, y: 21, scale: 2.35 },
+      { group: "boys", groupLabel: "بورد الشباب", img: "board-boys.jpg", name: "كريم صبري", role: "مسؤول الـ IT والتنمية", x: 52, y: 39, scale: 2.35 },
+      { group: "boys", groupLabel: "بورد الشباب", img: "board-boys.jpg", name: "عبدالله مهدي", role: "مسؤول إدارة الحالة", x: 69, y: 38, scale: 2.35 },
+      { group: "boys", groupLabel: "بورد الشباب", img: "board-boys.jpg", name: "أحمد صابر", role: "مسؤول الميديا", x: 37, y: 39, scale: 2.35 },
+      { group: "boys", groupLabel: "بورد الشباب", img: "board-boys.jpg", name: "عبدالعزيز عابد", role: "مسؤول بيست باديز", x: 74, y: 58, scale: 2.25 },
+      { group: "boys", groupLabel: "بورد الشباب", img: "board-boys.jpg", name: "محمد راضي", role: "مسؤول الإحتياجات الأساسية", x: 61, y: 59, scale: 2.25 },
+      { group: "boys", groupLabel: "بورد الشباب", img: "board-boys.jpg", name: "عبدالله محمود", role: "مسؤول التواصل", x: 45, y: 60, scale: 2.25 },
+      { group: "boys", groupLabel: "بورد الشباب", img: "board-boys.jpg", name: "علي خلف", role: "مسؤول الملف الطبي", x: 29, y: 59, scale: 2.25 },
+      { group: "girls", groupLabel: "بورد البنات", img: "board-girls.jpg", name: "أمل نبيل", role: "نائبة منسق المركز ومسؤولة كهاتين ودوي", x: 50, y: 21, scale: 2.35 },
+      { group: "girls", groupLabel: "بورد البنات", img: "board-girls.jpg", name: "سارة السمان", role: "مسؤولة ملف الأطفال", x: 65, y: 40, scale: 2.35 },
+      { group: "girls", groupLabel: "بورد البنات", img: "board-girls.jpg", name: "آيات منصور", role: "مسؤولة السبورة المحروسة", x: 34, y: 40, scale: 2.35 },
+      { group: "girls", groupLabel: "بورد البنات", img: "board-girls.jpg", name: "أزهار السيد", role: "مسؤولة ملف المعارض", x: 49, y: 38, scale: 2.35 },
+      { group: "girls", groupLabel: "بورد البنات", img: "board-girls.jpg", name: "وئام علي", role: "مسؤولة ملف الاستقبال", x: 74, y: 59, scale: 2.25 },
+      { group: "girls", groupLabel: "بورد البنات", img: "board-girls.jpg", name: "دعاء أشرف", role: "مسؤولة التفعيل والتسكين", x: 59, y: 59, scale: 2.25 },
+      { group: "girls", groupLabel: "بورد البنات", img: "board-girls.jpg", name: "مريم عبدالستار", role: "مسؤولة ملف الطوارئ", x: 41, y: 59, scale: 2.25 },
+      { group: "girls", groupLabel: "بورد البنات", img: "board-girls.jpg", name: "مريم جمال", role: "مسؤولة ملف الجذب", x: 25, y: 59, scale: 2.25 }
+    ];
 
     function loadDB() {
       try {
@@ -1039,6 +1183,7 @@
     let summaries = {}, mainSummary = { total: 0, delivered: 0, pending: 0, missed: 0 };
     const campRows = { schools: [], dafa: [], ramadan: [], adha: [] };
     let crudCallback = null;
+    let spIndex = 0, spPlaying = true, spTimer = null;
 
     const norm = (s) => String(s || "").trim().toLowerCase();
     const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
@@ -1153,9 +1298,10 @@
       document.querySelectorAll(".nav-pill").forEach(p => p.classList.toggle("active", p.dataset.view === view));
       hideAllSections();
       document.getElementById(view).classList.remove("hidden");
-      if (view === "campaignsView") { renderCampaignsGrid(); renderQuickFiles(); renderHomeFamilies(); }
-      if (view === "filesView") renderFilesGrid();
-      if (view === "boardView") renderBoard();
+      if (view === "campaignsView") { clearInterval(spTimer); renderCampaignsGrid(); renderQuickFiles(); renderHomeFamilies(); }
+      else if (view === "filesView") { clearInterval(spTimer); renderFilesGrid(); }
+      else if (view === "boardView") { renderBoard(); showBoardSlide(0); startBoardAuto(); }
+      else { clearInterval(spTimer); }
       if (view === "familiesView") renderMainFamilies();
       if (view === "volunteersView" && isAdmin()) loadVolunteers();
       if (view === "statsView" && isAdmin()) loadStats();
@@ -1167,7 +1313,73 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // ---- Campaigns Grid (Modern Card Design) ----
+    /* Spotlight Board Functions */
+    function renderSpotlightThumbs() {
+      const wrap = document.getElementById("spThumbs");
+      if (!wrap) return;
+      wrap.innerHTML = BOARD_SLIDES.map((s, i) =>
+        `<button type="button" class="sp-chip ${i === spIndex ? "active" : ""}" onclick="goToBoardSlide(${i})">${esc(s.name)}</button>`
+      ).join("");
+    }
+    function showBoardSlide(index) {
+      spIndex = (index + BOARD_SLIDES.length) % BOARD_SLIDES.length;
+      const s = BOARD_SLIDES[spIndex];
+      const img = document.getElementById("spImg");
+      if (!img) return;
+      if (img.getAttribute("src") !== s.img) {
+        img.style.opacity = "0";
+        setTimeout(() => {
+          img.src = s.img;
+          img.style.transformOrigin = `${s.x}% ${s.y}%`;
+          img.style.transform = `scale(${s.scale})`;
+          img.style.opacity = "1";
+        }, 180);
+      } else {
+        img.style.transformOrigin = `${s.x}% ${s.y}%`;
+        img.style.transform = `scale(${s.scale})`;
+      }
+      document.getElementById("spGroupBadge").textContent = s.groupLabel;
+      document.getElementById("spCounter").textContent = `${spIndex + 1} / ${BOARD_SLIDES.length}`;
+      document.getElementById("spName").textContent = s.name;
+      document.getElementById("spRole").textContent = s.role;
+      document.getElementById("spProgressBar").style.width = `${Math.round(((spIndex + 1) / BOARD_SLIDES.length) * 100)}%`;
+      const infoBox = document.getElementById("spInfoBox");
+      infoBox.style.animation = "none";
+      void infoBox.offsetWidth;
+      infoBox.style.animation = "fadeUpName 0.55s ease";
+      renderSpotlightThumbs();
+    }
+    function showFullBoardImage(imgPath) {
+      clearInterval(spTimer);
+      spPlaying = false;
+      const btn = document.getElementById("spPlayBtn");
+      if (btn) btn.textContent = "تشغيل ▶";
+      const img = document.getElementById("spImg");
+      img.src = imgPath;
+      img.style.transformOrigin = "center center";
+      img.style.transform = "scale(1)";
+      img.style.opacity = "1";
+      document.getElementById("spGroupBadge").textContent = imgPath.includes("boys") ? "صورة الشباب كاملة" : "صورة البنات كاملة";
+      document.getElementById("spName").textContent = "بورد مركز البلينا 2026";
+      document.getElementById("spRole").textContent = "مؤسسة صناع الحياة مصر";
+    }
+    function startBoardAuto() {
+      clearInterval(spTimer);
+      spPlaying = true;
+      const btn = document.getElementById("spPlayBtn");
+      if (btn) btn.textContent = "إيقاف مؤقت ⏸";
+      spTimer = setInterval(() => showBoardSlide(spIndex + 1), 3200);
+    }
+    function toggleBoardAuto() {
+      const btn = document.getElementById("spPlayBtn");
+      if (spPlaying) { clearInterval(spTimer); spPlaying = false; if (btn) btn.textContent = "تشغيل ▶"; }
+      else { startBoardAuto(); }
+    }
+    function goToBoardSlide(i) { showBoardSlide(i); if (spPlaying) startBoardAuto(); }
+    function nextBoardSlide() { goToBoardSlide(spIndex + 1); }
+    function prevBoardSlide() { goToBoardSlide(spIndex - 1); }
+    function jumpBoardGroup(group) { const idx = BOARD_SLIDES.findIndex(s => s.group === group); if (idx >= 0) goToBoardSlide(idx); }
+
     function renderCampaignsGrid() {
       campaignsGrid.innerHTML = DB.campaigns.map(c => {
         const pct = c.target ? Math.min(100, Math.round((Number(c.raised) / Number(c.target)) * 100)) : 0;
@@ -1184,15 +1396,10 @@
               <span class="${c.badge}">${esc(c.status)}</span>
             </div>
             <div>
-              <div class="camp-stats-row">
-                <span>${pct}%</span>
-                <span>${fmt(c.raised)} / ${fmt(c.target)} ج</span>
-              </div>
+              <div class="camp-stats-row"><span>${pct}%</span><span>${fmt(c.raised)} / ${fmt(c.target)} ج</span></div>
               <div class="progress ${c.bar}" style="margin-top:6px;"><span style="width:${pct}%"></span></div>
             </div>
-            <div class="camp-foot">
-              <span>•</span><span>${esc(c.desc)}</span>
-            </div>
+            <div class="camp-foot"><span>•</span><span>${esc(c.desc)}</span></div>
           </div>`;
       }).join("");
     }
@@ -1237,6 +1444,7 @@
     }
 
     function openCampaignPage(key) {
+      clearInterval(spTimer);
       activeCamp = key;
       const c = DB.campaigns.find(x => x.key === key) || DB.campaigns[0];
       const allowed = hasScope(key);
@@ -1244,49 +1452,7 @@
       hideAllSections();
       campaignDetailView.classList.remove("hidden");
       document.querySelectorAll(".nav-pill").forEach(p => p.classList.toggle("active", p.dataset.view === "campaignsView"));
-      cdAddVolBtn.disabled = !allowed;
-      cdEditCampBtn.disabled = !allowed;
-      cdAddFamilyBtn.disabled = !allowed;
-
-      let custom = "";
-      if (key === "schools") {
-        custom = `<div class="kpi-grid-4">
-          <div class="kpi-card"><div class="kpi-label-wrap">الشنط المستلمة</div><div class="kpi-val">${fmt(c.metrics.bagsReceived)}</div></div>
-          <div class="kpi-card"><div class="kpi-label-wrap">الشنط الموزعة</div><div class="kpi-val">${fmt(c.metrics.bagsDistributed)}</div></div>
-          <div class="kpi-card"><div class="kpi-label-wrap">الهدوم المدرسية</div><div class="kpi-val">${fmt(c.metrics.clothes)}</div></div>
-          <div class="kpi-card gold"><div class="kpi-label-wrap">تبرعات الحملة</div><div class="kpi-val">${fmt(c.raised)} ج</div></div>
-        </div>`;
-      } else if (key === "dafa") {
-        custom = `<div class="kpi-grid-4">
-          <div class="kpi-card gold"><div class="kpi-label-wrap">تبرعات الحملة</div><div class="kpi-val">${fmt(c.raised)} ج</div></div>
-          <div class="kpi-card"><div class="kpi-label-wrap">الألحفة المستلمة</div><div class="kpi-val">${fmt(c.metrics.blanketsReceived)}</div></div>
-          <div class="kpi-card"><div class="kpi-label-wrap">الألحفة الموزعة</div><div class="kpi-val">${fmt(c.metrics.blanketsDistributed)}</div></div>
-          <div class="kpi-card primary"><div class="kpi-label-wrap">عدد الأسقف</div><div class="kpi-val">${fmt(c.metrics.roofs)}</div></div>
-        </div>`;
-      } else if (key === "ramadan") {
-        const totalMeals = DB.ramadanMeals.reduce((a, b) => a + Number(b.meals || 0), 0);
-        custom = `<div class="kpi-grid-4">
-          <div class="kpi-card"><div class="kpi-label-wrap">الوجبات المنفذة (شهري)</div><div class="kpi-val">${fmt(totalMeals)}</div></div>
-          <div class="kpi-card"><div class="kpi-label-wrap">الكراتين المستلمة / الموزعة</div><div class="kpi-val">${fmt(c.metrics.boxesReceived)} / ${fmt(c.metrics.boxesDistributed)}</div></div>
-          <div class="kpi-card gold"><div class="kpi-label-wrap">مبلغ زكاة الفطر</div><div class="kpi-val">${fmt(c.metrics.zakat)} ج</div></div>
-          <div class="kpi-card primary"><div class="kpi-label-wrap">تبرعات الحملة</div><div class="kpi-val">${fmt(c.raised)} ج</div></div>
-        </div>
-        ${allowed ? `<div class="panel">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <h4 style="margin:0;color:var(--primary);">سجل الوجبات اليومي (مع تعديل وحذف)</h4>
-            <button type="button" class="btn btn-warm btn-sm" onclick="addRamadanMealPrompt()">+ إضافة يوم</button>
-          </div>
-          <div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>عدد الوجبات</th><th>ملاحظة</th><th>إجراء</th></tr></thead><tbody>
-            ${DB.ramadanMeals.map((m, i) => `<tr><td>${esc(m.date)}</td><td>${fmt(m.meals)}</td><td>${esc(m.note)}</td><td><div class="row-actions"><button type="button" class="btn btn-outline btn-sm" onclick="editRamadanMeal(${i})">تعديل</button><button type="button" class="btn btn-danger btn-sm" onclick="deleteRamadanMeal(${i})">حذف</button></div></td></tr>`).join("")}
-          </tbody></table></div>
-        </div>` : ""}`;
-      } else if (key === "adha") {
-        custom = `<div class="kpi-grid-3">
-          <div class="kpi-card gold"><div class="kpi-label-wrap">تبرعات الحملة</div><div class="kpi-val">${fmt(c.raised)} ج</div></div>
-          <div class="kpi-card"><div class="kpi-label-wrap">كيلوهات اللحوم المستلمة</div><div class="kpi-val">${fmt(c.metrics.meatReceived)} كجم</div></div>
-          <div class="kpi-card"><div class="kpi-label-wrap">كيلوهات اللحوم الموزعة</div><div class="kpi-val">${fmt(c.metrics.meatDistributed)} كجم</div></div>
-        </div>`;
-      }
+      cdAddVolBtn.disabled = !allowed; cdEditCampBtn.disabled = !allowed; cdAddFamilyBtn.disabled = !allowed;
 
       const rows = allowed ? (campRows[key] || []) : [];
       const tableHtml = !allowed
@@ -1310,46 +1476,23 @@
           </div>
           <div class="progress ${c.bar}" style="height:10px;margin:12px 0;"><span style="width:${pct}%"></span></div>
           ${boardHtml("camp", key, c.board, allowed)}
-          ${custom}
         </div>
         ${tableHtml}`;
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     cdEditCampBtn.onclick = () => {
       const c = DB.campaigns.find(x => x.key === activeCamp); if (!c || !hasScope(activeCamp)) return;
-      const fields = [
+      openCrudModal(`تعديل بيانات ${c.title}`, [
         { label: "اسم مسؤول الحملة", value: c.lead },
         { label: "حالة الحملة", value: c.status },
         { label: "التارجت (ج)", value: c.target, type: "number" },
         { label: "المبلغ المتحقق / التبرعات (ج)", value: c.raised, type: "number" }
-      ];
-      Object.keys(c.metrics || {}).forEach(mk => fields.push({ label: mk, value: c.metrics[mk], type: "number" }));
-      openCrudModal(`تعديل بيانات ${c.title}`, fields, vals => {
+      ], vals => {
         c.lead = vals[0]; c.status = vals[1]; c.target = Number(vals[2] || 0); c.raised = Number(vals[3] || 0);
-        Object.keys(c.metrics || {}).forEach((mk, idx) => { c.metrics[mk] = Number(vals[4 + idx] || 0); });
         openCampaignPage(activeCamp);
       });
     };
 
-    function addRamadanMealPrompt() {
-      openCrudModal("إضافة يوم وجبات رمضان", [
-        { label: "التاريخ", type: "date", value: "2027-02-20" },
-        { label: "عدد الوجبات", type: "number", value: "150" },
-        { label: "ملاحظة / المنطقة", value: "" }
-      ], vals => { DB.ramadanMeals.unshift({ date: vals[0], meals: Number(vals[1] || 0), note: vals[2] || "-" }); openCampaignPage("ramadan"); });
-    }
-    function editRamadanMeal(i) {
-      const m = DB.ramadanMeals[i];
-      openCrudModal("تعديل يوم وجبات", [
-        { label: "التاريخ", type: "date", value: m.date },
-        { label: "عدد الوجبات", type: "number", value: m.meals },
-        { label: "ملاحظة", value: m.note }
-      ], vals => { DB.ramadanMeals[i] = { date: vals[0], meals: Number(vals[1] || 0), note: vals[2] }; openCampaignPage("ramadan"); });
-    }
-    function deleteRamadanMeal(i) { if (confirm("حذف هذا اليوم؟")) { DB.ramadanMeals.splice(i, 1); saveDB(); openCampaignPage("ramadan"); } }
-
-    // ---- Files Grid & Detail Page ----
     function renderFilesGrid() {
       const q = norm(fileCardSearch.value || "");
       const list = Object.entries(DB.files).filter(([_, f]) => !q || norm(f.title).includes(q) || norm(f.lead).includes(q));
@@ -1371,32 +1514,28 @@
     }
 
     function openFilePage(key) {
+      clearInterval(spTimer);
       activeFileKey = key;
       const f = DB.files[key]; if (!f) return;
       const allowed = hasScope(key);
       hideAllSections();
       fileDetailView.classList.remove("hidden");
       document.querySelectorAll(".nav-pill").forEach(p => p.classList.toggle("active", p.dataset.view === "filesView"));
-      fdAddVolBtn.disabled = !allowed;
-      fdAddRecordBtn.disabled = !allowed;
-      fdExportBtn.disabled = !allowed;
+      fdAddVolBtn.disabled = !allowed; fdAddRecordBtn.disabled = !allowed; fdExportBtn.disabled = !allowed;
 
-      const isExhibitions = key === "exhibitions";
-      const extraCol = isExhibitions ? "<th>صافي الربح (تلقائي)</th>" : "";
       const bodyHtml = !allowed
         ? `<div class="lock-note">🔒 هذا الملف خارج صلاحياتك — يظهر كملخص أرقام فقط (إجمالي السجلات: ${f.rows.length}).</div>`
         : `<div class="table-wrap"><table>
-            <thead><tr><th>#</th>${f.columns.map(c => `<th>${esc(c)}</th>`).join("")}${extraCol}<th>إجراء</th></tr></thead>
+            <thead><tr><th>#</th>${f.columns.map(c => `<th>${esc(c)}</th>`).join("")}<th>إجراء</th></tr></thead>
             <tbody>${f.rows.length ? f.rows.map((r, i) => `
               <tr>
                 <td>${i + 1}</td>
                 ${r.map(c => `<td>${esc(c)}</td>`).join("")}
-                ${isExhibitions ? `<td><strong style="color:var(--success);">${fmt(Number(r[4] || 0) - Number(r[5] || 0))} ج</strong></td>` : ""}
                 <td><div class="row-actions">
                   <button type="button" class="btn btn-outline btn-sm" onclick="editFileRow('${key}',${i})">تعديل</button>
                   <button type="button" class="btn btn-danger btn-sm" onclick="deleteFileRow('${key}',${i})">حذف</button>
                 </div></td>
-              </tr>`).join("") : `<tr><td colspan="${f.columns.length + (isExhibitions ? 3 : 2)}" style="text-align:center;color:var(--muted);padding:16px;">لا توجد سجلات — اضغط "+ إضافة سجل للملف".</td></tr>`}</tbody>
+              </tr>`).join("") : `<tr><td colspan="${f.columns.length + 2}" style="text-align:center;color:var(--muted);padding:16px;">لا توجد سجلات.</td></tr>`}</tbody>
           </table></div>`;
 
       fileDetailBody.innerHTML = `
@@ -1411,13 +1550,8 @@
             </div>
           </div>
           ${boardHtml("file", key, f.board, allowed)}
-          <div class="kpi-grid-2">
-            <div class="kpi-card primary"><div class="kpi-label-wrap">إجمالي السجلات</div><div class="kpi-val">${f.rows.length}</div></div>
-            <div class="kpi-card gold"><div class="kpi-label-wrap">صلاحيتك في هذا الملف</div><div class="kpi-val" style="font-size:1.05rem;">${allowed ? "إضافة / تعديل / حذف" : "أرقام فقط"}</div></div>
-          </div>
           ${bodyHtml}
         </div>`;
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     fdAddRecordBtn.onclick = () => {
@@ -1439,15 +1573,21 @@
     };
 
     function renderBoard() {
-      const list = [
-        { name: "إبراهيم محمد", role: "منسق المركز", scope: "البلينا ككل", logo: "logo-balina.png", coord: true },
-        ...DB.campaigns.map(c => ({ name: c.lead, role: "مسؤول حملة", scope: c.title, logo: c.logo, coord: false })),
-        ...Object.values(DB.files).map(f => ({ name: f.lead, role: "مسؤول ملف", scope: f.title, logo: f.logo, coord: false }))
-      ];
+      const list = BOARD_SLIDES.map(s => ({
+        name: s.name,
+        role: s.role,
+        scope: s.groupLabel,
+        logo: s.img,
+        coord: s.name === "إبراهيم محمد" || s.name === "أمل نبيل"
+      }));
       boardGrid.innerHTML = list.map(m => `
         <div class="board-card ${m.coord ? "lead-coord" : ""}">
-          <img src="${imgSrc(m.logo)}" alt="${esc(m.scope)}" onerror="this.src='logo-balina.png'" />
-          <div><div style="font-weight:800;color:var(--primary);">${esc(m.name)}</div><div style="font-size:0.8rem;font-weight:700;">${esc(m.role)}</div><div style="font-size:0.76rem;color:var(--muted);">${esc(m.scope)}</div></div>
+          <img src="${imgSrc(m.logo)}" alt="${esc(m.name)}" onerror="this.src='logo-balina.png'" />
+          <div>
+            <div style="font-weight:800;color:var(--primary);">${esc(m.name)}</div>
+            <div style="font-size:0.8rem;font-weight:700;">${esc(m.role)}</div>
+            <div style="font-size:0.76rem;color:var(--muted);">${esc(m.scope)}</div>
+          </div>
         </div>`).join("");
     }
 
