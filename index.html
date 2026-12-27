@@ -10,15 +10,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f7f6;
+      --bg: #f2f6fa;
       --card: #ffffff;
-      --sidebar: #0e4d40;
+      --sidebar: #0b4f8c;
       --sidebar-hover: rgba(255, 255, 255, 0.1);
       --sidebar-active: rgba(255, 255, 255, 0.18);
-      --primary: #0e4d40;
-      --primary-2: #176b5b;
-      --teal: #0d9488;
-      --teal-soft: #ecfdf5;
+      --primary: #0b4f8c;
+      --primary-2: #1368b3;
+      --teal: #1d7ed6;
+      --teal-soft: #eff6ff;
       --gold: #d9a441;
       --gold-soft: #fffbeb;
       --text: #111827;
@@ -30,8 +30,8 @@
       --success-soft: #dcfce7;
       --warn: #b45309;
       --radius: 14px;
-      --shadow: 0 2px 10px rgba(14, 77, 64, 0.04);
-      --shadow-md: 0 12px 28px rgba(14, 77, 64, 0.12);
+      --shadow: 0 2px 10px rgba(11, 79, 140, 0.04);
+      --shadow-md: 0 12px 28px rgba(11, 79, 140, 0.12);
     }
 
     * {
@@ -73,7 +73,7 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: radial-gradient(circle at top right, #e6f2ef 0%, #f4f7f6 55%);
+      background: radial-gradient(circle at top right, #e8f2fc 0%, #f2f6fa 55%);
     }
     .auth-wrap {
       width: 100%;
@@ -110,7 +110,7 @@
     }
     input:focus, select:focus, textarea:focus {
       border-color: var(--primary-2);
-      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+      box-shadow: 0 0 0 3px rgba(29, 126, 214, 0.14);
     }
     input[readonly], input.locked { background: #f3f4f6; color: #4b5563; cursor: not-allowed; }
     .input-wrap { position: relative; display: flex; align-items: center; }
@@ -127,7 +127,7 @@
     }
     .btn:hover:not(:disabled) {
       transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(14, 77, 64, 0.14);
+      box-shadow: 0 6px 14px rgba(11, 79, 140, 0.14);
     }
     .btn:active:not(:disabled) { transform: translateY(0) scale(0.98); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -158,7 +158,7 @@
       text-decoration: none; font-weight: 700; font-size: 0.8rem; cursor: pointer;
       transition: all 0.22s ease;
     }
-    .wa-btn:hover { background: var(--teal-soft); border-color: var(--teal); transform: translateY(-2px); box-shadow: 0 6px 14px rgba(13, 148, 136, 0.16); }
+    .wa-btn:hover { background: var(--teal-soft); border-color: var(--teal); transform: translateY(-2px); box-shadow: 0 6px 14px rgba(29, 126, 214, 0.16); }
     .wa-btn-solid { background: #16a34a; color: #fff; border-color: #16a34a; }
     .wa-btn-solid:hover { background: #15803d; color: #fff; }
     .photo-preview { width: 72px; height: 72px; object-fit: cover; border-radius: 50%; border: 2px solid var(--primary); display: none; margin: 8px auto 0; }
@@ -171,8 +171,8 @@
     }
 
     .sidebar {
-      background: linear-gradient(180deg, #0e4d40 0%, #09382e 100%);
-      color: #e6f2ef;
+      background: linear-gradient(180deg, #0b4f8c 0%, #07335c 100%);
+      color: #e8f2fc;
       padding: 18px 14px 16px;
       display: flex;
       flex-direction: column;
@@ -243,7 +243,7 @@
 
     .topbar-search { flex: 1; max-width: 380px; position: relative; display: flex; align-items: center; }
     .topbar-search input {
-      background: #f4f7f6; border: 1px solid var(--border); border-radius: 999px;
+      background: #f2f6fa; border: 1px solid var(--border); border-radius: 999px;
       padding: 8px 36px 8px 14px; font-size: 0.83rem;
     }
     .topbar-search svg { position: absolute; right: 12px; width: 16px; height: 16px; color: var(--muted); pointer-events: none; }
@@ -251,7 +251,7 @@
     .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .status-pill {
       display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
-      background: #ecfdf5; color: #0f766e; border: 1px solid #a7f3d0; font-size: 0.76rem; font-weight: 700;
+      background: #eff6ff; color: #0b4f8c; border: 1px solid #bfdbfe; font-size: 0.76rem; font-weight: 700;
     }
     .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; animation: pulseDot 2s infinite ease-in-out; }
     .role-chip {
@@ -268,7 +268,7 @@
     .icon-btn:hover { background: var(--teal-soft); color: var(--primary); border-color: var(--teal); transform: translateY(-2px); }
 
     .scope-switcher {
-      display: flex; align-items: center; gap: 4px; background: #f4f7f6;
+      display: flex; align-items: center; gap: 4px; background: #f2f6fa;
       border: 1px solid var(--border); border-radius: 999px; padding: 2px 6px;
     }
     .scope-btn {
@@ -298,25 +298,25 @@
       border-color: var(--teal);
     }
     .kpi-card.gold { border-color: #fde68a; background: #fffdf7; }
-    .kpi-card.primary { border-color: #a7f3d0; background: #f3faf8; }
+    .kpi-card.primary { border-color: #bfdbfe; background: #f0f7ff; }
     .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .kpi-label-wrap { display: flex; align-items: center; gap: 8px; font-size: 0.84rem; font-weight: 700; color: #374151; }
     .kpi-icon {
       width: 32px; height: 32px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center;
-      font-size: 0.98rem; background: #ecfdf5; color: var(--primary); transition: transform 0.25s ease;
+      font-size: 0.98rem; background: #eff6ff; color: var(--primary); transition: transform 0.25s ease;
     }
     .kpi-card:hover .kpi-icon { transform: scale(1.12) rotate(-4deg); }
     .kpi-icon.amber { background: #fef3c7; color: var(--warn); }
     .kpi-icon.slate { background: #f1f5f9; color: #334155; }
     .kpi-body { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
     .kpi-val { font-size: 1.48rem; font-weight: 900; color: var(--text); line-height: 1.15; }
-    .kpi-sub { font-size: 0.72rem; font-weight: 700; color: #0f766e; margin-top: 3px; }
+    .kpi-sub { font-size: 0.72rem; font-weight: 700; color: #0b4f8c; margin-top: 3px; }
     .kpi-sub.amber { color: var(--warn); }
     .kpi-sub.muted { color: var(--muted); }
     .kpi-spark { width: 78px; height: 34px; flex-shrink: 0; transition: transform 0.3s ease; }
     .kpi-card:hover .kpi-spark { transform: scale(1.06); }
     .kpi-bar-wrap { width: 100%; }
-    .kpi-bar-label { font-size: 0.74rem; font-weight: 800; color: #0f766e; margin-bottom: 4px; }
+    .kpi-bar-label { font-size: 0.74rem; font-weight: 800; color: #0b4f8c; margin-bottom: 4px; }
 
     .progress { height: 6px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
     .progress > span { display: block; height: 100%; background: var(--teal); border-radius: 999px; transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -361,11 +361,11 @@
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease, background 0.24s ease;
     }
     .quick-file-card:hover {
-      border-color: var(--teal); transform: translateY(-3px); box-shadow: var(--shadow-md); background: #f8fcfa;
+      border-color: var(--teal); transform: translateY(-3px); box-shadow: var(--shadow-md); background: #f4f9ff;
     }
     .qf-icon {
       width: 38px; height: 38px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center;
-      font-size: 1.1rem; background: #f4f7f6; border: 1px solid var(--border); flex-shrink: 0; overflow: hidden;
+      font-size: 1.1rem; background: #f2f6fa; border: 1px solid var(--border); flex-shrink: 0; overflow: hidden;
       transition: transform 0.25s ease;
     }
     .quick-file-card:hover .qf-icon { transform: scale(1.1) rotate(-3deg); }
@@ -384,7 +384,7 @@
     .file-card:hover { border-color: var(--teal); transform: translateY(-4px); box-shadow: var(--shadow-md); }
     .file-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .file-logo-box {
-      width: 44px; height: 44px; border-radius: 10px; background: #f4f7f6; border: 1px solid var(--border);
+      width: 44px; height: 44px; border-radius: 10px; background: #f2f6fa; border: 1px solid var(--border);
       display: inline-flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; font-size: 1.2rem;
       transition: transform 0.25s ease;
     }
@@ -413,7 +413,7 @@
     td { padding: 10px 12px; border-bottom: 1px solid #eef2f1; vertical-align: middle; }
     tbody tr { transition: background 0.18s ease, transform 0.18s ease; }
     tbody tr:last-child td { border-bottom: 0; }
-    tbody tr:hover { background: #f0f9f7; }
+    tbody tr:hover { background: #f0f7ff; }
     .cell-select { padding: 5px 8px; font-size: 0.8rem; border-radius: 7px; }
 
     .badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; background: #f3f4f6; color: #374151; white-space: nowrap; transition: transform 0.2s ease; }
@@ -449,7 +449,7 @@
     }
     .board-scope-option:hover {
       border-color: var(--teal); background: var(--teal-soft);
-      transform: translateX(-3px); box-shadow: 0 6px 14px rgba(14, 77, 64, 0.1);
+      transform: translateX(-3px); box-shadow: 0 6px 14px rgba(11, 79, 140, 0.1);
     }
     .board-scope-opt-main { display: flex; align-items: center; gap: 10px; }
     .board-scope-opt-icon {
@@ -470,7 +470,7 @@
       position: relative;
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease, background 0.24s ease;
     }
-    .board-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--teal); background: #f8fcfa; }
+    .board-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--teal); background: #f4f9ff; }
     .board-card.lead-coord { border-color: var(--gold); background: #fffdf7; }
     .board-card.lead-coord:hover { border-color: #c28e2b; background: #fffbeb; }
     .board-card img {
@@ -491,7 +491,7 @@
     .board-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
     .board-card-hint { font-size: 0.72rem; color: var(--teal); font-weight: 700; }
     .board-box-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .board-tag { background: #edf5f3; color: var(--primary); border: 1px solid #cce0da; border-radius: 999px; padding: 4px 10px; font-size: 0.78rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; transition: transform 0.2s; }
+    .board-tag { background: #eaf3fc; color: var(--primary); border: 1px solid #bfd8f2; border-radius: 999px; padding: 4px 10px; font-size: 0.78rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; transition: transform 0.2s; }
     .board-tag:hover { transform: scale(1.05); }
     .board-tag button { border: 0; background: none; color: var(--danger); font-weight: 800; cursor: pointer; padding: 0; }
     .lock-note { padding: 14px; border-radius: 10px; background: #f9fafb; border: 1px dashed var(--border); color: var(--muted); font-size: 0.85rem; margin: 12px 0; font-weight: 700; }
@@ -595,7 +595,7 @@
     .detail-kpi-card:hover {
       border-color: var(--teal);
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(14, 77, 64, 0.08);
+      box-shadow: 0 6px 16px rgba(11, 79, 140, 0.08);
     }
     .detail-kpi-card.clickable { cursor: pointer; }
     .detail-kpi-label {
@@ -774,9 +774,17 @@
       <button type="button" class="nav-pill" data-view="filesView">
         <span class="nav-pill-inner">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-          <span>الملفات والأقسام</span>
+          <span>الملفات</span>
         </span>
-        <span class="nav-count">18</span>
+        <span class="nav-count">14</span>
+      </button>
+
+      <button type="button" class="nav-pill" data-view="allCampaignsView">
+        <span class="nav-pill-inner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+          <span>الحملات</span>
+        </span>
+        <span class="nav-count">9</span>
       </button>
 
       <button type="button" class="nav-pill" data-view="boardView">
@@ -876,8 +884,8 @@
                   <div class="kpi-sub">مرتبط بقاعدة البيانات</div>
                 </div>
                 <svg class="kpi-spark" viewBox="0 0 80 34" fill="none">
-                  <path d="M2 28 L16 20 L28 24 L42 12 L58 16 L76 6" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  <circle cx="76" cy="6" r="3" fill="#0e4d40"/>
+                  <path d="M2 28 L16 20 L28 24 L42 12 L58 16 L76 6" stroke="#1d7ed6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="76" cy="6" r="3" fill="#0b4f8c"/>
                 </svg>
               </div>
             </div>
@@ -917,12 +925,12 @@
               </div>
               <div class="kpi-body">
                 <div>
-                  <div class="kpi-val" style="font-size:1.2rem;">4 حملات / 18 ملفاً</div>
+                  <div class="kpi-val" style="font-size:1.2rem;">9 حملات / 14 ملفاً</div>
                   <div class="kpi-sub muted">العمليات المفعّلة</div>
                 </div>
                 <svg class="kpi-spark" viewBox="0 0 80 34" fill="none">
-                  <path d="M2 26 L18 22 L32 24 L46 14 L60 18 L76 8" stroke="#14b8a6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  <circle cx="76" cy="8" r="3" fill="#0d9488"/>
+                  <path d="M2 26 L18 22 L32 24 L46 14 L60 18 L76 8" stroke="#1368b3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="76" cy="8" r="3" fill="#0b4f8c"/>
                 </svg>
               </div>
             </div>
@@ -936,7 +944,7 @@
 
           <div class="section-title">
             <span>الملفات والأقسام الأكثر نشاطاً</span>
-            <button type="button" class="link-btn" onclick="switchView('filesView')">عرض كل الـ 18 ملف ←</button>
+            <button type="button" class="link-btn" onclick="switchView('filesView')">عرض كل الـ 14 ملف ←</button>
           </div>
           <div class="quick-files-grid" id="quickFilesGrid"></div>
 
@@ -992,13 +1000,30 @@
           <div class="panel" style="margin-bottom:14px;">
             <div class="panel-head" style="border-bottom:0; padding-bottom:0;">
               <div>
-                <h3 style="margin:0; color:var(--primary); font-size:1.08rem;">📂 ملفات وأقسام صناع الحياة البلينا (18 ملف)</h3>
+                <h3 style="margin:0; color:var(--primary); font-size:1.08rem;">📂 ملفات صناع الحياة البلينا (14 ملف)</h3>
                 <p style="margin:4px 0 0; color:var(--muted); font-size:0.82rem;">اضغط على أي ملف لفتح صفحته المستقلة بإضافة وتعديل وحذف كامل للمالك والمسؤول.</p>
               </div>
               <input id="fileCardSearch" type="text" placeholder="ابحث عن ملف..." style="max-width:260px;" />
             </div>
           </div>
           <div class="files-grid" id="filesGrid"></div>
+        </section>
+
+        <!-- All Campaigns View (Funding & Awareness Switcher) -->
+        <section id="allCampaignsView" class="hidden">
+          <div class="panel" style="margin-bottom:14px;">
+            <div class="panel-head" style="border-bottom:0; padding-bottom:0;">
+              <div>
+                <h3 style="margin:0; color:var(--primary); font-size:1.12rem;">🎯 حملات صناع الحياة البلينا</h3>
+                <p style="margin:4px 0 0; color:var(--muted); font-size:0.84rem;">اختر نوع الحملات لعرضها: الحملات التمويلية (4) أو الحملات غير التمويلية "التوعوية" (5).</p>
+              </div>
+              <div class="inline-filters" id="campTypeSwitch">
+                <button type="button" class="btn btn-primary-inline btn-sm" id="campTabFunding" onclick="setCampaignTab('funding')">الحملات التمويلية (4)</button>
+                <button type="button" class="btn btn-outline btn-sm" id="campTabAwareness" onclick="setCampaignTab('awareness')">الحملات غير التمويلية "التوعوية" (5)</button>
+              </div>
+            </div>
+          </div>
+          <div id="allCampaignsGrid" class="campaigns-grid" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));"></div>
         </section>
 
         <!-- File Dedicated Page -->
@@ -1024,12 +1049,7 @@
               </div>
               <input id="boardSearchInput" type="text" placeholder="ابحث باسم الشخص أو المسؤولية..." style="max-width:250px;" />
             </div>
-            <div class="board-filter-bar">
-              <button type="button" class="board-filter-btn active" data-bfilter="all" onclick="setBoardFilter('all')">الكل</button>
-              <button type="button" class="board-filter-btn" data-bfilter="boys" onclick="setBoardFilter('boys')">الشباب</button>
-              <button type="button" class="board-filter-btn" data-bfilter="girls" onclick="setBoardFilter('girls')">البنات</button>
-              <button type="button" class="board-filter-btn" data-bfilter="multi" onclick="setBoardFilter('multi')">مسؤولو أكثر من جهة</button>
-            </div>
+
             <div id="boardGrid" class="board-grid" style="margin-top:12px;"></div>
           </div>
         </section>
@@ -1040,7 +1060,7 @@
             <div class="kpi-card"><div class="kpi-label-wrap">إجمالي الأسر المرجعية</div><div id="ovTotal" class="kpi-val">0</div></div>
             <div class="kpi-card"><div class="kpi-label-wrap">تم التسليم</div><div id="ovDone" class="kpi-val">0</div></div>
             <div class="kpi-card gold"><div class="kpi-label-wrap">قيد التوزيع</div><div id="ovPending" class="kpi-val">0</div></div>
-            <div class="kpi-card primary"><div class="kpi-label-wrap">عدد الملفات / الحملات</div><div class="kpi-val">18 / 4</div></div>
+            <div class="kpi-card primary"><div class="kpi-label-wrap">عدد الملفات / الحملات</div><div class="kpi-val">14 / 9</div></div>
           </div>
         </section>
 
@@ -1234,33 +1254,36 @@
     const OWNER_EMAIL = "karimsabri2019@gmail.com";
     const SESSION_USER_KEY = "sanad_session";
     const SESSION_TOKEN_KEY = "sanad_session_token";
-    const LOCAL_DB_KEY = "sanad_balina_local_db_v3";
+    const LOCAL_DB_KEY = "sanad_balina_local_db_v4";
 
     const DEFAULT_DB = {
       campaigns: [
-        { key: "dafa", title: "حملة دفا وأمان", lead: "مريم جمال", desc: "ألحفة وبطاطين وأسقف", logo: "دفا ازرق.png", qty: "عدد الألحفة", status: "نشطة حالياً", badge: "badge done", bar: "", target: 300000, raised: 234000, upcoming: false, board: ["مريم جمال"], metrics: { blanketsReceived: 400, blanketsDistributed: 310, roofs: 8 } },
-        { key: "schools", title: "حملة المدارس", lead: "كامل حارس", desc: "شنط وأدوات وهدوم مدارس", logo: "9اسطر.png", qty: "عدد الشنط", status: "منتهية", badge: "badge", bar: "", target: 150000, raised: 150000, upcoming: false, board: ["كامل حارس"], metrics: { bagsReceived: 300, bagsDistributed: 285, clothes: 190 } },
-        { key: "ramadan", title: "حملة رمضان", lead: "نيجار محمد", desc: "وجبات يومية وكراتين وزكاة فطر", logo: "الود موصول ازرق.png", qty: "عدد الكراتين", status: "قريباً - تحضيرية", badge: "badge pending", bar: "gold", target: 400000, raised: 100000, upcoming: true, board: ["نيجار محمد"], metrics: { boxesReceived: 500, boxesDistributed: 210, zakat: 45000 } },
-        { key: "adha", title: "حملة الأضاحي", lead: "لم يُحدّد بعد", desc: "تبرعات ولحوم الأضاحي", logo: "الاضاحي ازرق.png", qty: "عدد الحصص", status: "قادمة", badge: "badge", bar: "muted", target: 250000, raised: 0, upcoming: true, board: [], metrics: { meatReceived: 0, meatDistributed: 0 } }
+        { key: "schools", type: "funding", title: "حملة المدارس", lead: "كامل حارس", desc: "شنط وأدوات وهدوم مدارس", logo: "9اسطر.png", qty: "عدد الشنط", status: "منتهية", badge: "badge", bar: "", target: 150000, raised: 150000, upcoming: false, board: ["كامل حارس"], metrics: { bagsReceived: 300, bagsDistributed: 285, clothes: 190 } },
+        { key: "dafa", type: "funding", title: "حملة دفا وأمان", lead: "مريم جمال", desc: "ألحفة وبطاطين وأسقف", logo: "دفا ازرق.png", qty: "عدد الألحفة", status: "نشطة حالياً", badge: "badge done", bar: "", target: 300000, raised: 234000, upcoming: false, board: ["مريم جمال"], metrics: { blanketsReceived: 400, blanketsDistributed: 310, roofs: 8 } },
+        { key: "ramadan", type: "funding", title: "حملة رمضان", lead: "نيجار محمد", desc: "وجبات يومية وكراتين وزكاة فطر", logo: "الود موصول ازرق.png", qty: "عدد الكراتين", status: "قريباً - تحضيرية", badge: "badge pending", bar: "gold", target: 400000, raised: 100000, upcoming: true, board: ["نيجار محمد"], metrics: { boxesReceived: 500, boxesDistributed: 210, zakat: 45000 } },
+        { key: "adha", type: "funding", title: "حملة الأضاحي", lead: "لم يُحدّد بعد", desc: "تبرعات ولحوم الأضاحي", logo: "الاضاحي ازرق.png", qty: "عدد الحصص", status: "قادمة", badge: "badge", bar: "muted", target: 250000, raised: 0, upcoming: true, board: [], metrics: { meatReceived: 0, meatDistributed: 0 } }
       ],
+      awarenessCampaigns: {
+        dawwie: { key: "dawwie", type: "awareness", title: "دوي", lead: "أمل نبيل", icon: "✨", logo: "شعارات/دوي.png", desc: "حملة توعوية — جاهزة للتجهيز لاحقاً", status: "توعوية", board: ["أمل نبيل"], columns: ["النشاط", "التاريخ", "الحالة"], rows: [["تمهيدي", "—", "قيد التجهيز"]] },
+        best_buddies: { key: "best_buddies", type: "awareness", title: "بيست باديز", lead: "لا يوجد حالياً", icon: "🤝", logo: "شعارات/بيست باديز.png", desc: "التوعية، الدمج، تكوين الصداقات، الميديا، الشراكات", status: "توعوية", board: [], columns: ["المحور", "العدد", "ملاحظة"], rows: [["التوعية", "—", ""], ["الدمج", "—", ""]] },
+        qodwa: { key: "qodwa", type: "awareness", title: "قدوة", lead: "لم يُحدّد بعد", icon: "🌟", logo: "logo-balina.png", desc: "حملة توعوية — جاهزة للتجهيز لاحقاً", status: "توعوية", board: [], columns: ["النشاط", "التاريخ", "الحالة"], rows: [["تمهيدي", "—", "قيد التجهيز"]] },
+        eish_malh: { key: "eish_malh", type: "awareness", title: "عيش وملح", lead: "آيات منصور", icon: "🍲", logo: "شعارات/عيش وملح.png", desc: "وجبات الإطعام والتكافل", status: "توعوية", board: ["آيات منصور"], columns: ["الدفعة", "عدد الوجبات", "المنطقة", "الحالة"], rows: [["دفعة ديسمبر", "650", "البلينا وقراها", "تم"]] },
+        saboura: { key: "saboura", type: "awareness", title: "السبورة المحروسة", lead: "آيات منصور", icon: "📚", logo: "شعارات/السبورة المحروسة.png", desc: "المستلمة، المعلقة، غير المعلقة، والأماكن والمتابعين", status: "توعوية", board: ["آيات منصور"], columns: ["المكان", "اسم المتابع", "رقم التليفون", "المستلمة", "المعلقة", "غير المعلقة"], rows: [["بني حميل", "محمد أحمد", "01012345678", "10", "8", "2"]] }
+      },
       ramadanMeals: [
         { date: "2027-02-18", meals: 120, note: "أول يوم رمضان" },
         { date: "2027-02-19", meals: 145, note: "توزيع بني حميل" }
       ],
       files: {
-        it: { title: "تكنولوجيا المعلومات", lead: "كريم صبري", icon: "💻", logo: "شعارات/تكنولوجيا المعلومات.png", desc: "ملخص رقمي شامل لكل حملة وملف", board: ["كريم صبري"], columns: ["البند", "المسؤول", "القيمة", "التاريخ", "الحالة"], rows: [["تحديث بوابة الأسر", "كريم صبري", "100%", "2026-12-27", "مكتمل"]] },
+        it: { title: "تكنولوجيا المعلومات (IT)", lead: "كريم صبري", icon: "💻", logo: "شعارات/تكنولوجيا المعلومات.png", desc: "ملخص رقمي شامل لكل حملة وملف", board: ["كريم صبري"], columns: ["البند", "المسؤول", "القيمة", "التاريخ", "الحالة"], rows: [["تحديث بوابة الأسر", "كريم صبري", "100%", "2026-12-27", "مكتمل"]] },
         development: { title: "تنمية", lead: "كريم صبري", icon: "🌱", logo: "شعارات/تنمية.png", desc: "الكورسات، المستفيدون أونلاين وأوفلاين", board: ["كريم صبري"], columns: ["الكورس", "النوع", "المستفيدون", "التاريخ", "الحالة"], rows: [["كورس تنمية بشرية", "أوفلاين", "28", "2026-12-20", "مكتمل"], ["معرفة النفس", "أونلاين", "35", "2026-12-22", "مكتمل"], ["كورس تصوير للمبتدئين", "أوفلاين", "22", "2026-12-25", "مكتمل"]] },
         case_management: { title: "إدارة حالة", lead: "عبد الله مهدي", icon: "🗂️", logo: "شعارات/إدارة حالة.png", desc: "بحث الأسر، تقويم شهري، قصة واحتياجات الأسرة", board: ["عبد الله مهدي"], columns: ["الشهر", "رب الأسرة", "الهاتف", "القرية", "الدليل ورقمه", "العنوان", "القصة", "الاحتياجات", "المعتمد"], rows: [["ديسمبر 2026", "أمينة محمود علي", "01011223344", "بني حميل", "أ/ حسن - 01122334455", "شارع المدرسة", "أسرة بدون عائل ثابت", "سقف + مساعدة", "مساعدة + 2 لحاف"]] },
         media: { title: "ميديا", lead: "أحمد صابر", icon: "🎬", logo: "شعارات/ميديا.png", desc: "الوصول، المشاركات، تبرعات الصفحة، المحتوى والتصميم والمونتاج", board: ["أحمد صابر"], columns: ["القسم", "الوصف", "المنفذ", "الشهر / القيمة", "الحالة"], rows: [["الوصول الإلكتروني", "مشاهدات منشورات الصفحة", "أحمد صابر", "42,500", "تم"], ["تبرعات الصفحة", "إجمالي تبرعات ديسمبر", "أحمد صابر", "19,200 ج", "تم"]] },
         basic_needs: { title: "الاحتياجات الاساسية", lead: "محمد أبو الخير", icon: "📦", logo: "شعارات/الاحتياجات الاساسية.png", desc: "وصلات مياه، عمليات، علاج، أسقف، ألحفة، لحوم، وجبات", board: ["محمد أبو الخير"], columns: ["البند", "العدد المنفذ", "الأسماء / التفاصيل", "القرية", "الحالة"], rows: [["وصلات مياه", "12", "أحمد محمود، فاطمة حسن", "بني حميل وبرديس", "تم"], ["أسقف", "8", "عمر فتحي، رمضان جابر", "بني حميل والسمطا", "تم"]] },
         communication: { title: "تواصل", lead: "عبد الله محمود", icon: "📞", logo: "شعارات/تواصل.png", desc: "التواصل مع المتطوعين (مؤجل حالياً)", board: ["عبد الله محمود"], columns: ["النطاق", "عدد المتطوعين", "المسؤول", "الحالة"], rows: [["حملة رمضان", "0", "عبد الله محمود", "مؤجل"]] },
-        best_buddies: { title: "بيست باديز", lead: "لا يوجد حالياً", icon: "🤝", logo: "شعارات/بيست باديز.png", desc: "التوعية، الدمج، الصداقات، الميديا، الشراكات، اللوجيستك", board: [], columns: ["المحور", "العدد", "ملاحظة"], rows: [["التوعية", "—", ""], ["الدمج", "—", ""]] },
         medical: { title: "طبي", lead: "علي علام", icon: "🩺", logo: "شعارات/طبي.png", desc: "إجمالي العمليات + الروشتات وصرف العلاج", board: ["علي علام"], columns: ["البند", "العدد", "الجهة / الملاحظات", "الحالة"], rows: [["عمليات مياه بيضاء", "50", "مستشفى العيون", "تم"], ["روشتات وصرف علاج", "135", "صيدلية المركز", "مستمر"]] },
         kahatin: { title: "كهاتين", lead: "أمل نبيل", icon: "🤍", logo: "شعارات/كهاتين.png", desc: "صرف مبالغ مالية شهرية", board: ["أمل نبيل"], columns: ["الشهر", "المبلغ المنصرف", "عدد الأسر", "الحالة"], rows: [["ديسمبر 2026", "18,000 ج", "24", "تم"]] },
-        dawwie: { title: "دوي", lead: "أمل نبيل", icon: "✨", logo: "شعارات/دوي.png", desc: "حملة دوي — جاهزة للتجهيز لاحقاً", board: ["أمل نبيل"], columns: ["النشاط", "التاريخ", "الحالة"], rows: [["تمهيدي", "—", "قيد التجهيز"]] },
         children: { title: "الاطفال", lead: "سارة السمان", icon: "🧸", logo: "شعارات/الاطفال.png", desc: "أعداد الأطفال والحضانات", board: ["سارة السمان"], columns: ["اسم الحضانة / النشاط", "عدد الأطفال", "المكان", "الحالة"], rows: [["حضانة البلينا", "140", "4 حضانات", "نشطة"]] },
-        eish_malh: { title: "عيش وملح", lead: "آيات منصور", icon: "🍲", logo: "شعارات/عيش وملح.png", desc: "وجبات الإطعام", board: ["آيات منصور"], columns: ["الدفعة", "عدد الوجبات", "المنطقة", "الحالة"], rows: [["دفعة ديسمبر", "650", "البلينا وقراها", "تم"]] },
-        saboura: { title: "السبورة المحروسة", lead: "آيات منصور", icon: "📚", logo: "شعارات/السبورة المحروسة.png", desc: "المستلمة، المعلقة، غير المعلقة، والأماكن والمتابعين", board: ["آيات منصور"], columns: ["المكان", "اسم المتابع", "رقم التليفون", "المستلمة", "المعلقة", "غير المعلقة"], rows: [["بني حميل", "محمد أحمد", "01012345678", "10", "8", "2"]] },
         exhibitions: { title: "المعارض", lead: "أزهار السيد", icon: "🛍️", logo: "شعارات/المعارض.png", desc: "معارض شهرية + صافي ربح تلقائي", board: ["أزهار السيد"], columns: ["الشهر", "التاريخ", "المتطوعون", "القطع المباعة", "إجمالي الربح", "المصروفات"], rows: [["ديسمبر 2026", "2026-12-20", "18", "420", "18500", "3200"]] },
         reception: { title: "الاستقبال", lead: "وئام علي", icon: "🛎️", logo: "شعارات/الاستقبال.png", desc: "أونلاين وأوفلاين", board: ["وئام علي"], columns: ["النوع", "العدد", "الشهر"], rows: [["الاستقبال أونلاين", "42", "ديسمبر 2026"]] },
         activation: { title: "التفعيل والتسكين", lead: "دعاء أشرف", icon: "🧩", logo: "شعارات/التفعيل والتسكين.png", desc: "الفعّالين، غير المفعّلين، والتسكين", board: ["دعاء أشرف"], columns: ["البند", "العدد", "ملاحظات"], rows: [["المتطوعون الفعّالون", "48", ""]] },
@@ -1269,7 +1292,7 @@
       }
     };
 
-    const QUICK_FILE_KEYS = ["it", "case_management", "basic_needs", "medical", "eish_malh", "exhibitions", "kahatin", "saboura"];
+    const QUICK_FILE_KEYS = ["it", "case_management", "basic_needs", "medical", "exhibitions", "kahatin", "children", "development"];
 
     const BOARD_MEMBERS = [
       {
@@ -1626,7 +1649,7 @@
     }
 
     function hideAllSections() {
-      ["campaignsView", "campaignDetailView", "filesView", "fileDetailView", "boardView", "overviewView", "approvalsView", "familiesView", "volunteersView", "statsView", "profileView"]
+      ["campaignsView", "allCampaignsView", "campaignDetailView", "filesView", "fileDetailView", "boardView", "overviewView", "approvalsView", "familiesView", "volunteersView", "statsView", "profileView"]
         .forEach(id => document.getElementById(id).classList.add("hidden"));
     }
 
@@ -1636,6 +1659,7 @@
       document.getElementById(view).classList.remove("hidden");
       if (view === "campaignsView") { renderCampaignsGrid(); renderQuickFiles(); renderHomeFamilies(); }
       else if (view === "filesView") { renderFilesGrid(); }
+      else if (view === "allCampaignsView") { setCampaignTab(activeCampTab); }
       else if (view === "boardView") { renderBoard(); }
       else { }
       if (view === "familiesView") renderMainFamilies();
@@ -1828,6 +1852,59 @@
       });
     };
 
+    let activeCampTab = "funding";
+    function setCampaignTab(tab) {
+      activeCampTab = tab;
+      const bF = document.getElementById("campTabFunding");
+      const bA = document.getElementById("campTabAwareness");
+      if (bF && bA) {
+        bF.className = "btn btn-sm " + (tab === "funding" ? "btn-primary-inline" : "btn-outline");
+        bA.className = "btn btn-sm " + (tab === "awareness" ? "btn-primary-inline" : "btn-outline");
+      }
+      const grid = document.getElementById("allCampaignsGrid");
+      if (!grid) return;
+      if (tab === "funding") {
+        grid.innerHTML = DB.campaigns.map(c => {
+          const pct = c.target ? Math.min(100, Math.round((Number(c.raised) / Number(c.target)) * 100)) : 0;
+          return `
+            <div class="camp-card" onclick="openCampaignPage('${c.key}')">
+              <div class="camp-top">
+                <div class="camp-head-info">
+                  <div class="camp-logo-sm"><img src="${imgSrc(c.logo)}" alt="${esc(c.title)}" onerror="this.src='logo-balina.png'" /></div>
+                  <div style="min-width:0;">
+                    <h4 class="camp-name">${esc(c.title)}</h4>
+                    <p class="camp-desc">${esc(c.lead)}</p>
+                  </div>
+                </div>
+                <span class="${c.badge}">${esc(c.status)}</span>
+              </div>
+              <div>
+                <div class="camp-stats-row"><span>${pct}%</span><span>${fmt(c.raised)} / ${fmt(c.target)} ج</span></div>
+                <div class="progress ${c.bar}" style="margin-top:6px;"><span style="width:${pct}%"></span></div>
+              </div>
+              <div class="camp-foot"><span>•</span><span>${esc(c.desc)}</span></div>
+            </div>`;
+        }).join("");
+      } else {
+        const list = Object.entries(DB.awarenessCampaigns || {});
+        grid.innerHTML = list.map(([key, c]) => {
+          const locked = !hasScope(key);
+          return `
+            <div class="file-card" onclick="openFilePage('${key}')">
+              <div>
+                <div class="file-card-top">
+                  <div class="file-logo-box"><img src="${imgSrc(c.logo)}" alt="${esc(c.title)}" onerror="this.parentElement.textContent='${c.icon}'" /></div>
+                  <span class="badge ${locked ? "pending" : "done"}">حملة توعوية</span>
+                </div>
+                <h4 class="file-card-title">${esc(c.title)}</h4>
+                <p class="file-card-desc">المسؤول: ${esc(c.lead)}<br/>${esc(c.desc)}</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" style="width:100%;">فتح صفحة الحملة</button>
+            </div>`;
+        }).join("");
+      }
+    }
+
     function renderFilesGrid() {
       const q = norm(fileCardSearch.value || "");
       const list = Object.entries(DB.files).filter(([_, f]) => !q || norm(f.title).includes(q) || norm(f.lead).includes(q));
@@ -1954,7 +2031,7 @@
 
     function openFilePage(key) {
       activeFileKey = key;
-      const f = DB.files[key]; if (!f) return;
+      const f = DB.files[key] || (DB.awarenessCampaigns && DB.awarenessCampaigns[key]); if (!f) return;
       const allowed = hasScope(key);
       hideAllSections();
       fileDetailView.classList.remove("hidden");
@@ -2085,9 +2162,9 @@
               <div class="board-card-name">${esc(m.name)}</div>
               <div class="board-card-role">${esc(m.role)}</div>
               <div class="board-card-meta">
-                <span class="badge ${m.group === "boys" ? "done" : "pending"}">${esc(m.groupLabel)}</span>
+                
                 ${isMulti
-                  ? `<span class="badge" style="background:#e0f2fe;color:#0369a1;">${m.scopes.length} مسؤوليات — اضغط للاختيار</span>`
+                  ? `<span class="badge" style="background:#e0f2fe;color:#0369a1;">اختر الملف أو الحملة ←</span>`
                   : `<span class="board-card-hint">اضغط للانتقال ←</span>`}
               </div>
             </div>
