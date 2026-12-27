@@ -140,6 +140,12 @@
     .security-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; }
     .security-info { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.82rem; color: #374151; }
     .site-footer { text-align: center; padding: 12px; font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--border); background: #fff; }
+    .nav-group summary { padding: 10px 14px; font-weight: 800; font-size: 0.9rem; color: var(--primary); cursor: pointer; }
+    .nav-group > div { max-height: 320px; overflow-y: auto; }
+    .soon { animation: pulse 1.6s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: .45; } }
+    @media (prefers-reduced-motion: reduce) { .soon { animation: none; } }
+    @media (max-width: 900px) { .sidebar { flex-direction: row; flex-wrap: wrap; } .sidebar .nav-pill { width: auto; } .nav-group { width: 100%; } .sidebar-user, .sidebar-divider { display: none; } }
     .site-footer a { color: var(--primary); font-weight: 700; text-decoration: none; }
 
     /* Modal */
@@ -202,9 +208,9 @@
         <div id="forgotMsg" class="msg"></div>
       </div>
 
-      <form id="registerPane" class="hidden" novalidate>
+      <form id="registerPane" class="hidden">
         <div class="field"><label for="fullName">الاسم كامل (رباعي)</label><input id="fullName" type="text" required /></div>
-        <div class="field"><label for="nationalId">الرقم القومي (14 رقم)</label><input id="nationalId" type="text" maxlength="14" required /></div>
+        <div class="field"><label for="nationalId">الرقم القومي (14 رقم)</label><input id="nationalId" type="text" maxlength="14" pattern="[0-9]{14}" title="14 رقم" required /></div>
         <div class="field"><label for="phone">رقم الهاتف</label><input id="phone" type="tel" required /></div>
         <div class="field"><label for="regEmail">البريد الإلكتروني</label><input id="regEmail" type="email" required /></div>
         <div class="field"><label for="regPassword">كلمة المرور</label><input id="regPassword" type="password" required /></div>
@@ -222,9 +228,25 @@
           <label for="fileSelect">الملف</label>
           <select id="fileSelect">
             <option value="">اختر الملف</option>
-            <option value="it">it</option><option value="تنمية">تنمية</option><option value="ادارة حالة">ادارة حالة</option>
-            <option value="ميديا">ميديا</option><option value="الاحتياجات الاساسية">الاحتياجات الاساسية</option><option value="تواصل">تواصل</option>
-            <option value="بيست باديز">بيست باديز</option><option value="طبي">طبي</option><option value="المعارض">المعارض</option>
+            <option value="تكنولوجيا المعلومات">تكنولوجيا المعلومات</option>
+            <option value="تنمية">تنمية</option>
+            <option value="إدارة حالة">إدارة حالة</option>
+            <option value="ميديا">ميديا</option>
+            <option value="الاحتياجات الأساسية">الاحتياجات الأساسية</option>
+            <option value="تواصل">تواصل</option>
+            <option value="بيست باديز">بيست باديز</option>
+            <option value="طبي">طبي</option>
+            <option value="كهاتين">كهاتين</option>
+            <option value="دوي">دوي</option>
+            <option value="الأطفال">الأطفال</option>
+            <option value="عيش وملح">عيش وملح</option>
+            <option value="السبورة المحروسة">السبورة المحروسة</option>
+            <option value="المعارض">المعارض</option>
+            <option value="الاستقبال">الاستقبال</option>
+            <option value="التفعيل والتسكين">التفعيل والتسكين</option>
+            <option value="الطوارئ">الطوارئ</option>
+            <option value="الجذب">الجذب</option>
+            <option value="الحملات">الحملات</option>
           </select>
         </div>
         <div class="field">
@@ -250,7 +272,7 @@
         <div class="topbar-left">
           <span class="status-pill"><span class="status-dot"></span> متصل</span>
           <span id="roleBadge" class="role-chip">متطوع</span>
-          <button type="button" class="icon-btn" title="الموافقات" onclick="switchView('approvalsView')">🔔</button>
+          <button type="button" class="icon-btn" id="bellBtn" title="الموافقات" onclick="switchView('approvalsView')">🔔</button>
           <button type="button" class="icon-btn" title="حسابي" onclick="switchView('profileView')">👤</button>
         </div>
       </header>
@@ -263,6 +285,9 @@
           <button type="button" class="nav-pill" data-view="familiesView"><span>👨‍👩‍👧‍👦 الأسر</span></button>
           <button type="button" class="nav-pill hidden" id="volunteersTabBtn" data-view="volunteersView"><span>🤝 المتطوعين</span></button>
           <button type="button" class="nav-pill hidden" id="statsTabBtn" data-view="statsView"><span>🛡️ الأمان والسجل</span></button>
+          <button type="button" class="nav-pill" data-view="centerView"><span>🏛️ بورد مركز البلينا</span></button>
+          <details class="nav-group"><summary>📣 صفحات الحملات</summary><div id="campNav"></div></details>
+          <details class="nav-group"><summary>📁 الملفات</summary><div id="fileNav"></div></details>
           <div class="sidebar-divider"></div>
           <button type="button" class="nav-pill" data-view="profileView"><span>👤 حسابي</span></button>
           <div class="sidebar-user">
@@ -275,6 +300,7 @@
         </aside>
 
         <main class="content">
+          <div id="myScopes" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;"></div>
           <div class="sub-bar">
             <div id="modeBanner" class="badge done" style="padding:6px 12px;"></div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -349,7 +375,7 @@
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button type="button" class="btn btn-primary" style="width:auto;" onclick="switchView('campaignsView')">إدارة الحملات الأربع</button>
                 <button type="button" class="btn btn-outline" onclick="switchView('familiesView')">سجل الأسر الرئيسي</button>
-                <button type="button" class="btn btn-outline" onclick="switchView('volunteersView')">إدارة المتطوعين</button>
+                
               </div>
             </div>
           </section>
@@ -387,7 +413,7 @@
           <section id="approvalsView" class="hidden">
             <div class="panel">
               <h3 style="margin:0 0 8px; color:var(--primary);">الموافقات المعلقة</h3>
-              <p style="margin:0; color:var(--muted); font-size:0.88rem;">تُعتمد طلبات المتطوعين الجدد من البريد أو من تبويب المتطوعين، وتُنفّذ طلبات الأسر عبر رابط التأكيد.</p>
+              <p style="margin:0; color:var(--muted); font-size:0.88rem;">طلبات المتطوعين المعلقة:</p><div id="pendingList"></div>
             </div>
           </section>
 
@@ -426,6 +452,40 @@
                   <tbody id="statsBody"></tbody>
                 </table>
               </div>
+            </div>
+          </section>
+
+          <!-- File page -->
+          <section id="fileView" class="hidden">
+            <div class="panel">
+              <div class="panel-head">
+                <div><h3 id="fileTitle" style="margin:0; color:var(--primary);"></h3><p id="fileDesc" style="margin:4px 0 0; font-size:0.84rem; color:var(--muted);"></p></div>
+                <span class="badge pending">الحفظ لسه ما اتربطش</span>
+              </div>
+              <div id="fileExtra"></div><div class="kpi-grid-3" id="fileKpis"></div>
+              <div class="table-wrap"><table><thead id="fileHead"></thead><tbody id="fileBody"></tbody></table></div>
+            </div>
+          </section>
+
+          <div id="boardBox" class="panel hidden">
+            <h3 id="boardTitle" style="margin:0 0 8px; color:var(--primary);"></h3>
+            <div id="boardList"></div>
+            <form id="boardForm" class="hidden">
+              <button type="button" class="btn btn-warm" onclick="boardFields.classList.toggle('hidden')">+ إضافة متطوع</button>
+              <div id="boardFields" class="hidden"><div class="modal-grid" style="margin-top:10px;">
+                <input name="fullName" placeholder="الاسم كامل" required><input name="nationalId" placeholder="الرقم القومي" pattern="[0-9]{14}" required>
+                <input name="phone" type="tel" placeholder="رقم التليفون" required><input name="address" placeholder="القرية أو العنوان" required>
+                <input name="duty" placeholder="مسؤوليته داخل الملف" required><input name="memberEmail" type="email" placeholder="البريد الإلكتروني" required>
+                <input name="memberUser" placeholder="اسم المستخدم (إنجليزي)" required><input name="password" type="password" placeholder="كلمة السر" minlength="8" required>
+              </div><button class="btn btn-primary" style="margin-top:10px;">إرسال للموافقة</button></div>
+              <div id="boardMsg" class="msg"></div>
+            </form>
+          </div>
+
+          <section id="centerView" class="hidden">
+            <div class="panel">
+              <h3 style="margin:0 0 12px; color:var(--primary);">بورد مركز البلينا</h3>
+              <div class="kpi-grid-3" id="centerGrid"></div>
             </div>
           </section>
 
@@ -498,10 +558,10 @@
     const SESSION_TOKEN_KEY = "sanad_session_token";
 
     const CAMPAIGNS = [
-      { key: "schools", title: "حملة المدارس", desc: "شنط وأدوات مدرسية", logo: "9اسطر.png", qty: "عدد الشنط", status: "مكتملة", badge: "badge", bar: "muted", pct: 100, target: "850 أسرة مستهدفة", meta2: "100%" },
-      { key: "dafa", title: "حملة دفا وأمان", desc: "توزيع الألحفة والبطاطين", logo: "دفا ازرق.png", qty: "عدد الألحفة", status: "نشطة حالياً", badge: "badge done", bar: "", pct: 78, target: "1,482 أسرة مستهدفة", meta2: "78%" },
-      { key: "ramadan", title: "حملة رمضان", desc: "كراتين رمضان وإفطار", logo: "الود موصول ازرق.png", qty: "عدد الكراتين", status: "قيد التجهيز", badge: "badge pending", bar: "gold", pct: 25, target: "2,000 أسرة مستهدفة", meta2: "25%" },
-      { key: "adha", title: "حملة الأضاحي", desc: "توزيع لحوم الأضاحي", logo: "الاضاحي ازرق.png", qty: "عدد الحصص", status: "مؤرشفة", badge: "badge", bar: "muted", pct: 100, target: "1,200 أسرة مستهدفة", meta2: "100%" }
+      { key: "schools", title: "حملة المدارس", desc: "شنط وأدوات مدرسية", logo: "9اسطر.png", qty: "عدد الشنط", lead: "كامل حارس", status: "انتهت", badge: "badge", bar: "muted", pct: 100, target: "التارجت: لم يحدد", meta2: "" },
+      { key: "dafa", title: "حملة دفا وأمان", desc: "توزيع الألحفة والبطاطين", logo: "دفا ازرق.png", qty: "عدد الألحفة", lead: "مريم جمال", status: "نشطة حالياً", badge: "badge done", bar: "", pct: 0, target: "التارجت: لم يحدد", meta2: "" },
+      { key: "ramadan", title: "حملة رمضان", desc: "كراتين رمضان وإفطار", logo: "الود موصول ازرق.png", qty: "عدد الكراتين", lead: "نيجار محمد", status: "قريباً ✨", badge: "badge pending soon", bar: "gold", pct: 0, target: "التارجت: لم يحدد", meta2: "" },
+      { key: "adha", title: "حملة الأضاحي", desc: "توزيع لحوم الأضاحي", logo: "الاضاحي ازرق.png", qty: "عدد الحصص", lead: "لم يحدد", status: "لسه وقتها ما جاش", badge: "badge soon", bar: "muted", pct: 0, target: "التارجت: لم يحدد", meta2: "" }
     ];
 
     let currentUser = null, photoBase64 = "", activeCamp = "dafa", mainRows = [];
@@ -511,7 +571,9 @@
     const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     const imgSrc = (p) => encodeURI(String(p || ""));
     const isAdmin = () => Boolean(currentUser && (currentUser.isMainAdmin || norm(currentUser.email) === OWNER_EMAIL));
-    const canDirect = () => Boolean(currentUser && (isAdmin() || norm(currentUser.roleType) === "family_editor"));
+    let SCOPES = [];
+    const can = k => isAdmin() || SCOPES.includes(k);
+    const canDirect = () => Boolean(currentUser) && (isAdmin() || SCOPES.length > 0);
     const getQty = (r) => r["عدد الألحفة"] ?? r["عدد الالحفه"] ?? r["الكمية"] ?? 0;
     const getSt = (r) => r["الحالة"] || "قيد التوزيع";
 
@@ -535,12 +597,14 @@
 
     async function api(payload) {
       const token = sessionStorage.getItem(SESSION_TOKEN_KEY);
-      const res = await fetch(SCRIPT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(token ? { ...payload, sessionToken: token } : payload)
-      });
-      const data = await res.json();
+      const btn = document.activeElement instanceof HTMLButtonElement ? document.activeElement : null;
+      if (btn) btn.disabled = true;
+      let data;
+      try {
+        const res = await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(token ? { ...payload, sessionToken: token } : payload) });
+        data = await res.json();
+      } catch (_) { data = { ok: false, error: "تعذر الاتصال بالخادم" }; }
+      finally { if (btn) btn.disabled = false; }
       if (data.error === "SESSION") {
         sessionStorage.removeItem(SESSION_TOKEN_KEY);
         sessionStorage.removeItem(SESSION_USER_KEY);
@@ -551,11 +615,13 @@
 
     function switchView(view) {
       document.querySelectorAll(".nav-pill").forEach(p => p.classList.toggle("active", p.dataset.view === view));
-      ["campaignsView", "overviewView", "approvalsView", "familiesView", "volunteersView", "statsView", "profileView"].forEach(id => {
+      ["campaignsView", "overviewView", "approvalsView", "familiesView", "volunteersView", "statsView", "profileView", "fileView", "centerView"].forEach(id => {
         document.getElementById(id).classList.toggle("hidden", id !== view);
       });
       if (view === "campaignsView") { renderCampaignsGrid(); renderActiveCampaign(); }
       if (view === "familiesView") renderMainFamilies();
+      if (view === "approvalsView" && isAdmin()) loadPending();
+      if (view === "campaignsView") showBoard(activeCamp); else if (view !== "fileView") boardBox.classList.add("hidden");
       if (view === "volunteersView" && isAdmin()) loadVolunteers();
       if (view === "statsView" && isAdmin()) loadStats();
       if (view === "profileView" && currentUser) {
@@ -568,7 +634,7 @@
 
     function renderCampaignsGrid() {
       campaignsGrid.innerHTML = CAMPAIGNS.map(c => {
-        const count = (campRows[c.key] || []).length;
+        const count = (campRows[c.key] || []).filter(r => !r.demo).length;
         const active = c.key === activeCamp;
         return `
           <div class="camp-card ${active ? "active" : ""}">
@@ -577,7 +643,7 @@
                 <img src="${imgSrc(c.logo)}" alt="${esc(c.title)}" onload="if(this.nextElementSibling)this.nextElementSibling.remove()" onerror="this.remove();this.parentElement.innerHTML='<div class=img-err>تعذر تحميل ${esc(c.logo)}</div>'" />
               </div>
               <h4 class="camp-name" style="margin-top:8px;">${esc(c.title)}</h4>
-              <p class="camp-desc">${esc(c.desc)}</p>
+              <p class="camp-desc">${esc(c.desc)}<br>المسؤول: ${esc(c.lead)}</p>
               <div style="text-align:center;"><span class="${c.badge}">${esc(c.status)}</span></div>
               <div class="camp-meta"><span>${count ? count + " أسرة مسجلة" : c.target}</span><span>${esc(c.meta2)}</span></div>
               <div class="progress ${c.bar}"><span style="width:${c.pct}%"></span></div>
@@ -591,7 +657,7 @@
     function selectCampaign(key) {
       activeCamp = key;
       campSearch.value = ""; campVillageFilter.value = ""; campStatusFilter.value = "";
-      renderCampaignsGrid(); renderActiveCampaign();
+      renderCampaignsGrid(); renderActiveCampaign(); showBoard(key);
     }
 
     function renderActiveCampaign() {
@@ -603,9 +669,12 @@
       campQtyHeader.textContent = c.qty;
 
       const done = rows.filter(r => getSt(r) === "تم التسليم").length;
-      campTotal.textContent = rows.length;
-      campDone.textContent = done;
-      campRest.textContent = rows.length - done;
+      const n = can(c.key) ? { total: rows.length, done } : (COUNTS[c.key] || { total: 0, done: 0 });
+      campTotal.textContent = n.total;
+      campDone.textContent = n.done;
+      campRest.textContent = n.total - n.done;
+      campBody.closest(".table-wrap").classList.toggle("hidden", !can(c.key));
+      [addCampRowBtn, exportCampBtn].forEach(b => b.classList.toggle("hidden", !can(c.key)));
 
       const villages = [...new Set(rows.map(r => String(r["القرية"] || "").trim()).filter(Boolean))];
       const curV = campVillageFilter.value;
@@ -626,7 +695,7 @@
           <td>${i + 1}</td><td>${esc(r["الاسم"] || "-")}</td><td>${esc(r["رقم الهاتف"] || "-")}</td>
           <td>${esc(r["القرية"] || "-")}</td><td>${esc(r["العنوان بالتفصيل"] || "-")}</td>
           <td>${esc(getQty(r))}</td><td><span class="${cls}">${esc(s)}</span></td>
-          <td><button type="button" class="btn btn-outline" style="padding:4px 9px; font-size:0.78rem;" onclick="openModal('edit','${c.key}',${r._rowIndex || 0})">${canDirect() ? "تعديل مباشر" : "طلب تعديل"}</button></td>
+          <td>${r.demo ? '<span class="badge pending">تجريبي</span>' : `<button type="button" class="btn btn-outline" style="padding:4px 9px; font-size:0.78rem;" onclick="openModal('edit','${c.key}',${r._rowIndex || 0})">${canDirect() ? "تعديل مباشر" : "طلب تعديل"}</button>`}</td>
         </tr>`;
       }).join("") : `<tr><td colspan="8" style="text-align:center; color:var(--muted); padding:16px;">لا توجد بيانات مسجلة لهذه الحملة بعد.</td></tr>`;
     }
@@ -656,15 +725,18 @@
     }
 
     async function loadData() {
+      fillDemo(); renderCampaignsGrid(); renderActiveCampaign();
       try {
         const data = await api({ action: "listFamilies" });
         if (!data.ok) return showMsg(dashMsg, data.error || "تعذر تحميل البيانات");
         mainRows = data.rows || [];
+        COUNTS = data.counts || {};
+        openAddMainBtn.classList.toggle("hidden", !can("إدارة حالة"));
         if (data.campaigns) CAMPAIGNS.forEach(c => { campRows[c.key] = data.campaigns[c.key] || []; });
-        ovTotal.textContent = mainRows.length;
-        ovDone.textContent = mainRows.filter(r => getSt(r) === "تم التسليم").length;
-        ovPending.textContent = mainRows.filter(r => getSt(r) === "قيد التوزيع").length;
-        ovMissed.textContent = mainRows.filter(r => getSt(r) === "تعذر الوصول").length;
+        fillDemo();
+        const m = COUNTS.main || { total: mainRows.length, done: 0 };
+        ovTotal.textContent = m.total; ovDone.textContent = m.done;
+        ovPending.textContent = m.total - m.done; ovMissed.textContent = mainRows.filter(r => getSt(r) === "تعذر الوصول").length;
         renderCampaignsGrid(); renderActiveCampaign(); renderMainFamilies();
       } catch (_) { showMsg(dashMsg, "تعذر الاتصال بالخادم"); }
     }
@@ -682,7 +754,16 @@
       approvalsTabBtn.classList.toggle("hidden", !admin);
       volunteersTabBtn.classList.toggle("hidden", !admin);
       statsTabBtn.classList.toggle("hidden", !admin);
-      loadData();
+      bellBtn.classList.toggle("hidden", !admin);
+      api({ action: "myScopes" }).then(d => {
+        SCOPES = d.scopes || [];
+        myScopes.innerHTML = "";
+        SCOPES.forEach(k => {
+          const i = FILES.findIndex(f => f[0] === k), c = CAMPAIGNS.find(x => x.key === k);
+          if (i > -1 || c) addNav(myScopes, c ? c.title : "ملف " + k, () => c ? (switchView("campaignsView"), selectCampaign(k)) : openFile(i)).className = "btn btn-warm";
+        });
+        loadData(); showBoard(activeCamp);
+      });
     }
 
     function openModal(mode, campKey, rowIndex) {
@@ -744,12 +825,7 @@
           <td>${v.photoUrl ? `<a href="${esc(v.photoUrl)}" target="_blank">عرض</a>` : "-"}</td>
           <td><span class="${cls}">${esc(lbl)}</span></td>
           <td><select class="cell-select vol-role"><option value="volunteer" ${v.roleType !== "family_editor" ? "selected" : ""}>متطوع</option><option value="family_editor" ${v.roleType === "family_editor" ? "selected" : ""}>محرر أسر</option></select></td>
-          <td><div class="row-actions">
-            <button class="btn-success" onclick="setVol('${esc(v.email)}','approved',this)">قبول</button>
-            <button class="btn-danger" onclick="setVol('${esc(v.email)}','rejected',this)">رفض</button>
-            <button class="btn-warn" onclick="setVol('${esc(v.email)}','disabled',this)">تعطيل</button>
-            <button class="btn-block" onclick="setVol('${esc(v.email)}','blocked',this)">حظر</button>
-          </div></td>
+          <td><div class="row-actions" data-email="${esc(v.email)}">${[["approved","btn-success","قبول"],["rejected","btn-danger","رفض"],["disabled","btn-warn","تعطيل"],["blocked","btn-block","حظر"]].map(x => `<button type="button" class="${x[1]}" data-st="${x[0]}">${x[2]}</button>`).join("")}</div></td>
         </tr>`;
       }).join("");
     }
@@ -757,7 +833,8 @@
     async function setVol(targetEmail, status, btn) {
       const roleType = btn.closest("tr").querySelector(".vol-role").value;
       const data = await api({ action: "setVolunteerAccess", targetEmail, status, roleType });
-      if (data.ok) { showMsg(volMsg, "تم التحديث", true); loadVolunteers(); }
+      if (!data.ok) return showMsg(volMsg, data.error || "تعذر التحديث");
+      showMsg(volMsg, "تم التحديث", true); loadVolunteers();
     }
 
     async function loadStats() {
@@ -854,8 +931,123 @@
     profileForm.onsubmit = async (e) => {
       e.preventDefault();
       const data = await api({ action: "updateProfile", fullName: profName.value.trim(), phone: profPhone.value.trim() });
+      if (data.ok) { currentUser.fullName = profName.value.trim(); currentUser.phone = profPhone.value.trim(); sessionStorage.setItem(SESSION_USER_KEY, JSON.stringify(currentUser)); dashName.textContent = currentUser.fullName; }
       showMsg(profileMsg, data.ok ? "تم الحفظ." : (data.error || "خطأ"), Boolean(data.ok));
     };
+
+    // ===== بيانات تجريبية مؤقتة =====
+    const DEMO_CAMP = { schools: [2, 1, 3], dafa: [3, 2, 4], ramadan: [1, 1, 2], adha: [1, 2, 1] };
+    function fillDemo() {
+      const st = ["تم التسليم", "قيد التوزيع", "تعذر الوصول"];
+      Object.keys(DEMO_CAMP).forEach(k => {
+        if (campRows[k].length || !can(k)) return;
+        campRows[k] = DEMO_CAMP[k].map((q, i) => ({ demo: true, "الاسم": "أسرة تجريبية " + (i + 1), "رقم الهاتف": "0100000000" + i, "القرية": "قرية " + "أبج"[i], "العنوان بالتفصيل": "عنوان تجريبي", "الكمية": q, "الحالة": st[i] }));
+      });
+    }
+
+    // [الاسم، المسؤول، الخانات]
+    const FILES = `تكنولوجيا المعلومات|كريم صبري|
+تنمية|كريم صبري|الكورسات المقدمة,المستفيدين,أونلاين,أوفلاين
+إدارة حالة|عبدالله مهدي|
+ميديا|أحمد صابر|الوصول الإلكتروني,مشاركات المنشورات,تبرعات الصفحة,المحتوى,التصميمات,المونتاج
+الاحتياجات الأساسية|محمد أبو الخير|وصلات مياه,عمليات,علاج,أسقف,ألحفة,لحوم,شنط مدارس,هدوم مدارس,شنط رمضان,وجبات المطبخ
+تواصل|عبدالله محمود|
+بيست باديز|لا يوجد حالياً|التوعية,الدمج,تكوين الصداقات,الميديا,الشراكات,تفعيل المتطوعين,الحسابات,اللوجيستك المستلم
+طبي|علي علام|العمليات,الروشتات,صرف العلاج
+كهاتين|أمل نبيل|المبالغ المصروفة هذا الشهر
+دوي|أمل نبيل|
+الأطفال|سارة السمان|عدد الأطفال,عدد الحضانات
+عيش وملح|آيات منصور|وجبات الإطعام
+السبورة المحروسة|آيات منصور|السبورات المستلمة,المعلقة,غير المعلقة,الأماكن المشاركة
+المعارض|أزهار السيد|المتطوعين المشاركين,القطع المباعة
+الاستقبال|وئام علي|استقبال أونلاين,استقبال أوفلاين
+التفعيل والتسكين|دعاء أشرف|المتطوعين الفعالين,غير المفعّلين,التسكين
+الطوارئ|مريم عبدالستار|
+الجذب|مريم جمال|الأسبوع 1,الأسبوع 2,الأسبوع 3,الأسبوع 4
+الحملات|لم يحدد|`.split("\n").map(l => l.split("|"));
+    // تفاصيل بتظهر لصاحب الملف فقط
+    const DETAIL = {
+      "إدارة حالة": "رب الأسرة,التليفون,القرية,الدليل,تليفون الدليل,العنوان,قصة الأسرة,الاحتياجات,المعتمد منها",
+      "ميديا": "المحتوى,الصورة أو الفيديو,كتابة المحتوى,التصميم,المونتاج",
+      "الاحتياجات الأساسية": "الاسم,نوع التنفيذ,العدد,التاريخ",
+      "السبورة المحروسة": "المكان,التنفيذ,اسم المتابع,تليفونه",
+      "المعارض": "تاريخ المعرض,المتطوعين,القطع المباعة,الإجمالي,المصروفات,الصافي"
+    };
+    const MONTHLY = ["إدارة حالة", "ميديا", "كهاتين", "المعارض", "الجذب", "عيش وملح"];
+    const kpi = (l, v) => `<div class="kpi-card"><div class="kpi-label">${esc(l)}</div><div class="kpi-val">${esc(v)}</div></div>`;
+
+    function openFile(i) {
+      const [name, lead, fields] = FILES[i], mine = can(name);
+      switchView("fileView");
+      document.querySelectorAll("[data-file]").forEach(b => b.classList.toggle("active", Number(b.dataset.file) === i));
+      fileTitle.textContent = name;
+      fileDesc.textContent = "مسؤول الملف: " + lead;
+      let extra = MONTHLY.includes(name) ? `<div class="field" style="margin-top:12px;"><label>الشهر</label><input type="month" value="${new Date().toISOString().slice(0, 7)}"></div>` : "";
+      if (name === "ميديا") extra += `<p><a href="https://www.facebook.com/LifeMakersElbalina/" target="_blank" rel="noopener">صفحة صناع الحياة البلينا على فيسبوك</a></p>`;
+      if (name === "إدارة حالة" && mine) extra += `<input placeholder="ابحث عن أسرة..." oninput="document.querySelector('[data-view=familiesView]').click(); famSearch.value=this.value; renderMainFamilies()">`;
+      if (name === "المعارض" && mine) extra += `<div class="modal-grid" style="margin-top:10px;"><input type="number" id="exIn" placeholder="إجمالي المعرض" oninput="exNet.textContent=(exIn.value||0)-(exOut.value||0)"><input type="number" id="exOut" placeholder="المصروفات (مواصلات، بريك...)" oninput="exNet.textContent=(exIn.value||0)-(exOut.value||0)"></div><p>صافي الربح: <b id="exNet">0</b></p>`;
+      if (DETAIL[name]) extra += mine ? `<div class="table-wrap" style="margin-top:12px;"><table><thead><tr>${DETAIL[name].split(",").map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody><tr><td colspan="9">لا توجد بيانات لسه</td></tr></tbody></table></div>` : `<p class="badge">التفاصيل متاحة لمسؤول الملف فقط</p>`;
+      if (name === "تكنولوجيا المعلومات") extra += `<div class="kpi-grid-3">${CAMPAIGNS.map(c => kpi(c.title + " (أسر)", (COUNTS[c.key] || {}).total || 0)).join("")}${kpi("أسر إدارة الحالة", (COUNTS.main || {}).total || 0)}</div>`;
+      fileExtra.innerHTML = extra;
+      fileKpis.innerHTML = fields ? fields.split(",").map(f => kpi(f, "—")).join("") : "";
+      fileHead.innerHTML = fileBody.innerHTML = "";
+      fileHead.closest(".table-wrap").classList.add("hidden");
+      showBoard(name);
+    }
+
+    let boardScope = "", COUNTS = {};
+    async function showBoard(scope) {
+      boardScope = scope;
+      boardBox.classList.remove("hidden");
+      boardForm.classList.toggle("hidden", !can(scope));
+      boardTitle.textContent = "بورد " + (CAMPAIGNS.find(c => c.key === scope)?.title || scope);
+      boardList.textContent = "جاري التحميل...";
+      const d = await api({ action: "listBoard", scope });
+      if (boardScope !== scope) return;
+      boardList.innerHTML = !d.ok ? esc(d.error) : d.members.length ? d.members.map(m => `<p>${esc(m.name)} — ${esc(m.duty)} ${esc(m.phone)}</p>`).join("") : "لسه مفيش أعضاء";
+    }
+    boardForm.onsubmit = async e => {
+      e.preventDefault();
+      const { password, ...m } = Object.fromEntries(new FormData(boardForm));
+      const d = await api({ action: "addBoardMember", scope: boardScope, ...m, passwordHash: await sha256Hex(password) });
+      showMsg(boardMsg, d.ok ? "تم الإرسال، في انتظار موافقة الأدمن." : (d.error || "تعذر الإرسال"), d.ok);
+      if (d.ok) boardForm.reset();
+    };
+
+    document.addEventListener("click", async e => {
+      const b = e.target.closest("[data-st]"); if (!b) return;
+      const box = b.parentElement;
+      const sel = b.closest("tr")?.querySelector(".vol-role");
+      const d = await api({ action: "setVolunteerAccess", targetEmail: box.dataset.email, status: b.dataset.st, roleType: sel?.value });
+      if (!d.ok) return alert(d.error || "تعذر التحديث");
+      sel ? loadVolunteers() : loadPending();
+    });
+    async function loadPending() {
+      const d = await api({ action: "listVolunteers" });
+      const list = (d.volunteers || []).filter(v => v.status === "pending");
+      pendingList.innerHTML = !d.ok ? esc(d.error) : list.length ? list.map(v => `<p>${esc(v.fullName)} — ${esc(v.role)} <span data-email="${esc(v.email)}"><button type="button" class="btn-success" data-st="approved">قبول</button> <button type="button" class="btn-danger" data-st="rejected">رفض</button></span></p>`).join("") : "مفيش طلبات";
+    }
+
+    function addNav(box, label, onClick) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "nav-pill"; b.textContent = label;
+      b.onclick = () => onClick(b);
+      box.appendChild(b);
+      return b;
+    }
+    FILES.forEach((f, i) => { addNav(fileNav, f[0], () => openFile(i)).dataset.file = i; });
+    CAMPAIGNS.forEach(c => addNav(campNav, c.title, b => {
+      switchView("campaignsView"); selectCampaign(c.key);
+      document.querySelectorAll(".nav-pill").forEach(x => x.classList.toggle("active", x === b));
+    }));
+
+    // بورد المركز: المنسق ثم مسؤولين الحملات والملفات (كل شخص مرة واحدة)
+    const CENTER = new Map([["إبراهيم محمد", ["منسق المركز"]]]);
+    [...CAMPAIGNS.map(c => [c.lead, c.title]), ...FILES.map(f => [f[1], "ملف " + f[0]])].forEach(([name, job]) => {
+      if (name === "لم يحدد" || name === "لا يوجد حالياً") return;
+      CENTER.set(name, [...(CENTER.get(name) || []), job]);
+    });
+    centerGrid.innerHTML = [...CENTER].map(([name, jobs]) => `<div class="kpi-card ${jobs[0] === "منسق المركز" ? "gold" : ""}"><div class="kpi-val" style="font-size:1.05rem;">${esc(name)}</div><div class="kpi-label">${esc(jobs.join("، "))}</div></div>`).join("");
 
     const cachedUser = JSON.parse(sessionStorage.getItem(SESSION_USER_KEY) || "null");
     if (sessionStorage.getItem(SESSION_TOKEN_KEY) && cachedUser) openDashboard(cachedUser);
