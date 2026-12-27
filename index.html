@@ -479,6 +479,12 @@
       transition: transform 0.25s ease;
     }
     .board-card:hover img { transform: scale(1.06); }
+        .board-no-lead-x {
+      width: 62px; height: 62px; border-radius: 12px;
+      border: 2px solid #fca5a5; background: #fef2f2;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
     .board-card-body { min-width: 0; flex: 1; }
     .board-card-name { font-weight: 800; font-size: 0.96rem; color: var(--primary); margin-bottom: 2px; }
     .board-card-role { font-size: 0.8rem; font-weight: 700; color: #374151; line-height: 1.35; }
@@ -1271,8 +1277,8 @@
         group: "boys",
         groupLabel: "بورد الشباب",
         role: "منسق المتطوعين",
-        img: "board-boys.jpg",
-        pos: "52% 20%",
+        img: "إبراهيم محمد.jpg",
+        pos: "center top",
         coord: true,
         scopes: [{ type: "view", key: "volunteersView", label: "إدارة المتطوعين والصلاحيات", icon: "🤝" }]
       },
@@ -1281,8 +1287,8 @@
         group: "boys",
         groupLabel: "بورد الشباب",
         role: "مسؤول تكنولوجيا المعلومات وتنمية",
-        img: "board-boys.jpg",
-        pos: "52% 38%",
+        img: "كريم صبري.jpg",
+        pos: "center top",
         coord: false,
         scopes: [
           { type: "file", key: "it", label: "ملف تكنولوجيا المعلومات" },
@@ -1294,8 +1300,8 @@
         group: "boys",
         groupLabel: "بورد الشباب",
         role: "مسؤول إدارة الحالة",
-        img: "board-boys.jpg",
-        pos: "69% 38%",
+        img: "عبدالله مهدي.jpg",
+        pos: "center top",
         coord: false,
         scopes: [{ type: "file", key: "case_management", label: "ملف إدارة حالة" }]
       },
@@ -1304,28 +1310,18 @@
         group: "boys",
         groupLabel: "بورد الشباب",
         role: "مسؤول الميديا",
-        img: "board-boys.jpg",
-        pos: "37% 38%",
+        img: "أحمد صابر.jpg",
+        pos: "center top",
         coord: false,
         scopes: [{ type: "file", key: "media", label: "ملف ميديا" }]
       },
       {
-        name: "عبدالعزيز عابد",
-        group: "boys",
-        groupLabel: "بورد الشباب",
-        role: "مسؤول بيست باديز",
-        img: "board-boys.jpg",
-        pos: "74% 58%",
-        coord: false,
-        scopes: [{ type: "file", key: "best_buddies", label: "ملف بيست باديز" }]
-      },
-      {
-        name: "محمد راضي",
+        name: "محمد أبو الخير",
         group: "boys",
         groupLabel: "بورد الشباب",
         role: "مسؤول الاحتياجات الأساسية",
-        img: "board-boys.jpg",
-        pos: "61% 58%",
+        img: "محمد أبو الخير.jpg",
+        pos: "center top",
         coord: false,
         scopes: [{ type: "file", key: "basic_needs", label: "ملف الاحتياجات الأساسية" }]
       },
@@ -1334,28 +1330,39 @@
         group: "boys",
         groupLabel: "بورد الشباب",
         role: "مسؤول التواصل",
-        img: "board-boys.jpg",
-        pos: "45% 58%",
+        img: "عبدالله محمود.jpg",
+        pos: "center top",
         coord: false,
         scopes: [{ type: "file", key: "communication", label: "ملف تواصل" }]
       },
       {
-        name: "علي خلف",
+        name: "علي علام",
         group: "boys",
         groupLabel: "بورد الشباب",
         role: "مسؤول الملف الطبي",
-        img: "board-boys.jpg",
-        pos: "29% 58%",
+        img: "علي علام.jpg",
+        pos: "center top",
         coord: false,
         scopes: [{ type: "file", key: "medical", label: "ملف طبي" }]
+      },
+      {
+        name: "لا يوجد حالياً",
+        group: "boys",
+        groupLabel: "بيست باديز",
+        role: "مسؤول ملف بيست باديز",
+        img: "",
+        isNoLead: true,
+        pos: "center center",
+        coord: false,
+        scopes: [{ type: "file", key: "best_buddies", label: "ملف بيست باديز" }]
       },
       {
         name: "أمل نبيل",
         group: "girls",
         groupLabel: "بورد البنات",
         role: "نائب منسق المتطوعين ومسؤول ملف كهاتين وحملة دوي",
-        img: "board-girls.jpg",
-        pos: "50% 20%",
+        img: "أمل نبيل.jpg",
+        pos: "center top",
         coord: true,
         scopes: [
           { type: "file", key: "kahatin", label: "ملف كهاتين" },
@@ -1367,8 +1374,8 @@
         group: "girls",
         groupLabel: "بورد البنات",
         role: "مسؤولة ملف الأطفال",
-        img: "board-girls.jpg",
-        pos: "65% 39%",
+        img: "سارة السمان.jpg",
+        pos: "center top",
         coord: false,
         scopes: [{ type: "file", key: "children", label: "ملف الأطفال" }]
       },
@@ -1377,8 +1384,8 @@
         group: "girls",
         groupLabel: "بورد البنات",
         role: "مسؤولة السبورة المحروسة وعيش وملح",
-        img: "board-girls.jpg",
-        pos: "34% 39%",
+        img: "آيات منصور.jpg",
+        pos: "center top",
         coord: false,
         scopes: [
           { type: "file", key: "saboura", label: "ملف السبورة المحروسة" },
@@ -1390,8 +1397,8 @@
         group: "girls",
         groupLabel: "بورد البنات",
         role: "مسؤولة ملف المعارض",
-        img: "board-girls.jpg",
-        pos: "49% 38%",
+        img: "أزهار السيد.jpg",
+        pos: "center top",
         coord: false,
         scopes: [{ type: "file", key: "exhibitions", label: "ملف المعارض" }]
       },
@@ -1400,8 +1407,8 @@
         group: "girls",
         groupLabel: "بورد البنات",
         role: "مسؤولة ملف الاستقبال",
-        img: "board-girls.jpg",
-        pos: "74% 58%",
+        img: "وئام علي.jpg",
+        pos: "center top",
         coord: false,
         scopes: [{ type: "file", key: "reception", label: "ملف الاستقبال" }]
       },
@@ -1410,8 +1417,8 @@
         group: "girls",
         groupLabel: "بورد البنات",
         role: "مسؤولة التفعيل والتسكين",
-        img: "board-girls.jpg",
-        pos: "59% 58%",
+        img: "دعاء أشرف.jpg",
+        pos: "center top",
         coord: false,
         scopes: [{ type: "file", key: "activation", label: "ملف التفعيل والتسكين" }]
       },
@@ -1420,8 +1427,8 @@
         group: "girls",
         groupLabel: "بورد البنات",
         role: "مسؤولة ملف الطوارئ",
-        img: "board-girls.jpg",
-        pos: "41% 58%",
+        img: "مريم عبدالستار.jpg",
+        pos: "center top",
         coord: false,
         scopes: [{ type: "file", key: "emergency", label: "ملف الطوارئ" }]
       },
@@ -1430,8 +1437,8 @@
         group: "girls",
         groupLabel: "بورد البنات",
         role: "مسؤولة ملف الجذب وحملة دفا",
-        img: "board-girls.jpg",
-        pos: "25% 58%",
+        img: "مريم جمال.jpg",
+        pos: "center top",
         coord: false,
         scopes: [
           { type: "file", key: "attraction", label: "ملف الجذب" },
@@ -2066,7 +2073,14 @@
         const isMulti = m.scopes.length > 1;
         return `
           <div class="board-card ${m.coord ? "lead-coord" : ""}" onclick="handleBoardCardClick(${m._idx})">
-            <img src="${imgSrc(m.img)}" alt="${esc(m.name)}" style="object-position:${esc(m.pos || "center top")};" onerror="this.src='logo-balina.png'" />
+            ${m.isNoLead
+              ? `<div class="board-no-lead-x" title="لا يوجد مسؤول حالياً">
+                  <svg viewBox="0 0 24 24" width="32" height="32" stroke="#dc2626" stroke-width="3" fill="none" stroke-linecap="round">
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                  </svg>
+                </div>`
+              : `<img src="${imgSrc(m.img)}" alt="${esc(m.name)}" style="object-position:${esc(m.pos || "center top")};" onerror="this.src='logo-balina.png'" />`}
             <div class="board-card-body">
               <div class="board-card-name">${esc(m.name)}</div>
               <div class="board-card-role">${esc(m.role)}</div>
