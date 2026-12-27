@@ -799,7 +799,7 @@
       </button>
 
       <div class="nav-group" id="campaignsNavGroup">
-        <button type="button" class="nav-pill" id="campaignsDropdownBtn" onclick="toggleCampaignsMenu()">
+        <button type="button" class="nav-pill" id="campaignsDropdownBtn" onclick="toggleCampaignsMenu(event)">
           <span class="nav-pill-inner">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
             <span>الحملات</span>
@@ -810,11 +810,11 @@
           </span>
         </button>
         <div class="nav-sub-menu hidden" id="campaignsSubMenu">
-          <button type="button" class="nav-sub-pill" data-camp-type="funding" onclick="openCampaignsByType('funding')">
+          <button type="button" class="nav-sub-pill" data-camp-type="funding" onclick="openCampaignsByType('funding', event)">
             <span>الحملات التمويلية</span>
             <span class="nav-count">4</span>
           </button>
-          <button type="button" class="nav-sub-pill" data-camp-type="awareness" onclick="openCampaignsByType('awareness')">
+          <button type="button" class="nav-sub-pill" data-camp-type="awareness" onclick="openCampaignsByType('awareness', event)">
             <span>الحملات التوعوية</span>
             <span class="nav-count">5</span>
           </button>
@@ -1888,21 +1888,27 @@
       });
     };
 
-    function toggleCampaignsMenu() {
+    function toggleCampaignsMenu(event) {
+      if (event) event.stopPropagation();
       const menu = document.getElementById("campaignsSubMenu");
       const btn = document.getElementById("campaignsDropdownBtn");
       if (!menu || !btn) return;
-      const isOpen = !menu.classList.contains("hidden");
-      menu.classList.toggle("hidden", isOpen);
-      btn.classList.toggle("open", !isOpen);
+      const willOpen = menu.classList.contains("hidden");
+      menu.classList.toggle("hidden", !willOpen);
+      btn.classList.toggle("open", willOpen);
+      if (willOpen && document.getElementById("allCampaignsView").classList.contains("hidden")) {
+        setCampaignTab(activeCampTab || "funding");
+      }
     }
-    function openCampaignsByType(tab) {
+    function openCampaignsByType(tab, event) {
+      if (event) event.stopPropagation();
       const menu = document.getElementById("campaignsSubMenu");
       const btn = document.getElementById("campaignsDropdownBtn");
       if (menu) menu.classList.remove("hidden");
       if (btn) btn.classList.add("open");
       activeCampTab = tab;
       switchView("allCampaignsView");
+      setCampaignTab(tab);
     }
     function syncCampaignSubPills(tab) {
       document.querySelectorAll(".nav-sub-pill").forEach(p => {
@@ -2358,6 +2364,11 @@
     };
 
     fillRegisterFiles();
+    const campDropBtn = document.getElementById("campaignsDropdownBtn");
+    if (campDropBtn) campDropBtn.addEventListener("click", toggleCampaignsMenu);
+    document.querySelectorAll(".nav-sub-pill").forEach(sp => {
+      sp.addEventListener("click", (e) => openCampaignsByType(sp.dataset.campType, e));
+    });
     document.querySelectorAll(".tab-btn").forEach(b => b.onclick = () => { document.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active")); b.classList.add("active"); loginPane.classList.toggle("hidden", b.dataset.tab !== "loginPane"); registerPane.classList.toggle("hidden", b.dataset.tab !== "registerPane"); });
     document.querySelectorAll(".nav-pill").forEach(p => p.onclick = () => switchView(p.dataset.view));
     document.querySelectorAll(".eye-btn").forEach(b => b.onclick = () => { const i = document.getElementById(b.dataset.target); i.type = i.type === "password" ? "text" : "password"; });
